@@ -13,9 +13,6 @@ public static class EndlessRewards
     /// <summary>The reward's effect lasts through the first this many days.</summary>
     public const int EarlyDays = 10;
 
-    /// <summary>The game caps the trap cut at 90%.</summary>
-    public const double MaxTrapCut = 0.9;
-
     /// <summary>A wave keeps at least 1% of its health, as in the game.</summary>
     public const double MinWaveHp = 0.01;
 
@@ -33,14 +30,6 @@ public static class EndlessRewards
 
     /// <summary>Buffer Zone: wave health is cut by the ratio, never below 1%.</summary>
     public static float WaveHp(float hpMultiplier, float ratio) => hpMultiplier * (float)Math.Max(MinWaveHp, 1.0 - ratio);
-
-    /// <summary>Trapcraft: a capture's durability cost is cut by the ratio (at most 90%), rounded as the game rounds, never below 0.</summary>
-    public static int TrapCost(int cost, float ratio)
-    {
-        var cut = Math.Min(Math.Max(ratio, 0f), (float)MaxTrapCut);
-
-        return Math.Max(0, (int)Math.Round(cost * (1f - cut), MidpointRounding.ToEven));
-    }
 
     /// <summary>Will to Survive and Buffer Zone work through days 1 to 10.</summary>
     public static bool IsEarlyDay(int day) => day >= 1 && day <= EarlyDays;

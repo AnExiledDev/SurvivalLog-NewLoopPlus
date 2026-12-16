@@ -7,11 +7,10 @@ using NewLoopPlus.Core;
 namespace NewLoopPlus.Adapters;
 
 /// <summary>
-/// With EndlessRewardsEverywhere on, the endless rewards a player owns work outside endless as they do in it. Several
-/// read their strength only in pure endless (GetEndlessTalentRatio returns 0 elsewhere) or are applied only by endless
-/// code, so each hook does the game's endless step itself, and only outside pure endless, where the game already does it:
-/// - Greenhouse, Waste Heat: EnvAreaHelper.GetEndlessTalentRatio returns the leader's ratio.
-/// - Trapcraft: TrapManager.GetCaptureDurabilityCost gets the endless cut.
+/// With EndlessRewardsEverywhere on, the endless rewards a player owns work outside endless as they do in it. A few
+/// are applied only by endless code, so each hook does the game's endless step itself, and only outside pure endless,
+/// where the game already does it. Greenhouse, Waste Heat and Trapcraft need no hook: since 1.2.24311 the game reads
+/// their effects in every mode, because the restart abilities that share those effects work everywhere.
 /// - Buffer Zone: TowerWaveManager.StartWave cuts wave health through day 10.
 /// - Seasoned: DynamicEventManager.ResolveCrisisEvent pays survival points when the survived-crises count rises.
 /// - Will to Survive: CountUpTimer.TriggerDaySettlement pays survival points for days 1 to 10.
@@ -19,7 +18,6 @@ namespace NewLoopPlus.Adapters;
 /// </summary>
 internal static class EndlessRewardHooks
 {
-    private const string TrapCost = "Buff/AE_EndlessTrapCost";
     private const string EarlyWaveCut = "Buff/AE_EndlessEarlyWaveCut";
     private const string CrisisPoint = "Buff/AE_EndlessCrisisPoint";
     private const string EarlyDailyPoint = "Buff/AE_EndlessEarlyDailyPoint";
@@ -34,8 +32,6 @@ internal static class EndlessRewardHooks
         _log = log;
         _hooks = hooks;
 
-        Hook(hooks, typeof(EnvAreaHelper), "GetEndlessTalentRatio", new[] { typeof(string) }, "the endless heat rewards work only in endless", postfix: nameof(AfterHeatRatio));
-        Hook(hooks, typeof(TrapManager), "GetCaptureDurabilityCost", new[] { typeof(Config_Trap) }, "Trapcraft works only in endless", postfix: nameof(AfterTrapCost));
         Hook(hooks, typeof(TowerWaveManager), "StartWave", new[] { typeof(TowerWaveManager.WaveRuntimeConfig), typeof(string) }, "Buffer Zone works only in endless", prefix: nameof(BeforeWave));
         Hook(hooks, typeof(DynamicEventManager), nameof(DynamicEventManager.ResolveCrisisEvent), new[] { typeof(int) }, "Seasoned works only in endless", prefix: nameof(BeforeCrisis), postfix: nameof(AfterCrisis));
         Hook(hooks, typeof(CountUpTimer), "TriggerDaySettlement", Type.EmptyTypes, "Will to Survive works only in endless", postfix: nameof(AfterDaySettlement));
@@ -54,30 +50,6 @@ internal static class EndlessRewardHooks
         var buffs = leader == null ? null : AgentTools.GetAgentComponent<BuffComponent>(leader);
 
         return buffs?.GetTalentEffectRatio(effect) ?? 0f;
-    }
-
-    private static void AfterHeatRatio(string __0, ref float __result)
-    {
-        try
-        {
-            if (__result == 0f && IsActive) __result = Ratio(__0);
-        }
-        catch (Exception ex)
-        {
-            _hooks?.Fail(Doing, ex);
-        }
-    }
-
-    private static void AfterTrapCost(ref int __result)
-    {
-        try
-        {
-            if (IsActive) __result = EndlessRewards.TrapCost(__result, Ratio(TrapCost));
-        }
-        catch (Exception ex)
-        {
-            _hooks?.Fail(Doing, ex);
-        }
     }
 
     private static void BeforeWave(TowerWaveManager.WaveRuntimeConfig __0)

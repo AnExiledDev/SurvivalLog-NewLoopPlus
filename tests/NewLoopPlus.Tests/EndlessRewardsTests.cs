@@ -27,18 +27,6 @@ public class EndlessRewardsTests
     [Fact]
     public void Wave_health_never_drops_below_one_percent() => Assert.Equal(0.02f, EndlessRewards.WaveHp(2f, 3f), 4);
 
-    [Fact]
-    public void Trapcraft_cuts_the_durability_cost() => Assert.Equal(7, EndlessRewards.TrapCost(10, 0.3f));
-
-    [Fact]
-    public void Trapcraft_rounds_halves_to_even_as_the_game_does() => Assert.Equal(2, EndlessRewards.TrapCost(5, 0.5f));
-
-    [Fact]
-    public void Trapcraft_never_cuts_more_than_ninety_percent() => Assert.Equal(1, EndlessRewards.TrapCost(10, 5f));
-
-    [Fact]
-    public void No_ratio_leaves_the_cost_alone() => Assert.Equal(10, EndlessRewards.TrapCost(10, 0f));
-
     [Theory]
     [InlineData(0, false)]
     [InlineData(1, true)]

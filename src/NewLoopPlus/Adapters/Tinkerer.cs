@@ -59,7 +59,8 @@ internal static class Tinkerer
 
             if (item == null) return;
 
-            __state = new Material(id, item._ItemConfigId_k__BackingField, item._TimeLeft_k__BackingField, item._OriginalTimeLeft_k__BackingField, item._UseTimes_k__BackingField, item._MaxUseTimes_k__BackingField);
+            __state = new Material(id, item._ItemConfigId_k__BackingField, item._TimeLeft_k__BackingField, item._OriginalTimeLeft_k__BackingField, item._UseTimes_k__BackingField, item._MaxUseTimes_k__BackingField,
+                item._AnimalState_k__BackingField, item._Soaked_k__BackingField);
         }
         catch (Exception ex)
         {
@@ -81,7 +82,7 @@ internal static class Tinkerer
 
             var hour = world._GameTimeManager?.GetHour() ?? 0;
 
-            if (items.TryAddItemToBag(__0, material.ConfigId, 1, hour, material.TimeLeft, material.UseTimes, 1f, null, material.MaxUseTimes, null, null, material.OriginalTimeLeft)) _log($"Tinkerer gave back item {material.ConfigId} from a craft");
+            if (items.TryAddItemToBag(__0, material.ConfigId, 1, hour, material.TimeLeft, material.UseTimes, 1f, null, material.MaxUseTimes, null, null, material.OriginalTimeLeft, 0, false, false, false, false, 0, material.AnimalState, material.Soaked)) _log($"Tinkerer gave back item {material.ConfigId} from a craft");
         }
         catch (Exception ex)
         {
@@ -89,5 +90,5 @@ internal static class Tinkerer
         }
     }
 
-    private sealed record Material(long InstanceId, int ConfigId, int TimeLeft, int OriginalTimeLeft, int UseTimes, int MaxUseTimes);
+    private sealed record Material(long InstanceId, int ConfigId, int TimeLeft, int OriginalTimeLeft, int UseTimes, int MaxUseTimes, int AnimalState, bool Soaked);
 }

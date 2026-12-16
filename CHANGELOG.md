@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.12.6
+
+- Made for Survival Log 1.2.24311.
+- The game now runs Trapcraft, Greenhouse and Waste Heat in every mode, so the mod no longer adds them outside endless. With the old version, Trapcraft would have counted twice.
+- A material Tinkerer gives back is now soaked if the one used was soaked.
+
 ## 0.12.5
 
 - Muscle Memory keeps the skill levels for each save on its own, so a run in one save no longer changes what another save's next run starts with.
