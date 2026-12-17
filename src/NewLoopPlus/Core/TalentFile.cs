@@ -150,6 +150,8 @@ public sealed record TalentFile(IReadOnlyList<TalentEntry> Talents, IReadOnlyLis
 
         if (effect.Length == 0) throw new FormatException("\"effect\" is missing");
 
+        if (NlpEffect.Replaced.TryGetValue(effect, out var now)) effect = now;
+
         var levels = new List<IReadOnlyList<FieldSet>>();
 
         if (give.TryGetProperty("levels", out var list))

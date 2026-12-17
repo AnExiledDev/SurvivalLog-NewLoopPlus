@@ -86,6 +86,27 @@ public class TalentsTabTests
         }
     }
 
+    // A talents file written before 1.2.24311 gives the trade drone effect the game no longer runs. The tab shows it as
+    // the mod's trade effect, which does that job now, so it can still be edited.
+    [Fact]
+    public void A_give_of_the_trade_drone_effect_the_game_dropped_shows_as_the_mod_trade_effect()
+    {
+        _engine.Execute("""
+            window.document = window.document || { addEventListener: function () {}, removeEventListener: function () {} };
+            window.__slnlpTalents.data({ scripts: ['Buff_Empty'], icons: [], problems: [],
+              game: [ { id: 2001, type: 1, name: { en: 'Sturdy', zh: '坚固' }, levelText: { en: '', zh: '' }, levels: [
+                { cost: 10, buff: 0, desc: { en: 'Doors hold longer.', zh: '门更结实。' }, script: 'Buff_Empty', values: {} } ] } ],
+              file: { talents: [ { id: 5125, copyFrom: 2001, fields: { ShowType: 2, WebIcon: '../../Res/icon/drone.png' },
+                levels: [ { cost: 13 }, { cost: 16 } ],
+                gives: [ { effect: 'game:AE_StrangerTradeDroneExtraTrip', levels: [ { FloatValue0: 1 }, { FloatValue0: 2 } ] } ] } ] } });
+            """);
+
+        const string entry = "T.st.entries.find(function (e) { return e.id === 5125; })";
+
+        Assert.False(Bool(entry + ".frozen"));
+        Assert.Equal("nlp:trade-trips", Text(entry + ".gives[0].fx.id"));
+    }
+
     private void Load(string scripts, string game)
     {
         _engine.Execute($$"""

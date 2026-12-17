@@ -19,8 +19,8 @@
 //                 when the talent has gives. The Mod Manager's Talents tab writes these for you.
 //                 "effect" can also be "nlp:<name>", an effect New Loop Plus runs itself: interest, safety-net,
 //                 extra-pick, crisis-veteran, second-wind, lucky-finds, muscle-memory, scouts-notes, tinkerer,
-//                 family-recipe, drone-pilot, good-neighbor, max-exposure, vehicle-discount, travel-time,
-//                 drone-speed, wind-power. The entries at the bottom of the list show what each one reads.
+//                 family-recipe, drone-pilot, trade-trips, good-neighbor, max-exposure, vehicle-discount,
+//                 travel-time, drone-speed, wind-power. The entries at the bottom of the list show what each one reads.
 //
 // A buff or effect entry: "id", an optional "copyFrom" (needed to make a new row), and "fields",
 // named as the game's tables name them (ConfigName, IntValue0, BuffSatietyDel, EffectConfigId...).
@@ -211,21 +211,21 @@
     {
       "id": 1003,  // Encumbrance
       "enabled": false,
-      "levelText": {"en": "+0.5KG / +1KG / +1.5KG / +2KG / +3KG / +3.5KG / +4KG / +4.5KG / +5KG / +6KG", "zh": "+0.5KG / +1KG / +1.5KG / +2KG / +3KG / +3.5KG / +4KG / +4.5KG / +5KG / +6KG"},
+      "levelText": {"en": "+0.6KG / +1.2KG / +1.8KG / +2.4KG / +3.6KG / +4.2KG / +4.8KG / +5.4KG / +6KG / +7.2KG", "zh": "+0.6KG / +1.2KG / +1.8KG / +2.4KG / +3.6KG / +4.2KG / +4.8KG / +5.4KG / +6KG / +7.2KG"},
       "levels": [
         {},
         {},
         {},
         {},
         {},
-        {"cost": 23, "buff": 100360, "description": {"en": "Carry 3.5kg more weight.", "zh": "提升购物负重3.5KG"}},
-        {"cost": 25, "buff": 100370, "description": {"en": "Carry 4kg more weight.", "zh": "提升购物负重4KG"}},
-        {"cost": 28, "buff": 100380, "description": {"en": "Carry 4.5kg more weight.", "zh": "提升购物负重4.5KG"}},
-        {"cost": 30, "buff": 100390, "description": {"en": "Carry 5kg more weight.", "zh": "提升购物负重5KG"}},
-        {"cost": 35, "buff": 100400, "description": {"en": "Carry 6kg more weight.", "zh": "提升购物负重6KG"}}
+        {"cost": 23, "buff": 100360, "description": {"en": "Increases Max Load by 4.2 kg", "zh": "提升负重上限4.2KG"}},
+        {"cost": 25, "buff": 100370, "description": {"en": "Increases Max Load by 4.8 kg", "zh": "提升负重上限4.8KG"}},
+        {"cost": 28, "buff": 100380, "description": {"en": "Increases Max Load by 5.4 kg", "zh": "提升负重上限5.4KG"}},
+        {"cost": 30, "buff": 100390, "description": {"en": "Increases Max Load by 6 kg", "zh": "提升负重上限6KG"}},
+        {"cost": 35, "buff": 100400, "description": {"en": "Increases Max Load by 7.2 kg", "zh": "提升负重上限7.2KG"}}
       ],
       "effects": [
-        // IntValue0 is in 1/1200 kg, the same unit the game's levels use.
+        // IntValue0 is in grams, the same unit the game's levels use (600 is 0.6 kg).
         {"id": 200100360, "copyFrom": 200100350, "fields": {"IntValue0": 4200}},
         {"id": 200100370, "copyFrom": 200100350, "fields": {"IntValue0": 4800}},
         {"id": 200100380, "copyFrom": 200100350, "fields": {"IntValue0": 5400}},
@@ -243,18 +243,18 @@
     {
       "id": 1004,  // Clearance
       "enabled": false,
-      "levelText": {"en": "90% / 85% / 80% / 75% / 70% / 65% / 60% / 55% / 50% / 45%", "zh": "90% / 85% / 80% / 75% / 70% / 65% / 60% / 55% / 50% / 45%"},
+      "levelText": {"en": "-10% / -15% / -20% / -25% / -30% / -35% / -40% / -45% / -50% / -55%", "zh": "-10% / -15% / -20% / -25% / -30% / -35% / -40% / -45% / -50% / -55%"},
       "levels": [
         {},
         {},
         {},
         {},
         {},
-        {"cost": 23, "buff": 100460, "description": {"en": "Get a 35% discount when purchasing supplies with a shelf life of less than 5 days.", "zh": "购买保质期小于5天的物资时，获得35%的价格折扣"}},
-        {"cost": 25, "buff": 100470, "description": {"en": "Get a 40% discount when purchasing supplies with a shelf life of less than 5 days.", "zh": "购买保质期小于5天的物资时，获得40%的价格折扣"}},
-        {"cost": 28, "buff": 100480, "description": {"en": "Get a 45% discount when purchasing supplies with a shelf life of less than 5 days.", "zh": "购买保质期小于5天的物资时，获得45%的价格折扣"}},
-        {"cost": 30, "buff": 100490, "description": {"en": "Get a 50% discount when purchasing supplies with a shelf life of less than 5 days.", "zh": "购买保质期小于5天的物资时，获得50%的价格折扣"}},
-        {"cost": 35, "buff": 100500, "description": {"en": "Get a 55% discount when purchasing supplies with a shelf life of less than 5 days.", "zh": "购买保质期小于5天的物资时，获得55%的价格折扣"}}
+        {"cost": 23, "buff": 100460, "description": {"en": "Get a 35% discount on supplies with less than 5 days of shelf life remaining.", "zh": "购买剩余保质期不足5天的物资时，价格降低35%"}},
+        {"cost": 25, "buff": 100470, "description": {"en": "Get a 40% discount on supplies with less than 5 days of shelf life remaining.", "zh": "购买剩余保质期不足5天的物资时，价格降低40%"}},
+        {"cost": 28, "buff": 100480, "description": {"en": "Get a 45% discount on supplies with less than 5 days of shelf life remaining.", "zh": "购买剩余保质期不足5天的物资时，价格降低45%"}},
+        {"cost": 30, "buff": 100490, "description": {"en": "Get a 50% discount on supplies with less than 5 days of shelf life remaining.", "zh": "购买剩余保质期不足5天的物资时，价格降低50%"}},
+        {"cost": 35, "buff": 100500, "description": {"en": "Get a 55% discount on supplies with less than 5 days of shelf life remaining.", "zh": "购买剩余保质期不足5天的物资时，价格降低55%"}}
       ],
       "effects": [
         // FloatValue1 is the price paid.
@@ -307,26 +307,26 @@
     {
       "id": 1007,  // Hoarding Habit
       "enabled": false,
-      "levelText": {"en": "2 items / 3 / 4 / 5 / 8 / 9 / 10 / 11 / 12 / 15 items", "zh": "2件 / 3件 / 4件 / 5件 / 8件 / 9件 / 10件 / 11件 / 12件 / 15件"},
+      "levelText": {"en": "3 items / 5 items / 7 items / 9 items / 12 items / 14 items / 16 items / 18 items / 20 items / 24 items", "zh": "3件 / 5件 / 7件 / 9件 / 12件 / 14件 / 16件 / 18件 / 20件 / 24件"},
       "levels": [
         {},
         {},
         {},
         {},
         {},
-        {"cost": 23, "buff": 100760, "description": {"en": "9 random food items will be left in the cabinets of your residence.", "zh": "在居所的柜子里，会遗留一些随机食物9件"}},
-        {"cost": 25, "buff": 100770, "description": {"en": "10 random food items will be left in the cabinets of your residence.", "zh": "在居所的柜子里，会遗留一些随机食物10件"}},
-        {"cost": 28, "buff": 100780, "description": {"en": "11 random food items will be left in the cabinets of your residence.", "zh": "在居所的柜子里，会遗留一些随机食物11件"}},
-        {"cost": 30, "buff": 100790, "description": {"en": "12 random food items will be left in the cabinets of your residence.", "zh": "在居所的柜子里，会遗留一些随机食物12件"}},
-        {"cost": 35, "buff": 100800, "description": {"en": "15 random food items will be left in the cabinets of your residence.", "zh": "在居所的柜子里，会遗留一些随机食物15件"}}
+        {"cost": 23, "buff": 100760, "description": {"en": "Before the disaster, 14 food items hoarded in your last life will be waiting in your home's cabinets and fridge.", "zh": "灾前，家里的柜子和冰箱里会留着上一轮囤下的食物14件"}},
+        {"cost": 25, "buff": 100770, "description": {"en": "Before the disaster, 16 food items hoarded in your last life will be waiting in your home's cabinets and fridge.", "zh": "灾前，家里的柜子和冰箱里会留着上一轮囤下的食物16件"}},
+        {"cost": 28, "buff": 100780, "description": {"en": "Before the disaster, 18 food items hoarded in your last life will be waiting in your home's cabinets and fridge.", "zh": "灾前，家里的柜子和冰箱里会留着上一轮囤下的食物18件"}},
+        {"cost": 30, "buff": 100790, "description": {"en": "Before the disaster, 20 food items hoarded in your last life will be waiting in your home's cabinets and fridge.", "zh": "灾前，家里的柜子和冰箱里会留着上一轮囤下的食物20件"}},
+        {"cost": 35, "buff": 100800, "description": {"en": "Before the disaster, 24 food items hoarded in your last life will be waiting in your home's cabinets and fridge.", "zh": "灾前，家里的柜子和冰箱里会留着上一轮囤下的食物24件"}}
       ],
       "effects": [
-        // IntValue1 is how many items.
-        {"id": 200100760, "copyFrom": 200100750, "fields": {"IntValue1": 9}},
-        {"id": 200100770, "copyFrom": 200100750, "fields": {"IntValue1": 10}},
-        {"id": 200100780, "copyFrom": 200100750, "fields": {"IntValue1": 11}},
-        {"id": 200100790, "copyFrom": 200100750, "fields": {"IntValue1": 12}},
-        {"id": 200100800, "copyFrom": 200100750, "fields": {"IntValue1": 15}}
+        // IntValue1 is how many items under autumn rules, IntValue3 how many under winter rules.
+        {"id": 200100760, "copyFrom": 200100750, "fields": {"IntValue1": 9, "IntValue3": 14}},
+        {"id": 200100770, "copyFrom": 200100750, "fields": {"IntValue1": 10, "IntValue3": 16}},
+        {"id": 200100780, "copyFrom": 200100750, "fields": {"IntValue1": 11, "IntValue3": 18}},
+        {"id": 200100790, "copyFrom": 200100750, "fields": {"IntValue1": 12, "IntValue3": 20}},
+        {"id": 200100800, "copyFrom": 200100750, "fields": {"IntValue1": 15, "IntValue3": 24}}
       ],
       "buffs": [
         {"id": 100760, "copyFrom": 100750, "fields": {"EffectConfigId": 200100760}},
@@ -369,16 +369,16 @@
     {
       "id": 1012,  // Interior Decorator
       "enabled": false,
-      "levelText": {"en": "5% / 10% / 15% / 20% / 25% / 30% / 35% / 40%", "zh": "5% / 10% / 15% / 20% / 25% / 30% / 35% / 40%"},
+      "levelText": {"en": "-5% / -10% / -15% / -20% / -25% / -30% / -35% / -40%", "zh": "-5% / -10% / -15% / -20% / -25% / -30% / -35% / -40%"},
       "levels": [
         {},
         {},
         {},
-        {"cost": 25, "buff": 101240, "description": {"en": "Enjoy a 20% discount when purchasing Furniture.", "zh": "购买家具时享20%折扣"}},
-        {"cost": 30, "buff": 101250, "description": {"en": "Enjoy a 25% discount when purchasing Furniture.", "zh": "购买家具时享25%折扣"}},
-        {"cost": 35, "buff": 101260, "description": {"en": "Enjoy a 30% discount when purchasing Furniture.", "zh": "购买家具时享30%折扣"}},
-        {"cost": 40, "buff": 101270, "description": {"en": "Enjoy a 35% discount when purchasing Furniture.", "zh": "购买家具时享35%折扣"}},
-        {"cost": 50, "buff": 101280, "description": {"en": "Enjoy a 40% discount when purchasing Furniture.", "zh": "购买家具时享40%折扣"}}
+        {"cost": 25, "buff": 101240, "description": {"en": "Prices are reduced by 20% when purchasing Furniture with Money at the Furniture Store (excluding Furniture Plans).", "zh": "在家具店用金钱购买家具时，价格降低20%（不含家具规划）"}},
+        {"cost": 30, "buff": 101250, "description": {"en": "Prices are reduced by 25% when purchasing Furniture with Money at the Furniture Store (excluding Furniture Plans).", "zh": "在家具店用金钱购买家具时，价格降低25%（不含家具规划）"}},
+        {"cost": 35, "buff": 101260, "description": {"en": "Prices are reduced by 30% when purchasing Furniture with Money at the Furniture Store (excluding Furniture Plans).", "zh": "在家具店用金钱购买家具时，价格降低30%（不含家具规划）"}},
+        {"cost": 40, "buff": 101270, "description": {"en": "Prices are reduced by 35% when purchasing Furniture with Money at the Furniture Store (excluding Furniture Plans).", "zh": "在家具店用金钱购买家具时，价格降低35%（不含家具规划）"}},
+        {"cost": 50, "buff": 101280, "description": {"en": "Prices are reduced by 40% when purchasing Furniture with Money at the Furniture Store (excluding Furniture Plans).", "zh": "在家具店用金钱购买家具时，价格降低40%（不含家具规划）"}}
       ],
       "effects": [
         {"id": 200101240, "copyFrom": 200101230, "fields": {"FloatValue0": 0.2}},
@@ -398,17 +398,18 @@
     {
       "id": 2005,  // Quick Fortification
       "enabled": false,
+      "levelText": {"en": "+15% / +30% / +45% / +60% / +75% / +90% / +105% / +120% / +135% / +150%", "zh": "+15% / +30% / +45% / +60% / +75% / +90% / +105% / +120% / +135% / +150%"},
       "levels": [
         {},
         {},
         {},
         {},
         {},
-        {"cost": 23, "buff": 200560},
-        {"cost": 25, "buff": 200570},
-        {"cost": 28, "buff": 200580},
-        {"cost": 30, "buff": 200590},
-        {"cost": 35, "buff": 200600}
+        {"cost": 23, "buff": 200560, "description": {"en": "Repairs to doors and windows are 90% more effective; each Repair Part restores 45% more when repairing defense structures.", "zh": "修理门窗的效果+90%；修理防御装置时，每份维修零件多修复45%"}},
+        {"cost": 25, "buff": 200570, "description": {"en": "Repairs to doors and windows are 105% more effective; each Repair Part restores 52.5% more when repairing defense structures.", "zh": "修理门窗的效果+105%；修理防御装置时，每份维修零件多修复52.5%"}},
+        {"cost": 28, "buff": 200580, "description": {"en": "Repairs to doors and windows are 120% more effective; each Repair Part restores 60% more when repairing defense structures.", "zh": "修理门窗的效果+120%；修理防御装置时，每份维修零件多修复60%"}},
+        {"cost": 30, "buff": 200590, "description": {"en": "Repairs to doors and windows are 135% more effective; each Repair Part restores 67.5% more when repairing defense structures.", "zh": "修理门窗的效果+135%；修理防御装置时，每份维修零件多修复67.5%"}},
+        {"cost": 35, "buff": 200600, "description": {"en": "Repairs to doors and windows are 150% more effective; each Repair Part restores 75% more when repairing defense structures.", "zh": "修理门窗的效果+150%；修理防御装置时，每份维修零件多修复75%"}}
       ],
       "effects": [
         // FloatValue0 is the repair speed added (the game's levels add 0.15 each).
@@ -648,11 +649,11 @@
         {},
         {},
         {},
-        {"cost": 25, "buff": 201840, "description": {"en": "When affected by cold waves, Satiety/Morale/Vitality loss is reduced by 55%.", "zh": "寒潮受冻时，扣减的饱腹 / 心态 / 活力减免55%"}},
-        {"cost": 30, "buff": 201850, "description": {"en": "When affected by cold waves, Satiety/Morale/Vitality loss is reduced by 60%.", "zh": "寒潮受冻时，扣减的饱腹 / 心态 / 活力减免60%"}},
-        {"cost": 35, "buff": 201860, "description": {"en": "When affected by cold waves, Satiety/Morale/Vitality loss is reduced by 65%.", "zh": "寒潮受冻时，扣减的饱腹 / 心态 / 活力减免65%"}},
-        {"cost": 40, "buff": 201870, "description": {"en": "When affected by cold waves, Satiety/Morale/Vitality loss is reduced by 70%.", "zh": "寒潮受冻时，扣减的饱腹 / 心态 / 活力减免70%"}},
-        {"cost": 50, "buff": 201880, "description": {"en": "When affected by cold waves, Satiety/Morale/Vitality loss is reduced by 75%.", "zh": "寒潮受冻时，扣减的饱腹 / 心态 / 活力减免75%"}}
+        {"cost": 25, "buff": 201840, "description": {"en": "When affected by Cold Waves, Satiety/Morale/Life loss is reduced by 55%.", "zh": "寒潮受冻时，扣减的饱腹 / 心态 / 生命减免55%"}},
+        {"cost": 30, "buff": 201850, "description": {"en": "When affected by Cold Waves, Satiety/Morale/Life loss is reduced by 60%.", "zh": "寒潮受冻时，扣减的饱腹 / 心态 / 生命减免60%"}},
+        {"cost": 35, "buff": 201860, "description": {"en": "When affected by Cold Waves, Satiety/Morale/Life loss is reduced by 65%.", "zh": "寒潮受冻时，扣减的饱腹 / 心态 / 生命减免65%"}},
+        {"cost": 40, "buff": 201870, "description": {"en": "When affected by Cold Waves, Satiety/Morale/Life loss is reduced by 70%.", "zh": "寒潮受冻时，扣减的饱腹 / 心态 / 生命减免70%"}},
+        {"cost": 50, "buff": 201880, "description": {"en": "When affected by Cold Waves, Satiety/Morale/Life loss is reduced by 75%.", "zh": "寒潮受冻时，扣减的饱腹 / 心态 / 生命减免75%"}}
       ],
       "effects": [
         {"id": 200201840, "copyFrom": 200201830, "fields": {"FloatValue0": 0.55}},
@@ -667,6 +668,27 @@
         {"id": 201860, "copyFrom": 201830, "fields": {"EffectConfigId": 200201860}},
         {"id": 201870, "copyFrom": 201830, "fields": {"EffectConfigId": 200201870}},
         {"id": 201880, "copyFrom": 201830, "fields": {"EffectConfigId": 200201880}}
+      ]
+    },
+    {
+      "id": 2019,  // Fortified
+      "enabled": false,
+      "levelText": {"en": "-10% / -20% / -30% / -40% / -50%", "zh": "-10% / -20% / -30% / -40% / -50%"},
+      "levels": [
+        {},
+        {},
+        {},
+        {"cost": 25, "buff": 201940, "description": {"en": "Zombie bite damage to doors, windows and defense structures reduced by 40%.", "zh": "丧尸啃咬门窗和防御装置的伤害降低40%"}},
+        {"cost": 30, "buff": 201950, "description": {"en": "Zombie bite damage to doors, windows and defense structures reduced by 50%.", "zh": "丧尸啃咬门窗和防御装置的伤害降低50%"}}
+      ],
+      "effects": [
+        // FloatValue0 is the share of bite damage taken off.
+        {"id": 200201940, "copyFrom": 200201930, "fields": {"FloatValue0": 0.4}},
+        {"id": 200201950, "copyFrom": 200201930, "fields": {"FloatValue0": 0.5}}
+      ],
+      "buffs": [
+        {"id": 201940, "copyFrom": 201930, "fields": {"EffectConfigId": 200201940}},
+        {"id": 201950, "copyFrom": 201930, "fields": {"EffectConfigId": 200201950}}
       ]
     },
 
@@ -784,10 +806,10 @@
       ]
     },
     {
-      "id": 5109,  // Old Friend
+      "id": 5109,  // Trusty Robot
       "enabled": false,
       "copyFrom": 1001,
-      "name": { "en": "Old Friend", "zh": "老伙计" },
+      "name": { "en": "Trusty Robot", "zh": "老伙计" },
       "description": { "en": "Start with an HK-1 sorting robot and its full set of blueprints.", "zh": "开局获得一台 HK-1 整理机器人，并掌握其全部制造图纸" },
       "levelText": { "en": "HK-1 robot", "zh": "HK-1 机器人" },
       "fields": { "ShowType": 1, "WebIcon": "../../Res/Furniture/UI_Item_Icon_jiqiren_hk1.png", "Icon": "Assets/RuntimeAssets/Texture/Furniture/UI_Item_Icon_jiqiren_hk1" },
@@ -973,15 +995,15 @@
       "enabled": false,
       "copyFrom": 2001,
       "name": { "en": "Drone Pilot", "zh": "无人机飞手" },
-      "description": { "en": "Trade drone trips are shorter (normally 60 minutes). Level 3 gives one more trade a day, level 5 two more.", "zh": "无人机交易往返时间缩短（原本为60分钟）。3级起无人机每日可交易次数+1，5级+2" },
+      "description": { "en": "Trade drone trips are shorter (normally 60 minutes). From level 3 each trade drone makes one more trade a day, at level 5 two more.", "zh": "无人机交易往返时间缩短（原本为60分钟）。3级起每架交易无人机每日可交易次数+1，5级+2" },
       "levelText": { "en": "50 / 45 / 40 / 35 / 30 minutes", "zh": "50 / 45 / 40 / 35 / 30分钟" },
       "fields": { "ShowType": 2, "WebIcon": "../../Res/icon/UI_Item_Icon_Buff_xuhangwurenji.png", "Icon": "Assets/RuntimeAssets/Texture/UI/icon/UI_Item_Icon_Buff_xuhangwurenji.png" },
       "levels": [{ "cost": 10 }, { "cost": 13 }, { "cost": 15 }, { "cost": 18 }, { "cost": 20 }],
       "gives": [
         // IntValue0 is the seconds taken off each trip (never under 60 seconds).
         { "effect": "nlp:drone-pilot", "levels": [{ "IntValue0": 600 }, { "IntValue0": 900 }, { "IntValue0": 1200 }, { "IntValue0": 1500 }, { "IntValue0": 1800 }] },
-        // FloatValue0 is the extra trades a day.
-        { "effect": "game:AE_StrangerTradeDroneExtraTrip", "levels": [{ "FloatValue0": 0 }, { "FloatValue0": 0 }, { "FloatValue0": 1 }, { "FloatValue0": 1 }, { "FloatValue0": 2 }] }
+        // FloatValue0 is the extra trades each trade drone makes a day.
+        { "effect": "nlp:trade-trips", "levels": [{ "FloatValue0": 0 }, { "FloatValue0": 0 }, { "FloatValue0": 1 }, { "FloatValue0": 1 }, { "FloatValue0": 2 }] }
       ]
     },
     {
@@ -1016,13 +1038,13 @@
       "enabled": false,
       "copyFrom": 2001,
       "name": { "en": "Trade Routes", "zh": "交易航线" },
-      "description": { "en": "The trade drone can make more trades a day (normally once). Adds to Drone Pilot.", "zh": "无人机每日可交易次数增加（原本为1次），与「无人机飞手」叠加" },
+      "description": { "en": "Each trade drone can make more trades a day (normally once). Adds to Drone Pilot.", "zh": "每架交易无人机每日可交易次数增加（原本为1次），与「无人机飞手」叠加" },
       "levelText": { "en": "+1 / +2 / +3 / +4 / +5 a day", "zh": "每日 +1 / +2 / +3 / +4 / +5次" },
       "fields": { "ShowType": 2, "WebIcon": "../../Res/icon/UI_Item_Icon_Buff_xuhangwurenji.png", "Icon": "Assets/RuntimeAssets/Texture/UI/icon/UI_Item_Icon_Buff_xuhangwurenji.png" },
       "levels": [{ "cost": 13 }, { "cost": 16 }, { "cost": 19 }, { "cost": 23 }, { "cost": 25 }],
       "gives": [
-        // FloatValue0 is the extra trades a day.
-        { "effect": "game:AE_StrangerTradeDroneExtraTrip", "levels": [{ "FloatValue0": 1 }, { "FloatValue0": 2 }, { "FloatValue0": 3 }, { "FloatValue0": 4 }, { "FloatValue0": 5 }] }
+        // FloatValue0 is the extra trades each trade drone makes a day.
+        { "effect": "nlp:trade-trips", "levels": [{ "FloatValue0": 1 }, { "FloatValue0": 2 }, { "FloatValue0": 3 }, { "FloatValue0": 4 }, { "FloatValue0": 5 }] }
       ]
     },
     {

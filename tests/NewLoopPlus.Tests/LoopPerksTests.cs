@@ -304,6 +304,17 @@ public class PerkSettingsTests
     }
 
     [Theory]
+    [InlineData(1, 0, 1)]
+    [InlineData(1, 2, 3)]
+    [InlineData(1, 5, 6)]
+    [InlineData(2, 1, 3)]
+    [InlineData(1, -1, 1)]
+    public void More_trades_adds_to_each_trade_drone_daily_trades(int game, double added, int trades)
+    {
+        Assert.Equal(trades, PerkSettings.TradesPerDay(game, added));
+    }
+
+    [Theory]
     [InlineData(150, 0.5, 75)]
     [InlineData(500, 0.25, 375)]
     [InlineData(900, 0.05, 855)]

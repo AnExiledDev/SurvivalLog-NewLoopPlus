@@ -45,7 +45,7 @@ Survival plans, bought with survival points during a run, are not changed by the
 
 With the Mod Manager 0.7.0 or newer, the Talents tab on New Loop Plus's page edits this file for you, and SAVE writes it. Saving drops the comments. The first save keeps the file as it was as `NewLoopPlus.Talents.json.bak`. Saved changes apply at the next game start.
 
-`BepInEx\config\NewLoopPlus.Talents.json` is written the first time the game starts with the mod. It is read once at game start, so edit it while the game is closed. Delete it to get the defaults back. Comments (`//`) and trailing commas are allowed. An entry that cannot be read is skipped and named in `BepInEx\new-loop-plus.log`, and the rest still apply. A file that is not valid JSON applies nothing.
+`BepInEx\config\NewLoopPlus.Talents.json` is written the first time the game starts with the mod. It is read once at game start, so edit it while the game is closed. Delete it to get the defaults back. Comments (`//`) and trailing commas are allowed. When an update changes a default entry, an entry in your file that still matches an older default is swapped for the new one at the next game start, switched on or off as before. The file from before is kept as `NewLoopPlus.Talents.json.before-update`, and the log names the entries. An entry that cannot be read is skipped and named in `BepInEx\new-loop-plus.log`, and the rest still apply. A file that is not valid JSON applies nothing.
 
 Every talent in the default file starts switched off. Set `"enabled": true` on one to add it to the loop rewards.
 
@@ -63,13 +63,13 @@ Every talent in the default file starts switched off. Set `"enabled": true` on o
 | Shut-In | 2007 | While you are Lonely, you recover 1 Morale every 5 / 4 / 3 / 2 / 1 hours. |
 | Early Riser | 1001 | Five more levels: 8 / 9 / 10 / 12 / 14 more hours before the disaster. |
 | Savings Account | 1002 | Five more levels: $700 / $800 / $900 / $1000 / $1200 more money before the disaster. |
-| Encumbrance | 1003 | Five more levels: 3.5 / 4 / 4.5 / 5 / 6 kg more shopping weight. |
-| Clearance | 1004 | Five more levels: 35 / 40 / 45 / 50 / 55% off supplies that keep less than 5 days. |
+| Encumbrance | 1003 | Five more levels: 4.2 / 4.8 / 5.4 / 6 / 7.2 kg more Max Load. |
+| Clearance | 1004 | Five more levels: 35 / 40 / 45 / 50 / 55% off supplies with less than 5 days of shelf life left. |
 | Bulk Bargains | 1005 | Five more levels: 30 / 35 / 40 / 45 / 50% off when buying 6 or more. |
-| Hoarding Habit | 1007 | Five more levels: 9 / 10 / 11 / 12 / 15 random food items left in your home's cabinets. |
+| Hoarding Habit | 1007 | Five more levels: 14 / 16 / 18 / 20 / 24 food items from your last life left in your home's cabinets and fridge (9 / 10 / 11 / 12 / 15 in a save under the Autumn rules). |
 | Resourceful Management | 1011 | Five more levels: a loan limit of 2400 / 3000 / 3800 / 4600 / 5500. The phone's three bigger loans go up with the level, so the biggest is always your limit. |
-| Interior Decorator | 1012 | Five more levels: 20 / 25 / 30 / 35 / 40% off furniture. |
-| Quick Fortification | 2005 | Five more levels: fix windows and doors 90 / 105 / 120 / 135 / 150% more efficiently. The game's five levels go up by 15% each. |
+| Interior Decorator | 1012 | Five more levels: 20 / 25 / 30 / 35 / 40% off furniture bought with money at the Furniture Store (not Furniture Plans). |
+| Quick Fortification | 2005 | Five more levels: repairs to doors and windows are 90 / 105 / 120 / 135 / 150% more effective, and each Repair Part restores half that much more on defense structures. The game's five levels go up by 15% each. |
 | Gratitude | 2008 | Five more levels: a fulfilled wish's status lasts 15 / 18 / 21 / 24 / 30 hours longer. |
 | Mental Toughness | 2010 | Five more levels, with more than one use: +80 Morale twice, +90 twice, +90 three times, +100 three times, +100 four times. Each use also gives Tranquility. |
 | Energy Saver | 2011 | Five more levels: power use 25 / 30 / 35 / 40 / 50% lower. |
@@ -77,7 +77,8 @@ Every talent in the default file starts switched off. Set `"enabled": true` on o
 | Deep Freeze | 2014 | Five more levels: food spoils 55 / 65 / 75 / 85 / 90% slower in the Refrigerator. |
 | Mold Master | 2015 | Eight levels in all: 15 / 30 / 45 / 60 / 70 / 80 / 90 / 100% less quality penalty from spoiled ingredients. The game's level 3 already takes off all of it, so levels 2 and 3 are weaker than before. |
 | Long Harvest | 2016 | Five more levels: the harvest window lasts 130 / 160 / 200 / 250 / 300% longer. |
-| Cold-Resistant Constitution | 2018 | Five more levels: cold waves take 55 / 60 / 65 / 70 / 75% less Satiety, Morale and Vitality. |
+| Cold-Resistant Constitution | 2018 | Five more levels: cold waves take 55 / 60 / 65 / 70 / 75% less Satiety, Morale and Life. |
+| Fortified | 2019 | Two more levels: zombies do 40 / 50% less bite damage to doors, windows and defense structures. |
 | Prepper | 5101 | +1 / +2 / +3 hours before the disaster, +0.5 / +1 / +1.5 kg shopping weight. |
 | Insulated Pack | 5102 | Backpack items keep 2 / 3 / 4 times as long. |
 | Quick Rest | 5103 | Resting restores stamina 10 / 20 / 30% faster. |
@@ -86,7 +87,7 @@ Every talent in the default file starts switched off. Set `"enabled": true` on o
 | Solar Engineer | 5106 | Solar panels make 15 / 30 / 45% more power. |
 | Trapper | 5107 | Traps catch prey 10 / 20 / 30% more often. |
 | Quick Learner | 5108 | Production XP +25 / +50 / +75%. |
-| Old Friend | 5109 | Start with an HK-1 sorting robot and its full set of blueprints. |
+| Trusty Robot | 5109 | Start with an HK-1 sorting robot and its full set of blueprints. |
 | Light Footed | 5110 | Exposure builds 10 / 20 / 30% slower while exploring. |
 | Interest | 5111 | As each new loop starts, 5 / 10 / 15% interest on the Planning Points kept from the last one. |
 | Safety Net | 5112 | A run that pays fewer than 100 / 200 / 300 Planning Points is topped up to that amount as the next loop starts. |
@@ -99,10 +100,10 @@ Every talent in the default file starts switched off. Set `"enabled": true` on o
 | Tinkerer | 5119 | Crafting at a workbench has a 5 / 10 / 15 / 20 / 30% chance to give one of the materials back. |
 | Family Recipe | 5120 | Fresh ingredients and exact recipes add +3 / +6 / +9 / +12 / +15 more cooking quality (normally +10 each). From level 3, multi-pot cooking unlocks at Cooking Level 1 instead of 3. |
 | Brewmaster | 5121 | Brewing takes 10 / 20 / 30 / 40 / 50% less time. At levels 3 and 4 each bottle needs 10% less Satiety, at level 5 20% less, so a brew gives more bottles. |
-| Drone Pilot | 5122 | Trade drone trips take 50 / 45 / 40 / 35 / 30 minutes (normally 60). Level 3 gives one more trade a day, level 5 two more. |
-| Hardened Defenses | 5123 | Zombies do 10 / 20 / 30 / 40 / 50% less bite damage to doors, windows and defenses. |
+| Drone Pilot | 5122 | Trade drone trips take 50 / 45 / 40 / 35 / 30 minutes (normally 60). From level 3 each trade drone makes one more trade a day, at level 5 two more. |
+| Hardened Defenses | 5123 | Zombies do 10 / 20 / 30 / 40 / 50% less bite damage to doors, windows and defenses. It does the same as the game's Fortified, so it is left off the list wherever the game offers Fortified, unless you already have some of it. |
 | Long-Range Scavenging | 5124 | The drone can go scavenging 1 / 2 / 3 / 4 / 5 more times a day (normally once). |
-| Trade Routes | 5125 | The trade drone can make 1 / 2 / 3 / 4 / 5 more trades a day (normally once). Adds to Drone Pilot. |
+| Trade Routes | 5125 | Each trade drone can make 1 / 2 / 3 / 4 / 5 more trades a day (normally once). Adds to Drone Pilot. |
 | Packed Fresh | 5126 | Backpack food keeps 1.1 / 1.2 / 1.3 / 1.4 / 1.5 / 1.6 / 1.7 / 1.8 / 1.9 / 2.0 times as long. Adds to Insulated Pack and the Insulated Backpack survival plan. |
 | Quick Hands | 5127 | Crafting at a workbench takes 5 / 10 / 15 / 20 / 25 / 30 / 35 / 40 / 45 / 50% less time. |
 | Good Neighbor | 5128 | Each basket sent to the neighbor or your companion gives 5 / 10 / 15 / 20 / 25 more affinity (normally 1). |
@@ -127,6 +128,6 @@ A talent entry takes:
 | `levels` | One `{ }` per level, each with optional `cost`, `buff`, `description`, `levelText` and `fields`. More levels than the game has adds levels copied from the highest one, and fewer hides the rest. |
 | `buffs`, `effects` | Buff and effect table rows this talent changes, or makes when given a `copyFrom`. Each has an `id`, an optional `copyFrom` and `fields`. |
 | `reinforce` | `[{ "talentBuff": A, "doorWindowBuff": B }]`: while you have buff A, every door and window of your home gets buff B. |
-| `gives` | What each level gives: a list of `{ "effect": "game:<script>", "choice": { }, "levels": [{ }, ...] }`. `effect` names an effect script one of the game's talents runs, or one of New Loop Plus's own effects as `nlp:<name>`: `interest`, `safety-net`, `extra-pick`, `crisis-veteran`, `second-wind`, `lucky-finds`, `muscle-memory`, `scouts-notes`, `tinkerer`, `family-recipe`, `drone-pilot`, `good-neighbor`, `max-exposure`, `vehicle-discount`, `travel-time`, `drone-speed` and `wind-power` (needs Wind Power). The default file shows the fields each one reads. `choice` holds fields that stay the same at every level, and `levels` holds one `{ }` of fields per level (a level past the end uses the last). Each give gets its own buff and effect rows, so the talent ID must be 1000 to 9999 and a talent can have at most 10 gives. A level's `buff` is ignored when the talent has gives. |
+| `gives` | What each level gives: a list of `{ "effect": "game:<script>", "choice": { }, "levels": [{ }, ...] }`. `effect` names an effect script one of the game's talents runs, or one of New Loop Plus's own effects as `nlp:<name>`: `interest`, `safety-net`, `extra-pick`, `crisis-veteran`, `second-wind`, `lucky-finds`, `muscle-memory`, `scouts-notes`, `tinkerer`, `family-recipe`, `drone-pilot`, `trade-trips`, `good-neighbor`, `max-exposure`, `vehicle-discount`, `travel-time`, `drone-speed` and `wind-power` (needs Wind Power). The default file shows the fields each one reads. `choice` holds fields that stay the same at every level, and `levels` holds one `{ }` of fields per level (a level past the end uses the last). Each give gets its own buff and effect rows, so the talent ID must be 1000 to 9999 and a talent can have at most 10 gives. A level's `buff` is ignored when the talent has gives. |
 
 The `buffs` and `effects` lists at the bottom of the file always apply. Field names are the game's table names (`ConfigName`, `IntValue0`, `BuffSatietyDel`, `EffectConfigId` and so on). A cost set here is still multiplied by `CostMultiplier` and `TalentCostOverrides`.

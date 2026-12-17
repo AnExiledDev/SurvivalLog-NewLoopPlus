@@ -361,6 +361,20 @@ public class TalentPlanTests
         Assert.Equal(0.1, NlpPerks.Value(plan.Grants, _ => 3, NlpEffect.Interest, NlpPerks.Share), 6);
     }
 
+    // A talents file written before 1.2.24311 gives the trade drone effect the game no longer runs.
+    [Fact]
+    public void A_give_of_the_trade_drone_effect_the_game_dropped_becomes_the_mod_trade_effect()
+    {
+        var plan = Plan("""
+            { "talents": [ { "id": 3076, "gives": [ { "effect": "game:AE_StrangerTradeDroneExtraTrip", "levels": [ { "FloatValue0": 1 }, { "FloatValue0": 2 } ] } ] } ] }
+            """);
+        var grant = Assert.Single(plan.Grants);
+
+        Assert.Empty(plan.Problems);
+        Assert.Equal(NlpEffect.TradeTrips, grant.Effect);
+        Assert.Equal(2, NlpPerks.Value(plan.Grants, _ => 2, NlpEffect.TradeTrips, NlpPerks.Share), 6);
+    }
+
     [Fact]
     public void A_New_Loop_Plus_effect_the_mod_does_not_have_skips_the_talent_and_lists_the_ones_it_has()
     {

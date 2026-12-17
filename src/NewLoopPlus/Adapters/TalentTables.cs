@@ -65,6 +65,8 @@ internal sealed class TalentTables
         var index = new GameTableIndex(talents, buffs, effects);
         var game = index.Snapshot(english, chinese);
 
+        AbilityLists.UseGameTalents(game.Select(talent => talent.Id));
+
         var gameTopLevels = new Dictionary<int, int>();
 
         foreach (var talent in game)

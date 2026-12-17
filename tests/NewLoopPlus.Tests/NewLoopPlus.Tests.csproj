@@ -17,6 +17,7 @@
     <Compile Include="$(ToolkitSrc)\Core\JsText.cs" Link="Toolkit\JsText.cs" />
     <Compile Include="$(ToolkitSrc)\Core\Phrase.cs" Link="Toolkit\Phrase.cs" />
     <None Include="..\..\src\NewLoopPlus\talents.default.json" Link="talents.default.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\src\NewLoopPlus\talents.past.json" Link="talents.past.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
   <!-- The page script, as the plugin ships it, run in Jint with the Toolkit's page API against a fake root page. -->

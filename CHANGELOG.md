@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.12.7
+
+- In a save that keeps the Autumn rules, the loop rewards from the talents file show again. The game now lists only the rewards autumn had there.
+- Drone Pilot and Trade Routes give extra trades again. They stopped working with the game update. Each trade drone gets the extra trades.
+- Hardened Defenses does the same as the game's new Fortified, so it is left off the list wherever Fortified is offered. If you already have some of it, it stays.
+- Fortified gets two more levels in the talents file, up to 50% less bite damage, switched off like the other extra levels. An existing talents file doesn't get them, so add them in the Talents tab or delete the file to get every default back.
+- Hoarding Habit's extra levels now give more food in winter saves too. Before, they gave no more than level 5.
+- Encumbrance, Clearance, Interior Decorator, Quick Fortification and Cold-Resistant Constitution use the game's new wording, and Encumbrance's extra levels show the right weight.
+- Old Friend is now called Trusty Robot, since the game added a different reward called Old Friend.
+- A reward in your talents file that still matches an older default now gets the new default at the next game start. Rewards you changed are left alone, and the file from before is kept as NewLoopPlus.Talents.json.before-update.
+- Made for Survival Log 1.2.24330.
+
 ## 0.12.6
 
 - Made for Survival Log 1.2.24311.

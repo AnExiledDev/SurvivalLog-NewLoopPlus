@@ -40,6 +40,12 @@ public static class NlpEffect
     /// <summary>IntValue0: seconds cut from each trade drone trip.</summary>
     public const string DronePilot = "drone-pilot";
 
+    /// <summary>
+    /// FloatValue0: trades each trade drone can make a day on top of the one the game allows. It reads FloatValue0 because the
+    /// game's AE_StrangerTradeDroneExtraTrip did, which this replaces; the game stopped reading it in 1.2.
+    /// </summary>
+    public const string TradeTrips = "trade-trips";
+
     /// <summary>IntValue0: affinity added to each basket sent to the neighbor or the companion.</summary>
     public const string GoodNeighbor = "good-neighbor";
 
@@ -60,8 +66,17 @@ public static class NlpEffect
 
     public static readonly IReadOnlyList<string> All = new[]
     {
-        Interest, SafetyNet, ExtraPick, CrisisVeteran, SecondWind, LuckyFinds, MuscleMemory, ScoutsNotes, Tinkerer, FamilyRecipe, DronePilot,
+        Interest, SafetyNet, ExtraPick, CrisisVeteran, SecondWind, LuckyFinds, MuscleMemory, ScoutsNotes, Tinkerer, FamilyRecipe, DronePilot, TradeTrips,
         GoodNeighbor, MaxExposure, VehicleDiscount, TravelTime, DroneSpeed, WindPower,
+    };
+
+    /// <summary>
+    /// Game effects the game no longer runs, and the New Loop Plus effect that now does their job. A talents file
+    /// written before the change keeps working: its give is read as the new one, with the same fields.
+    /// </summary>
+    public static readonly IReadOnlyDictionary<string, string> Replaced = new Dictionary<string, string>
+    {
+        ["game:AE_StrangerTradeDroneExtraTrip"] = "nlp:" + TradeTrips,
     };
 }
 

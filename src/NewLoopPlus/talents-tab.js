@@ -32,6 +32,8 @@
   const FIRST_NEW = 5001;
   const LAST_ID = 9999;
   const NLP_PREFIX = 'nlp:';
+  // Game effects the game stopped running, and the New Loop Plus effect that does their job now (NlpEffect.Replaced).
+  const REPLACED = { 'game:AE_StrangerTradeDroneExtraTrip': 'nlp:trade-trips' };
 
   // Rewards the game left without an effect. New Loop Plus writes one effect row per level; the tab edits one number of it.
   const FINISHED = {
@@ -200,6 +202,12 @@
     line: (v, zh) => '-' + fmt(v.IntValue0 / 60) + (zh ? '分钟' : ' min'),
     desc: (v, zh) => zh ? '无人机交易往返时间缩短' + fmt(v.IntValue0 / 60) + '分钟' : 'Trade drone trips take ' + plural(v.IntValue0 / 60, 'minute') + ' less.' });
 
+  fx({ id: 'nlp:trade-trips', src: 'nlp', nlp: 'trade-trips', cat: 'money', scripts: [],
+    en: 'More drone trades', zh: '无人机交易次数', what: ['Each trade drone can make more trades a day (normally once).', '每架交易无人机每日可交易次数增加（原本为1次）。'],
+    params: [num('FloatValue0', 'More trades a day', '每日额外次数', ['', ''], [1, 2, 3], { min: 0 })],
+    line: (v, zh) => '+' + fmt(v.FloatValue0) + (zh ? '次' : ''),
+    desc: (v, zh) => zh ? '每架交易无人机每日可交易次数+' + fmt(v.FloatValue0) : 'Each trade drone can make ' + plural(v.FloatValue0, 'more trade') + ' a day.' });
+
   fx({ id: 'nlp:good-neighbor', src: 'nlp', nlp: 'good-neighbor', cat: 'body', scripts: [],
     en: 'More affinity per basket', zh: '吊篮好感度', what: ['Each basket sent to the neighbor or your companion gives more affinity.', '每次用吊篮给邻居或同伴送物，增加的好感度提高。'],
     params: [num('IntValue0', 'More affinity', '额外好感度', ['', ''], [5, 10, 15], { min: 0 })],
@@ -365,6 +373,8 @@
 
   function giveFor(fileGive, tid, count) {
     if (!isObj(fileGive) || typeof fileGive.effect !== 'string') return null;
+
+    if (Object.prototype.hasOwnProperty.call(REPLACED, fileGive.effect)) fileGive = Object.assign({}, fileGive, { effect: REPLACED[fileGive.effect] });
 
     if (fileGive.effect.indexOf(NLP_PREFIX) === 0) return nlpGiveFor(fileGive, tid, count);
 

@@ -14,6 +14,7 @@ public class TalentFileTests
     private static readonly int[] NewRewards = Enumerable.Range(5101, 36).ToArray();
     private static readonly int[] FiveLevelTalentsMadeTen = { 1001, 1002, 1003, 1004, 1005, 1007, 2005, 2008, 2010 };
     private static readonly int[] ThreeLevelTalentsMadeEight = { 1011, 1012, 2011, 2013, 2014, 2015, 2016, 2018 };
+    private static readonly int[] ThreeLevelTalentsMadeFive = { 2019 };
 
     private static TalentFile DefaultFile() => TalentFile.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "talents.default.json")));
 
@@ -146,7 +147,7 @@ public class TalentFileTests
         var file = DefaultFile();
 
         Assert.Empty(file.Problems);
-        Assert.Equal(CutTalentsThatWork.Concat(CutTalentsFinishedByTheMod).Concat(NewRewards).Concat(FiveLevelTalentsMadeTen).Concat(ThreeLevelTalentsMadeEight).OrderBy(id => id), file.Talents.Select(talent => talent.Id).OrderBy(id => id));
+        Assert.Equal(CutTalentsThatWork.Concat(CutTalentsFinishedByTheMod).Concat(NewRewards).Concat(FiveLevelTalentsMadeTen).Concat(ThreeLevelTalentsMadeEight).Concat(ThreeLevelTalentsMadeFive).OrderBy(id => id), file.Talents.Select(talent => talent.Id).OrderBy(id => id));
         Assert.All(file.Talents, talent => Assert.False(talent.Enabled));
         Assert.Empty(file.ReinforceGroups());
     }
@@ -222,10 +223,67 @@ public class TalentFileTests
             Assert.All(added, level => Assert.Contains(talent.Buffs, buff => buff.Id == level.Buff && buff.CopyFrom is not null));
             Assert.Equal(5, talent.Buffs.Select(buff => buff.Id).Distinct().Count());
             Assert.All(talent.Buffs, buff => Assert.Contains(buff.Fields, set => set.Field == "EffectConfigId" && talent.Effects.Any(effect => set.Value == new FieldValue.Number(effect.Id))));
-            // Quick Fortification's game text names no numbers, so it keeps it.
-            if (id != 2005) Assert.NotNull(talent.LevelText);
+            Assert.NotNull(talent.LevelText);
         }
     }
+
+    // Fortified (new in 1.2.24311) takes over from Hardened Defenses, which went to 50%, so it gets two levels to reach it.
+    [Fact]
+    public void Fortified_gets_two_more_levels_up_to_half_the_bite_damage_each_with_its_own_buff_and_effect()
+    {
+        var talent = DefaultFile().Talents.Single(entry => entry.Id == 2019);
+        var added = talent.Levels!.Skip(3).ToList();
+
+        Assert.Equal(5, talent.Levels!.Count);
+        Assert.Equal(new int?[] { 201940, 201950 }, added.Select(level => level.Buff));
+        Assert.All(added, level => Assert.True(level.Cost > 0 && level.Description is not null));
+        Assert.Equal(new[] { 0.4, 0.5 }, talent.Effects.Select(effect => Number(effect.Fields, "FloatValue0")));
+        Assert.All(talent.Effects, effect => Assert.Equal(200201930, effect.CopyFrom));
+    }
+
+    // The game's levels add 600, 1200 ... 3600 and the game's 1.2 text calls 600 0.6 kg, so the value is in grams.
+    [Fact]
+    public void Each_added_Encumbrance_level_says_the_weight_its_effect_adds()
+    {
+        var talent = DefaultFile().Talents.Single(entry => entry.Id == 1003);
+
+        foreach (var (level, effect) in talent.Levels!.Skip(5).Zip(talent.Effects))
+        {
+            var kg = (Number(effect.Fields, "IntValue0") / 1000).ToString(System.Globalization.CultureInfo.InvariantCulture);
+
+            Assert.EndsWith(" " + kg + " kg", level.Description!.En);
+            Assert.EndsWith(kg + "KG", level.Description!.Zh);
+        }
+    }
+
+    // Since 1.2.24311 a winter save hands out IntValue3 items and an autumn save IntValue1. Levels copied from level 5
+    // with only IntValue1 set gave a winter save no more than level 5 did.
+    [Fact]
+    public void Each_added_Hoarding_Habit_level_gives_more_in_winter_and_autumn_saves()
+    {
+        var talent = DefaultFile().Talents.Single(entry => entry.Id == 1007);
+        var autumn = talent.Effects.Select(effect => Number(effect.Fields, "IntValue1")).Prepend(8).ToList();
+        var winter = talent.Effects.Select(effect => Number(effect.Fields, "IntValue3")).Prepend(12).ToList();
+
+        Assert.Equal(5, talent.Effects.Count);
+        Assert.All(autumn.Zip(autumn.Skip(1)), pair => Assert.True(pair.Second > pair.First));
+        Assert.All(winter.Zip(winter.Skip(1)), pair => Assert.True(pair.Second > pair.First));
+        Assert.All(talent.Levels!.Skip(5).Zip(winter.Skip(1)), pair => Assert.Contains(" " + pair.Second + " food items", pair.First.Description!.En));
+    }
+
+    // The game stopped running AE_StrangerTradeDroneExtraTrip in 1.2.24311, so Drone Pilot and Trade Routes did nothing.
+    [Fact]
+    public void No_default_reward_gives_an_effect_the_game_stopped_running()
+    {
+        var gives = DefaultFile().Talents.SelectMany(talent => talent.Gives).ToList();
+
+        Assert.DoesNotContain(gives, give => NlpEffect.Replaced.ContainsKey(give.Effect));
+        Assert.Contains(DefaultFile().Talents.Single(entry => entry.Id == 5122).Gives, give => give.Effect == "nlp:" + NlpEffect.TradeTrips);
+        Assert.Equal("nlp:" + NlpEffect.TradeTrips, Assert.Single(DefaultFile().Talents.Single(entry => entry.Id == 5125).Gives).Effect);
+    }
+
+    private static double Number(System.Collections.Generic.IReadOnlyList<FieldSet> fields, string field) =>
+        Assert.IsType<FieldValue.Number>(Assert.Single(fields, set => set.Field == field).Value).Value;
 
     [Fact]
     public void Enabling_every_default_talent_builds_without_a_problem()
@@ -251,12 +309,12 @@ public class TalentFileTests
         {
             "AE_BackpackShelfLife", "AE_CompressValueRate", "AE_ExposureReduceMultiplier", "AE_PowerSolarEfficiency", "AE_ProductionExpMultiplier",
             "AE_TrapCaptureMultiplier", "AddItemToBag_307510", "EndlessRobotGrant_HK", "PreDisaster_AddCountDownTime", "PreDisaster_AddWeight", "QuickRest", "Buff_Empty",
-            "AE_BrewSpeedUp", "AE_BrewBottleYield", "AE_StrangerTradeDroneExtraTrip", "AE_TowerBiteDamageReduce",
+            "AE_BrewSpeedUp", "AE_BrewBottleYield", "AE_TowerBiteDamageReduce",
             "AE_DroneForagingExtraTrip", "AE_ProductionSpeedMultiplier", "AE_PowerGeneratorEfficiency",
         };
 
         public System.Collections.Generic.IReadOnlyList<int> TalentLevels(int talentId) =>
-            talentId >= 5000 ? Array.Empty<int>() : talentId is 2017 or 4004 or 4006 ? new[] { 1 } : talentId is 3076 or 1011 or 1012 or 2011 or 2013 or 2014 or 2015 or 2016 or 2018 ? new[] { 1, 2, 3 } : new[] { 1, 2, 3, 4, 5 };
+            talentId >= 5000 ? Array.Empty<int>() : talentId is 2017 or 4004 or 4006 ? new[] { 1 } : talentId is 3076 or 1011 or 1012 or 2011 or 2013 or 2014 or 2015 or 2016 or 2018 or 2019 ? new[] { 1, 2, 3 } : new[] { 1, 2, 3, 4, 5 };
 
         public GiveTemplate? Template(string script, int talentId, int lv) => GameScripts.Contains(script) ? new GiveTemplate(200000009, 9) : null;
 

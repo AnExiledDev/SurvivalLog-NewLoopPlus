@@ -9,7 +9,7 @@ namespace NewLoopPlus.Adapters;
 /// Family Recipe and Drone Pilot change the game's settings, so cooking, the trade drone and their previews all
 /// show the change with nothing patched. Family Recipe adds to GlobalSetting CookingQuality_FreshBonus and
 /// CookingQuality_ExactMatchBonus and lowers CookingMultiPot_UnlockLevel; Drone Pilot shortens
-/// StrangerTradeDroneRoundtripSec; Good Neighbor adds to Neighbor_AffinitySend and Companion_AffinitySend (the affinity
+/// StrangerTradeDroneRoundtripSec; more trades a day raises StrangerTradeDroneTripsPerDay (each trade drone's limit); Good Neighbor adds to Neighbor_AffinitySend and Companion_AffinitySend (the affinity
 /// a basket gives); the vehicle discount lowers each Config_Vehicle Price, which the shop, its refund and the purchase
 /// all read. The GameKey caches of the settings are kept in step too. Max exposure and travel time are hooks
 /// (<see cref="ExploreTravelHooks"/>), told the amounts here, and so are the phone's loan choices (<see cref="LoanTierHooks"/>). The amounts follow the levels
@@ -49,7 +49,8 @@ internal sealed class PerkTables
         }
 
         var amounts = new Amounts(Perks.Whole(NlpEffect.DronePilot), Perks.Whole(NlpEffect.FamilyRecipe), (int)Math.Round(Perks.Value(NlpEffect.FamilyRecipe, NlpPerks.SecondWhole)),
-            Perks.Whole(NlpEffect.GoodNeighbor), Math.Round(Perks.Share(NlpEffect.VehicleDiscount), 4), Perks.Whole(NlpEffect.MaxExposure), Math.Round(Perks.Share(NlpEffect.TravelTime), 4), Math.Round(Perks.Share(NlpEffect.DroneSpeed), 4));
+            Perks.Whole(NlpEffect.GoodNeighbor), Math.Round(Perks.Share(NlpEffect.VehicleDiscount), 4), Perks.Whole(NlpEffect.MaxExposure), Math.Round(Perks.Share(NlpEffect.TravelTime), 4), Math.Round(Perks.Share(NlpEffect.DroneSpeed), 4),
+            Math.Round(Perks.Share(NlpEffect.TradeTrips), 4));
 
         if (amounts != _amounts)
         {
@@ -66,6 +67,8 @@ internal sealed class PerkTables
         if (config == null) return;
 
         if (Whole(config, GameKey.Key_GlobalSetting_StrangerTradeDroneRoundtripSec, "a drone trip now takes {0} seconds (game: {1})") is { } trip && GameCache.Next(GameKey._GlobalSetting_StrangerTradeDroneRoundtripSec, trip) is { } cachedTrip) GameKey._GlobalSetting_StrangerTradeDroneRoundtripSec = cachedTrip;
+
+        if (Whole(config, GameKey.Key_GlobalSetting_StrangerTradeDroneTripsPerDay, "each trade drone can now make {0} trades a day (game: {1})") is { } trades && GameCache.Next(GameKey._GlobalSetting_StrangerTradeDroneTripsPerDay, trades) is { } cachedTrades) GameKey._GlobalSetting_StrangerTradeDroneTripsPerDay = cachedTrades;
 
         if (Whole(config, GameKey.Key_GlobalSetting_CookingQuality_FreshBonus, "fresh ingredients now add {0} cooking quality (game: {1})") is { } fresh && GameCache.Next(GameKey._GlobalSetting_CookingQuality_FreshBonus, fresh) is { } cachedFresh) GameKey._GlobalSetting_CookingQuality_FreshBonus = cachedFresh;
 
@@ -117,11 +120,13 @@ internal sealed class PerkTables
     }
 
     private static bool IsAnyOffered() =>
-        Perks.IsOffered(NlpEffect.FamilyRecipe) || Perks.IsOffered(NlpEffect.DronePilot) || Perks.IsOffered(NlpEffect.GoodNeighbor) || Perks.IsOffered(NlpEffect.VehicleDiscount) || Perks.IsOffered(NlpEffect.MaxExposure) || Perks.IsOffered(NlpEffect.TravelTime) || Perks.IsOffered(NlpEffect.DroneSpeed);
+        Perks.IsOffered(NlpEffect.FamilyRecipe) || Perks.IsOffered(NlpEffect.DronePilot) || Perks.IsOffered(NlpEffect.TradeTrips) || Perks.IsOffered(NlpEffect.GoodNeighbor) || Perks.IsOffered(NlpEffect.VehicleDiscount) || Perks.IsOffered(NlpEffect.MaxExposure) || Perks.IsOffered(NlpEffect.TravelTime) || Perks.IsOffered(NlpEffect.DroneSpeed);
 
     private int ScaleWhole(string key, int value)
     {
         if (key == GameKey.Key_GlobalSetting_StrangerTradeDroneRoundtripSec) return PerkSettings.TripSeconds(value, _amounts.TripCut, _amounts.DroneCut);
+
+        if (key == GameKey.Key_GlobalSetting_StrangerTradeDroneTripsPerDay) return PerkSettings.TradesPerDay(value, _amounts.TradesAdded);
 
         if (key == GameKey.Key_GlobalSetting_Neighbor_AffinitySend || key == GameKey.Key_GlobalSetting_Companion_AffinitySend) return PerkSettings.AffinityPerBasket(value, _amounts.Affinity);
 
@@ -147,5 +152,5 @@ internal sealed class PerkTables
         }
     }
 
-    private readonly record struct Amounts(int TripCut, int CookingBonus, int LevelsSooner, int Affinity, double VehicleDiscount, int Exposure, double TravelCut, double DroneCut);
+    private readonly record struct Amounts(int TripCut, int CookingBonus, int LevelsSooner, int Affinity, double VehicleDiscount, int Exposure, double TravelCut, double DroneCut, double TradesAdded);
 }

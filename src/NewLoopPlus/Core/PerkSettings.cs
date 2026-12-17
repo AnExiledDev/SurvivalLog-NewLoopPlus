@@ -47,6 +47,9 @@ public static class PerkSettings
     /// <summary>The most travel time gets cut.</summary>
     public const double MaxTravelCut = 0.9;
 
+    /// <summary>Trades each trade drone can make a day: the game's count plus the extra ones owned, rounded.</summary>
+    public static int TradesPerDay(int gameTrades, double added) => gameTrades + Math.Max(0, (int)Math.Round(added));
+
     /// <summary>The affinity a basket gives, with <paramref name="added"/> on top.</summary>
     public static int AffinityPerBasket(int gameAffinity, double added) => gameAffinity + Math.Max(0, (int)Math.Round(added));
 
