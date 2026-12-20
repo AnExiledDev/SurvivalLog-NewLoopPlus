@@ -11,10 +11,10 @@ Description (Steam BBCode):
 [h2]Before you subscribe[/h2]
 [list]
 [*]This is a BepInEx mod. Install BepInEx 6 first with [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857711972]this guide[/url]. The game's mod menu can't load it.[/*]
-[*]It also needs [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857695440]Exiled's Toolkit[/url] 0.30.0 or later and [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857707463]Mod Manager[/url] 0.22.1 or later. Mod Manager also adds a Talents tab for editing loop rewards in game. With [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857916432]Wind Power[/url], two more rewards show up.[/*]
+[*]It also needs [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857695440]Exiled's Toolkit[/url] 0.33.0 or later and [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857707463]Mod Manager[/url] 0.22.1 or later. Mod Manager also adds a Talents tab for editing loop rewards in game. With [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857916432]Wind Power[/url], two more rewards show up.[/*]
 [*]BepInEx mods can do anything on your PC, and nobody checks them. Only install mods from authors you trust.[/*]
 [*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857707463]Mod Manager[/url] installs this mod when you subscribe and removes it when you unsubscribe. Before you unsubscribe, read Uninstall below.[/*]
-[*]Made for Survival Log 1.2.24330. A game update can break it until the mod is updated.[/*]
+[*]Made for Survival Log 1.2.24510. A game update can break it until the mod is updated.[/*]
 [/list]
 
 Want a fresh loop without waiting for your character to die? New Loop Plus adds an End Run button to the pause menu. Confirm, and the run ends just as if your character died, with the normal death screen, points and save. It also lets you change how many Planning Points a run earns and what loop rewards cost.
@@ -50,10 +50,10 @@ For bugs, send BepInEx\LogOutput.log and BepInEx\new-loop-plus.log.
 [h2]简体中文[/h2]
 [list]
 [*]这是一个 BepInEx 模组。请先按[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857711972]这篇教程[/url]安装 BepInEx 6。游戏的模组菜单无法加载它。[/*]
-[*]还需要 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857695440]Exiled's Toolkit[/url] 0.30.0 或更高版本和 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857707463]Mod Manager[/url] 0.22.1 或更高版本。Mod Manager 还会多一个「天赋」页，可以在游戏里编辑轮回奖励。装了 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857916432]Wind Power[/url] 时，会多出两个奖励。[/*]
+[*]还需要 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857695440]Exiled's Toolkit[/url] 0.33.0 或更高版本和 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857707463]Mod Manager[/url] 0.22.1 或更高版本。Mod Manager 还会多一个「天赋」页，可以在游戏里编辑轮回奖励。装了 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857916432]Wind Power[/url] 时，会多出两个奖励。[/*]
 [*]BepInEx 模组能在你的电脑上做任何事，且无人审核。只安装你信任的作者的模组。[/*]
 [*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857707463]Mod Manager[/url] 会在你订阅时自动安装本模组，取消订阅时自动移除。取消订阅前，请先看下面的「卸载」。[/*]
-[*]适用于 Survival Log 1.2.24330。游戏更新后模组可能暂时失效，直到模组更新为止。[/*]
+[*]适用于 Survival Log 1.2.24510。游戏更新后模组可能暂时失效，直到模组更新为止。[/*]
 [/list]
 
 不想等角色死亡就开始新的轮回？New Loop Plus 在暂停菜单里加了一个「结束本局」按钮。确认后，本局会像角色死亡一样结束：照常显示结算界面、结算并存档。你还可以调整每局获得的信念点和天赋升级的消耗。

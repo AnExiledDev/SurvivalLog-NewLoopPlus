@@ -11,10 +11,11 @@ using LanguageMap = Il2CppSystem.Collections.Generic.Dictionary<string, string>;
 namespace NewLoopPlus.Adapters;
 
 /// <summary>
-/// Writes the talents file into the game's effect, buff and talent tables and its two language maps, once the game has
-/// loaded them. It writes again only if the game loads the tables afresh, so it never fights the cost scaling, which
-/// treats whatever it finds there as the game's price. Before writing, it reads the game's loop rewards for the
-/// Talents tab, which needs them as the game made them.
+/// Writes the talents file into the game's effect, buff and talent tables and its text tables, once the game has loaded
+/// them. It writes the rows again only if the game loads the tables afresh, so it never fights the cost scaling, which
+/// treats whatever it finds there as the game's price. The text goes in again whenever the game makes new text tables,
+/// such as when the player picks a translation pack. Before writing, it reads the game's loop rewards for the Talents
+/// tab, which needs them as the game made them.
 /// </summary>
 internal sealed class TalentTables
 {
@@ -26,6 +27,8 @@ internal sealed class TalentTables
     private readonly Action<string> _log;
     private readonly bool _endlessEverywhere;
     private (IntPtr Talents, IntPtr Buffs, IntPtr Effects) _applied;
+    private (IntPtr English, IntPtr Chinese, IntPtr Pack) _textAt;
+    private IReadOnlyList<TextEntry> _lines = Array.Empty<TextEntry>();
     private readonly WakeGate _wake = new(CheckSeconds);
 
     public TalentTables(TalentFile file, TalentsTab tab, Action<string> log, bool endlessEverywhere)
@@ -46,8 +49,9 @@ internal sealed class TalentTables
         var effects = config?._Config_Effect_Dict;
         var english = config?.customCache?.EnglishLanguageMap;
         var chinese = config?.customCache?.ChineseLanguageMap;
+        var text = GameText.Of(config);
 
-        if (talents == null || buffs == null || effects == null || english == null || chinese == null) return;
+        if (config == null || talents == null || buffs == null || effects == null || english == null || chinese == null || text == null) return;
 
         if (talents.Count == 0 || buffs.Count == 0 || effects.Count == 0) return;
 
@@ -55,6 +59,8 @@ internal sealed class TalentTables
 
         if (tables == _applied)
         {
+            if (text.Pointers != _textAt) Write(text, _lines);
+
             _wake.Done();
 
             return;
@@ -93,11 +99,8 @@ internal sealed class TalentTables
             if (problem != null) problems.Add(problem);
         }
 
-        foreach (var text in plan.Texts)
-        {
-            english[text.Key] = text.En;
-            chinese[text.Key] = text.Zh;
-        }
+        _lines = plan.Texts;
+        Write(text, _lines);
 
         if (_endlessEverywhere) OfferEndlessRewardsEverywhere(talents);
 
@@ -113,6 +116,13 @@ internal sealed class TalentTables
         Report(plan, problems);
         _wake.Done();
         ScaleTicker.Wake();
+    }
+
+    private void Write(GameText text, IReadOnlyList<TextEntry> lines)
+    {
+        foreach (var line in lines) text.Write(line.Key, line.En, line.Zh);
+
+        _textAt = text.Pointers;
     }
 
     /// <summary>

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.12.8
+
+- Made for Survival Log 1.2.24510. Needs Exiled's Toolkit 0.33.0 or newer.
+- If you play with a community translation pack, the names and descriptions of the rewards your talents file adds or changes now show. Before, you could see text keys in their place.
+
 ## 0.12.7
 
 - In a save that keeps the Autumn rules, the loop rewards from the talents file show again. The game now lists only the rewards autumn had there.
