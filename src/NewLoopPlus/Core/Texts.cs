@@ -16,9 +16,11 @@ public static class Texts
         "The run ends now and is settled as if your character had died.",
         "本局将立即结束，按角色死亡结算。");
 
-    public static readonly Phrase PointsLine = new(
-        "You will get {0} Planning Points: {1} from survival points, {2} from crises and {3} from days survived.",
-        "将获得信念点{0}：生存点{1}，危机{2}，生存天数{3}。");
+    public static readonly Counted PointsLine = new(
+        new("You will get {0} Planning Point: {1} from survival points, {2} from crises and {3} from days survived.",
+            "将获得信念点{0}：生存点{1}，危机{2}，生存天数{3}。"),
+        new("You will get {0} Planning Points: {1} from survival points, {2} from crises and {3} from days survived.",
+            "将获得信念点{0}：生存点{1}，危机{2}，生存天数{3}。"));
 
     public static readonly Phrase PointsUnknown = new(
         "New Loop Plus couldn't work out your Planning Points. The death screen will show them.",
@@ -47,9 +49,13 @@ public static class Texts
 
     public static readonly Phrase TalentsNotSaved = new("Not saved:", "未保存：");
 
-    public static readonly Phrase InterestPaid = new("Interest: +{0} Planning Points", "利息：+{0}信念点");
+    public static readonly Counted InterestPaid = new(
+        new("Interest: +{0} Planning Point", "利息：+{0}信念点"),
+        new("Interest: +{0} Planning Points", "利息：+{0}信念点"));
 
-    public static readonly Phrase SafetyNetPaid = new("Safety Net: +{0} Planning Points", "保底：+{0}信念点");
+    public static readonly Counted SafetyNetPaid = new(
+        new("Safety Net: +{0} Planning Point", "保底：+{0}信念点"),
+        new("Safety Net: +{0} Planning Points", "保底：+{0}信念点"));
 
     public static readonly Phrase SecondWindUsed = new(
         "Second Wind: you pulled through. Uses left this run: {0}",
@@ -57,11 +63,13 @@ public static class Texts
 
     public static readonly Phrase MuscleMemoryUsed = new("Muscle Memory: some of your skill levels came back.", "肌肉记忆：部分技能等级恢复了。");
 
-    public static readonly Phrase ScoutsNotesUsed = new("Scout's Notes: {0} trading posts are marked on the map.", "侦察笔记：地图上标出了{0}个交易点。");
+    public static readonly Counted ScoutsNotesUsed = new(
+        new("Scout's Notes: {0} trading post is marked on the map.", "侦察笔记：地图上标出了{0}个交易点。"),
+        new("Scout's Notes: {0} trading posts are marked on the map.", "侦察笔记：地图上标出了{0}个交易点。"));
 
     public static IReadOnlyList<Phrase> All { get; } = new[]
     {
-        Button, ConfirmTitle, Cancel, EndsLikeDeath, PointsLine, PointsUnknown, CasualLine, ModeSettlesLine, CannotEndNow, StillPaused, Failed,
-        TalentsSaved, TalentsNotSaved, InterestPaid, SafetyNetPaid, SecondWindUsed, MuscleMemoryUsed, ScoutsNotesUsed,
+        Button, ConfirmTitle, Cancel, EndsLikeDeath, PointsUnknown, CasualLine, ModeSettlesLine, CannotEndNow, StillPaused, Failed,
+        TalentsSaved, TalentsNotSaved, SecondWindUsed, MuscleMemoryUsed,
     };
 }

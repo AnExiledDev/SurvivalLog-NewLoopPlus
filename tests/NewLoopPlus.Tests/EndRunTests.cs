@@ -38,6 +38,26 @@ public class EndRunTests
     }
 
     [Fact]
+    public void A_run_worth_one_point_says_one_planning_point()
+    {
+        _game.Settle = new SettleInputs(2, 0.5f, false, null, 0, 1, 1, 0);
+
+        _flow.Ask();
+
+        Assert.Contains("You will get 1 Planning Point: 1 from survival points, 0 from crises and 0 from days survived.", _page.Dialogs[0].Body);
+    }
+
+    [Fact]
+    public void Big_point_totals_get_a_comma_in_every_part()
+    {
+        _game.Settle = new SettleInputs(4000, 0.5f, false, null, 0, 1, 1, 0);
+
+        _flow.Ask();
+
+        Assert.Contains("You will get 2,000 Planning Points: 2,000 from survival points", _page.Dialogs[0].Body);
+    }
+
+    [Fact]
     public void A_normal_run_whose_points_cannot_be_read_still_asks_and_says_so()
     {
         _game.Settle = null;

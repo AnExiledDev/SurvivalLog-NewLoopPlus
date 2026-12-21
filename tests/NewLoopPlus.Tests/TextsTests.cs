@@ -52,6 +52,22 @@ public class TextsTests
         var line = Texts.PointsLine.Say(isChinese, 1001, 1002, 1003, 1004);
 
         Assert.DoesNotContain("{", line);
-        Assert.All(new[] { "1001", "1002", "1003", "1004" }, number => Assert.Contains(number, line));
+        Assert.All(new[] { "1,001", "1002", "1003", "1004" }, number => Assert.Contains(number, line));
+    }
+
+    [Fact]
+    public void One_planning_point_reads_as_one()
+    {
+        Assert.Equal("Interest: +1 Planning Point", Texts.InterestPaid.Say(false, 1));
+        Assert.Equal("Safety Net: +1 Planning Point", Texts.SafetyNetPaid.Say(false, 1));
+        Assert.Equal("Safety Net: +4 Planning Points", Texts.SafetyNetPaid.Say(false, 4));
+        Assert.Equal("利息：+1信念点", Texts.InterestPaid.Say(true, 1));
+    }
+
+    [Fact]
+    public void One_marked_trading_post_reads_as_one()
+    {
+        Assert.Equal("Scout's Notes: 1 trading post is marked on the map.", Texts.ScoutsNotesUsed.Say(false, 1));
+        Assert.Equal("Scout's Notes: 3 trading posts are marked on the map.", Texts.ScoutsNotesUsed.Say(false, 3));
     }
 }

@@ -1,4 +1,5 @@
 using System;
+using System.Globalization;
 
 namespace NewLoopPlus.Core;
 
@@ -160,6 +161,9 @@ public sealed class EndRun
 
         _log($"points preview: survival {preview.Survival}, crisis {preview.Crisis}, record {preview.Record}, total {preview.Total} ({inputs})");
 
-        return Texts.PointsLine.Say(isChinese, preview.Total, preview.Survival, preview.Crisis, preview.Record);
+        return Texts.PointsLine.Say(isChinese, preview.Total, Grouped(preview.Survival), Grouped(preview.Crisis), Grouped(preview.Record));
     }
+
+    /// <summary>A number with a comma between thousands, the same as the count at the start of the line.</summary>
+    private static string Grouped(int number) => number.ToString("#,0", CultureInfo.InvariantCulture);
 }

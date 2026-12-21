@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.12.9
+
+- Made for Survival Log 1.2.24510. Needs Exiled's Toolkit 0.38.0 or newer.
+- Interest, Safety Net and the End Run confirm dialog say "1 Planning Point" where they said "1 Planning Points".
+- Scout's Notes says "1 trading post is marked" when it marks one.
+- In the End Run confirm dialog, every number of 1,000 or more has a comma.
+
 ## 0.12.8
 
 - Made for Survival Log 1.2.24510. Needs Exiled's Toolkit 0.33.0 or newer.

@@ -98,5 +98,5 @@ internal static class LoopStartBonus
     }
 
     /// <summary>A talent's payment is shown to the player; the starting bonus is a setting they chose, so it is not.</summary>
-    private readonly record struct Payment(int Points, string What, Phrase? Toast);
+    private readonly record struct Payment(int Points, string What, Counted? Toast);
 }
