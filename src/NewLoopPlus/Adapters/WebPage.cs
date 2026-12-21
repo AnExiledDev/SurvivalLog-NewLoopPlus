@@ -32,6 +32,7 @@ internal sealed class WebPage : IRunPage
         {
             ToolkitScripts = new[] { ToolkitPage.Editor },
             ExtraResources = new[] { TalentsTabResource },
+            EditorTab = TalentsTabTexts.Words(),
         };
     }
 

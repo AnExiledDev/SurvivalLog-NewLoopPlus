@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.12.10
+
+- Made for Survival Log 1.2.24510. Needs Exiled's Toolkit 0.41.0 or newer.
+- With a community translation pack, the Talents tab shows the pack's words too: its name, buttons and labels, and the names of the effects New Loop Plus adds.
+- Text the Talents tab writes from the numbers reads right at 1: "every 1 hour" in Morale while alone, "1 raw material" in Salvaged raw materials, and "1 point" in Minimum points a run pays. Survive a death's level line says "2 times per run" where it said "2x", and More drone trades says "+2 trades" where it said "+2". Text you wrote yourself doesn't change.
+- The Talents tab says "To max level: 26 points", with a colon, and "1 point" when it is 1. The window where you pick what a reward gives is titled CHOOSE WHAT IT GIVES, like its button.
+- In Chinese, the Chance, Less time, More power and More quality labels in the Talents tab use the same words as the game's effects, and the Minimum points a run pays text says what it tops a run up to.
+
 ## 0.12.9
 
 - Made for Survival Log 1.2.24510. Needs Exiled's Toolkit 0.38.0 or newer.

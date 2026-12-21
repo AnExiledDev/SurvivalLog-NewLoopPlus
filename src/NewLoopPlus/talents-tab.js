@@ -4,10 +4,12 @@
 // vuplex.postMessage("slmod|newloopplus|talents|...") and is answered through window.__slnlpTalents.
 (function () {
   if (window.__slnlpTalents) return;
-  if (!window.ExiledEditor || window.ExiledEditor.version < 1) return;
+  if (!window.ExiledEditor || window.ExiledEditor.version < 3) return;
 
-  // The shared editor from Exiled's Toolkit. It reads this tab's side from T, filled in below.
-  const T = {};
+  // The shared editor from Exiled's Toolkit. It reads this tab's side from T, filled in below, and the tab's words from
+  // T.words. The plugin puts them on the page ahead of this script, and puts them there again whenever it sends the
+  // scripts again, so T.words reads them from the page each time.
+  const T = { get words() { return window.__slnlpTalentsWords; } };
   const {
     FX, FX_BY_ID, GAME_PREFIX, L, MAX_GIVES, MAX_LEVELS, NO_SCRIPT, REWARD_ICONS, TOAST_MS, VARS, adopt, afterRemove,
     autoDesc, autoLevelText, availableOptions, baseText, cat, choose, chooseButton, clampLevel, clone, closeIcons,
@@ -19,13 +21,15 @@
     range, rawCache, rawFx, readsHtml, renderPicker, resetOrDelete, round2, roundTrips, saved, scriptOfGive, select,
     send, setPick, setText, showIconGroup, shown, showsAuto, stepper, tag, talentIcons, talentName, textIn, toRaw,
     unitOf, winEl, writeText, editorCss, searchHtml, noMatchHtml, clearSearch, onSearchKey, showSelectedRow, fitHeight,
-    watchHeight, renderAfterChange, watchPresses, keepSelectionInView, gameCardsHtml, RAW_NOTE
+    watchHeight, renderAfterChange, watchPresses, keepSelectionInView, gameCardsHtml, RAW_NOTE, Lf, Ln, say, zhOf, packWords
   } = window.ExiledEditor.make(T);
 
   const PREFIX = 'slmod|newloopplus|';
   const GUID = 'com.dev.survivallog.newloopplus';
   const TAB_ID = 'talents';
-  const TITLE = { en: 'Talents', zh: '天赋' };
+  // Mod Manager asks for the title in English or Chinese. A translation's word for it comes first.
+  const titleIn = zh => Object.prototype.hasOwnProperty.call(packWords(), 'Talents') ? packWords().Talents : zh ? zhOf('Talents') : 'Talents';
+  const TITLE = { get en() { return titleIn(false); }, get zh() { return titleIn(true); } };
   const FILE_NAME = 'NewLoopPlus.Talents.json';
   const STYLE_ID = 'slnlp-talents-css';
   const CUT = [1006, 2017, 3076, 4004, 4006];
@@ -103,147 +107,147 @@
   // ---- New Loop Plus: the effects it gives the rewards the game left unfinished. ----
 
   fx({ id: 'nlp:supplier', src: 'nlp', cat: 'items', script: 'PreDisaster_AddRandomItem', finishes: [1008],
-    en: 'Special supplier', zh: '特殊供应商', what: ['Rare medicine waiting in your home\'s cabinets before the disaster.', '灾前居所柜子里留有稀有药物。'],
-    params: [hide('IntValue0', 227), num('IntValue1', 'Rare medicines', '稀有药物', ['items', '件'], [1, 1, 2, 2, 3])],
+    en: 'Special supplier', what: 'Rare medicine waiting in your home\'s cabinets before the disaster.',
+    params: [hide('IntValue0', 227), num('IntValue1', 'Rare medicines', 'items', [1, 1, 2, 2, 3])],
     line: (v, zh) => itemCount(v.IntValue1, zh),
-    desc: (v, zh) => zh ? '灾难前，特殊供应商会在居所的柜子里留下' + fmt(v.IntValue1) + '件稀有药物' : 'Before the disaster, your Special Supplier contact leaves ' + fmt(v.IntValue1) + ' rare medicine' + (v.IntValue1 === 1 ? '' : 's') + ' in your home\'s cabinets.' });
+    desc: 'Before the disaster, your Special Supplier contact leaves {0|rare medicine} in your home\'s cabinets.' });
 
   fx({ id: 'nlp:junk', src: 'nlp', cat: 'items', script: 'PreDisaster_AddRandomItem', finishes: [2004],
-    en: 'Salvaged raw materials', zh: '回收的基础材料', what: ['Raw materials salvaged from junk, waiting in your home\'s cabinets before the disaster.', '灾前居所柜子里留有从废品中回收的基础材料。'],
-    params: [hide('IntValue0', 222), num('IntValue1', 'Raw materials', '基础材料', ['items', '件'], [3, 5, 7, 9, 12])],
+    en: 'Salvaged raw materials', what: 'Raw materials salvaged from junk, waiting in your home\'s cabinets before the disaster.',
+    params: [hide('IntValue0', 222), num('IntValue1', 'Raw materials', 'items', [3, 5, 7, 9, 12])],
     line: (v, zh) => itemCount(v.IntValue1, zh),
-    desc: (v, zh) => zh ? '灾难前，从废品中回收的' + fmt(v.IntValue1) + '件基础材料会留在居所的柜子里' : 'Before the disaster, ' + fmt(v.IntValue1) + ' raw materials salvaged from junk are left in your home\'s cabinets.' });
+    desc: 'Before the disaster, your home\'s cabinets hold {0|raw material} salvaged from junk.' });
 
   fx({ id: 'nlp:reinforce', src: 'nlp', cat: 'home', scripts: [], pickable: false, finishes: [1010],
-    en: 'Reinforce doors and windows', zh: '加固门窗', what: ['Raises the Max Durability of your home\'s doors and windows.', '提高居所门窗的耐久上限。'],
-    params: [num('IntValue0', 'Extra Max Durability', '额外耐久上限', ['points', '点'], [100, 200, 300, 400, 500], { step: 50 })],
+    en: 'Reinforce doors and windows', what: 'Raises the Max Durability of your home\'s doors and windows.',
+    params: [num('IntValue0', 'Extra Max Durability', 'points', [100, 200, 300, 400, 500], { step: 50 })],
     line: v => '+' + fmt(v.IntValue0),
-    desc: (v, zh) => zh ? '居所的门窗得到加固，耐久上限+' + fmt(v.IntValue0) : 'Your home\'s doors and windows are reinforced: +' + fmt(v.IntValue0) + ' Max Durability.' });
+    desc: 'Your home\'s doors and windows are reinforced: +{0} Max Durability.' });
 
   fx({ id: 'nlp:yoga', src: 'nlp', cat: 'body', scripts: [], pickable: false, finishes: [2006],
-    en: 'Yoga slows hunger', zh: '瑜伽减缓饥饿', what: ['After yoga, Satiety drops slower for a while.', '修炼瑜伽后一段时间内饱腹下降更慢。'],
-    params: [pct('BuffSatietyDel', 'Satiety drops slower by', '饱腹下降减少', [10, 15, 20, 25, 30], { scale: -100 })],
+    en: 'Yoga slows hunger', what: 'After yoga, Satiety drops slower for a while.',
+    params: [pct('BuffSatietyDel', 'Satiety drops slower by', [10, 15, 20, 25, 30], { scale: -100 })],
     line: v => fmt(v.BuffSatietyDel) + '%',
-    desc: (v, zh) => zh ? '修炼瑜伽后，「神清气爽」期间饱腹下降减少' + fmt(v.BuffSatietyDel) + '%' : 'After yoga, Satiety drops ' + fmt(v.BuffSatietyDel) + '% slower while Vim and Vigor lasts.' });
+    desc: 'After yoga, Satiety drops {0}% slower while Vim and Vigor lasts.' });
 
   fx({ id: 'nlp:alone', src: 'nlp', cat: 'morale', scripts: [], pickable: false, finishes: [2007],
-    en: 'Morale while alone', zh: '独处恢复心态', what: ['Morale comes back on a timer while you are Lonely.', '处于「孤独」状态时定时恢复心态。'],
-    params: [num('BuffInterval', 'Hours per Morale point', '每次恢复心态间隔', ['h', '小时'], [5, 4, 3, 2, 1], { scale: 1 / 3600, min: 0.5, step: 0.5 })],
-    line: (v, zh) => fmt(v.BuffInterval) + (zh ? '小时' : 'h'),
-    desc: (v, zh) => zh ? '处于「孤独」状态时，每' + fmt(v.BuffInterval) + '小时恢复1点心态' : 'While Lonely, recover 1 Morale every ' + fmt(v.BuffInterval) + ' hours.' });
+    en: 'Morale while alone', what: 'Morale comes back on a timer while you are Lonely.',
+    params: [num('BuffInterval', 'Hours per Morale point', 'h', [5, 4, 3, 2, 1], { scale: 1 / 3600, min: 0.5, step: 0.5 })],
+    line: '{0}h',
+    desc: 'While Lonely, recover 1 Morale every {0|hour}.' });
 
   // ---- New Loop Plus: effects it runs itself, written to the file as "nlp:<name>". ----
 
   fx({ id: 'nlp:interest', src: 'nlp', nlp: 'interest', cat: 'loop', scripts: [],
-    en: 'Interest on kept points', zh: '信念点利息', what: ['A new loop pays a share of the Planning Points you kept.', '新轮回开始时，按保留的信念点支付利息。'],
-    params: [pct('FloatValue0', 'Interest', '利息', [5, 10, 15])],
+    en: 'Interest on kept points', what: 'A new loop pays a share of the Planning Points you kept.',
+    params: [pct('FloatValue0', 'Interest', [5, 10, 15])],
     line: v => '+' + fmt(v.FloatValue0) + '%',
-    desc: (v, zh) => zh ? '新轮回开始时，获得保留信念点的' + fmt(v.FloatValue0) + '%' : 'Each new loop pays ' + fmt(v.FloatValue0) + '% interest on the Planning Points you kept.' });
+    desc: 'Each new loop pays {0}% interest on the Planning Points you kept.' });
 
   fx({ id: 'nlp:safety-net', src: 'nlp', nlp: 'safety-net', cat: 'loop', scripts: [],
-    en: 'Minimum points a run pays', zh: '信念点保底', what: ['A run that pays less is topped up to this many Planning Points as the next loop starts.', '结算的信念点不足时补足到保底值。'],
-    params: [num('IntValue0', 'At least', '至少', ['points', '点'], [100, 200, 300], { step: 50 })],
-    line: (v, zh) => fmt(v.IntValue0) + (zh ? '点' : ' points'),
-    desc: (v, zh) => zh ? '一局结算所得的信念点不足' + fmt(v.IntValue0) + '点时，在开始新轮回时补足' : 'A run that pays fewer than ' + fmt(v.IntValue0) + ' Planning Points is topped up to ' + fmt(v.IntValue0) + ' as the next loop starts.' });
+    en: 'Minimum points a run pays', what: 'A run that pays less is topped up to this many Planning Points as the next loop starts.',
+    params: [num('IntValue0', 'At least', 'points', [100, 200, 300], { step: 50 })],
+    line: '{0|point}',
+    desc: 'A run that pays fewer than {0} Planning Points is topped up to {0} as the next loop starts.' });
 
   fx({ id: 'nlp:extra-pick', src: 'nlp', nlp: 'extra-pick', cat: 'loop', scripts: [],
-    en: 'More reward choices', zh: '更多奖励选项', what: ['More rewards to choose from at the end of each day.', '每日结算时可选的奖励更多。'],
-    params: [num('IntValue0', 'More choices', '额外选项', ['', '个'], [1, 2], { min: 1 })],
+    en: 'More reward choices', what: 'More rewards to choose from at the end of each day.',
+    params: [num('IntValue0', 'More choices', '#count', [1, 2], { min: 1 })],
     line: v => '+' + fmt(v.IntValue0),
-    desc: (v, zh) => zh ? '每日结算时多' + fmt(v.IntValue0) + '个奖励选项' : plural(v.IntValue0, 'more reward choice') + ' at the end of each day.' });
+    desc: '{0|more reward choice} at the end of each day.' });
 
   fx({ id: 'nlp:crisis-veteran', src: 'nlp', nlp: 'crisis-veteran', cat: 'loop', scripts: [],
-    en: 'More points from crises', zh: '危机信念点加成', what: ['Crises and events pay more Planning Points.', '危机与事件获得更多信念点。'],
-    params: [pct('FloatValue0', 'More points', '加成', [10, 20, 30])],
+    en: 'More points from crises', what: 'Crises and events pay more Planning Points.',
+    params: [pct('FloatValue0', 'More Planning Points', [10, 20, 30])],
     line: v => '+' + fmt(v.FloatValue0) + '%',
-    desc: (v, zh) => zh ? '危机与事件获得的信念点+' + fmt(v.FloatValue0) + '%' : 'Crises and events pay ' + fmt(v.FloatValue0) + '% more Planning Points.' });
+    desc: 'Crises and events pay {0}% more Planning Points.' });
 
   fx({ id: 'nlp:second-wind', src: 'nlp', nlp: 'second-wind', cat: 'body', scripts: [],
-    en: 'Survive a death', zh: '死里逃生', what: ['When your Life runs out, you live on instead, a set number of times per run.', '生命耗尽时免于死亡，每局有次数限制。'],
-    params: [num('IntValue0', 'Times per run', '每局次数', ['', '次'], [1, 2], { min: 1 }), num('FloatValue0', 'Life left', '剩余生命', ['Life', '生命'], [30, 30], { min: 1 })],
-    line: (v, zh) => fmt(v.IntValue0) + (zh ? '次' : 'x'),
-    desc: (v, zh) => zh ? '生命耗尽时免于死亡，保留' + fmt(v.FloatValue0) + '点生命，每局' + fmt(v.IntValue0) + '次' : 'When your Life runs out, live on with ' + fmt(v.FloatValue0) + ' Life, ' + plural(v.IntValue0, 'time') + ' per run.' });
+    en: 'Survive a death', what: 'When your Life runs out, you live on instead, a set number of times per run.',
+    params: [num('IntValue0', 'Times per run', '#times', [1, 2], { min: 1 }), num('FloatValue0', 'Life left', 'Life', [30, 30], { min: 1 })],
+    line: '{0|time} per run',
+    desc: 'When your Life runs out, live on with {1} Life, {0|time} per run.' });
 
   fx({ id: 'nlp:lucky-finds', src: 'nlp', nlp: 'lucky-finds', cat: 'explore', scripts: [],
-    en: 'Lucky finds when searching', zh: '搜索幸运', what: ['A chance of one more of an item when you search a container.', '搜索容器时有几率多获得一件物品。'],
-    params: [pct('FloatValue0', 'Chance', '几率', [10, 20, 30])],
+    en: 'Lucky finds when searching', what: 'A chance of one more of an item when you search a container.',
+    params: [pct('FloatValue0', 'Chance', [10, 20, 30])],
     line: v => fmt(v.FloatValue0) + '%',
-    desc: (v, zh) => zh ? '搜索容器时，' + fmt(v.FloatValue0) + '%几率多获得一件物品' : fmt(v.FloatValue0) + '% chance of one more of an item when you search a container.' });
+    desc: '{0}% chance of one more of an item when you search a container.' });
 
   fx({ id: 'nlp:muscle-memory', src: 'nlp', nlp: 'muscle-memory', cat: 'skills', scripts: [],
-    en: 'Keep skill levels between runs', zh: '保留熟练度', what: ['A run starts with a share of the skill levels the last run gained.', '开局保留上一局熟练度提升的一部分。'],
-    params: [pct('FloatValue0', 'Share kept', '保留', [25, 50])],
+    en: 'Keep skill levels between runs', what: 'A run starts with a share of the skill levels the last run gained.',
+    params: [pct('FloatValue0', 'Share kept', [25, 50])],
     line: v => fmt(v.FloatValue0) + '%',
-    desc: (v, zh) => zh ? '开局保留上一局熟练度提升的' + fmt(v.FloatValue0) + '%' : 'Start each run with ' + fmt(v.FloatValue0) + '% of the skill levels the last run gained.' });
+    desc: 'Start each run with {0}% of the skill levels the last run gained.' });
 
   fx({ id: 'nlp:scouts-notes', src: 'nlp', nlp: 'scouts-notes', cat: 'explore', scripts: [],
-    en: 'Trading posts known from the start', zh: '开局已知交易点', what: ['Drone trading posts are on your map from the start.', '开局时地图上已显示无人机交易点。'],
-    params: [num('IntValue0', 'Trading posts', '交易点', ['', '个'], [1, 2, 3], { min: 1 })],
+    en: 'Trading posts known from the start', what: 'Drone trading posts are on your map from the start.',
+    params: [num('IntValue0', 'Trading posts', '#count', [1, 2, 3], { min: 1 })],
     line: v => '+' + fmt(v.IntValue0),
-    desc: (v, zh) => zh ? '开局时地图上已显示' + fmt(v.IntValue0) + '个无人机交易点' : 'Start with ' + plural(v.IntValue0, 'drone trading post') + ' on your map.' });
+    desc: 'Start with {0|drone trading post} on your map.' });
 
   fx({ id: 'nlp:tinkerer', src: 'nlp', nlp: 'tinkerer', cat: 'items', scripts: [],
-    en: 'Materials back from crafting', zh: '制作返还材料', what: ['A chance that crafting at a workbench gives one of the materials back.', '在工作台制作时有几率返还一份材料。'],
-    params: [pct('FloatValue0', 'Chance', '几率', [5, 10, 15, 20, 30])],
+    en: 'Materials back from crafting', what: 'A chance that crafting at a workbench gives one of the materials back.',
+    params: [pct('FloatValue0', 'Chance', [5, 10, 15, 20, 30])],
     line: v => fmt(v.FloatValue0) + '%',
-    desc: (v, zh) => zh ? '在工作台制作时，' + fmt(v.FloatValue0) + '%几率返还一份材料' : fmt(v.FloatValue0) + '% chance that crafting at a workbench gives one of the materials back.' });
+    desc: '{0}% chance that crafting at a workbench gives one of the materials back.' });
 
   fx({ id: 'nlp:family-recipe', src: 'nlp', nlp: 'family-recipe', cat: 'body', scripts: [],
-    en: 'Better cooking quality', zh: '烹饪品质加成', what: ['Fresh ingredients and exact recipes add more cooking quality, and multi-pot cooking can unlock at a lower Cooking Level.', '新鲜食材和按菜谱烹饪带来的品质加成更高，多锅烹饪可在更低的烹饪熟练度解锁。'],
-    params: [num('IntValue0', 'More quality', '品质加成', ['', ''], [3, 6, 9], { min: 0 }), num('IntValue1', 'Multi-pot levels sooner', '多锅烹饪提前', ['levels', '级'], [0, 0, 2], { min: 0 })],
+    en: 'Better cooking quality', what: 'Fresh ingredients and exact recipes add more cooking quality, and multi-pot cooking can unlock at a lower Cooking Level.',
+    params: [num('IntValue0', 'More quality', '', [3, 6, 9], { min: 0 }), num('IntValue1', 'Multi-pot levels sooner', 'levels', [0, 0, 2], { min: 0 })],
     line: v => '+' + fmt(v.IntValue0),
-    desc: (v, zh) => zh
-      ? '新鲜食材和按菜谱烹饪的品质加成各+' + fmt(v.IntValue0) + (v.IntValue1 > 0 ? '，多锅烹饪提前' + fmt(v.IntValue1) + '级解锁' : '')
-      : 'Fresh ingredients and exact recipes each add ' + fmt(v.IntValue0) + ' more cooking quality' + (v.IntValue1 > 0 ? ', and multi-pot cooking unlocks ' + plural(v.IntValue1, 'Cooking Level') + ' sooner.' : '.') });
+    desc: (v, zh) => v.IntValue1 > 0
+      ? say(zh, 'Fresh ingredients and exact recipes each add {0} more cooking quality, and multi-pot cooking unlocks {1|Cooking Level} sooner.', v.IntValue0, v.IntValue1)
+      : say(zh, 'Fresh ingredients and exact recipes each add {0} more cooking quality.', v.IntValue0) });
 
   fx({ id: 'nlp:drone-pilot', src: 'nlp', nlp: 'drone-pilot', cat: 'money', scripts: [],
-    en: 'Shorter drone trips', zh: '无人机往返更快', what: ['Trade drone trips take less time, never under a minute.', '无人机交易往返时间缩短，最短1分钟。'],
-    params: [num('IntValue0', 'Seconds shorter', '缩短秒数', ['s', '秒'], [600, 900, 1200], { min: 0, step: 60 })],
-    line: (v, zh) => '-' + fmt(v.IntValue0 / 60) + (zh ? '分钟' : ' min'),
-    desc: (v, zh) => zh ? '无人机交易往返时间缩短' + fmt(v.IntValue0 / 60) + '分钟' : 'Trade drone trips take ' + plural(v.IntValue0 / 60, 'minute') + ' less.' });
+    en: 'Shorter drone trips', what: 'Trade drone trips take less time, never under a minute.',
+    params: [num('IntValue0', 'Seconds shorter', 's', [600, 900, 1200], { min: 0, step: 60 })],
+    line: (v, zh) => say(zh, '-{0} min', v.IntValue0 / 60),
+    desc: (v, zh) => say(zh, 'Trade drone trips take {0|minute} less.', v.IntValue0 / 60) });
 
   fx({ id: 'nlp:trade-trips', src: 'nlp', nlp: 'trade-trips', cat: 'money', scripts: [],
-    en: 'More drone trades', zh: '无人机交易次数', what: ['Each trade drone can make more trades a day (normally once).', '每架交易无人机每日可交易次数增加（原本为1次）。'],
-    params: [num('FloatValue0', 'More trades a day', '每日额外次数', ['', ''], [1, 2, 3], { min: 0 })],
-    line: (v, zh) => '+' + fmt(v.FloatValue0) + (zh ? '次' : ''),
-    desc: (v, zh) => zh ? '每架交易无人机每日可交易次数+' + fmt(v.FloatValue0) : 'Each trade drone can make ' + plural(v.FloatValue0, 'more trade') + ' a day.' });
+    en: 'More drone trades', what: 'Each trade drone can make more trades a day (normally once).',
+    params: [num('FloatValue0', 'More trades a day', '', [1, 2, 3], { min: 0 })],
+    line: '+{0|trade}',
+    desc: 'Each trade drone can make {0|more trade} a day.' });
 
   fx({ id: 'nlp:good-neighbor', src: 'nlp', nlp: 'good-neighbor', cat: 'body', scripts: [],
-    en: 'More affinity per basket', zh: '吊篮好感度', what: ['Each basket sent to the neighbor or your companion gives more affinity.', '每次用吊篮给邻居或同伴送物，增加的好感度提高。'],
-    params: [num('IntValue0', 'More affinity', '额外好感度', ['', ''], [5, 10, 15], { min: 0 })],
+    en: 'More affinity per basket', what: 'Each basket sent to the neighbor or your companion gives more affinity.',
+    params: [num('IntValue0', 'More affinity', '', [5, 10, 15], { min: 0 })],
     line: v => '+' + fmt(v.IntValue0),
-    desc: (v, zh) => zh ? '每次吊篮送物好感度额外+' + fmt(v.IntValue0) : 'Each basket gives ' + fmt(v.IntValue0) + ' more affinity.' });
+    desc: 'Each basket gives {0} more affinity.' });
 
   fx({ id: 'nlp:max-exposure', src: 'nlp', nlp: 'max-exposure', cat: 'explore', scripts: [],
-    en: 'Higher Max Exposure', zh: '最大暴露上限提高', what: ['Max Exposure while exploring is higher, so trips out can last longer.', '探索时最大暴露上限提高，可以在外探索更久。'],
-    params: [num('IntValue0', 'More exposure', '上限提高', ['', ''], [50, 100, 150], { min: 0, step: 50 })],
+    en: 'Higher Max Exposure', what: 'Max Exposure while exploring is higher, so trips out can last longer.',
+    params: [num('IntValue0', 'More exposure', '', [50, 100, 150], { min: 0, step: 50 })],
     line: v => '+' + fmt(v.IntValue0),
-    desc: (v, zh) => zh ? '最大暴露上限 +' + fmt(v.IntValue0) : 'Max Exposure +' + fmt(v.IntValue0) + '.' });
+    desc: 'Max Exposure +{0}.' });
 
   fx({ id: 'nlp:vehicle-discount', src: 'nlp', nlp: 'vehicle-discount', cat: 'money', scripts: [],
-    en: 'Cheaper vehicles', zh: '载具降价', what: ['Vehicles cost less, at most 90% off.', '购买载具更便宜，最多减90%。'],
-    params: [pct('FloatValue0', 'Off the price', '降价', [10, 20, 30])],
+    en: 'Cheaper vehicles', what: 'Vehicles cost less, at most 90% off.',
+    params: [pct('FloatValue0', 'Off the price', [10, 20, 30])],
     line: v => '-' + fmt(v.FloatValue0) + '%',
-    desc: (v, zh) => zh ? '载具价格降低' + fmt(v.FloatValue0) + '%' : 'Vehicles cost ' + fmt(v.FloatValue0) + '% less.' });
+    desc: 'Vehicles cost {0}% less.' });
 
   fx({ id: 'nlp:travel-time', src: 'nlp', nlp: 'travel-time', cat: 'explore', scripts: [],
-    en: 'Faster travel before the disaster', zh: '灾前出行更快', what: ['Travel takes less time before the disaster, with or without a vehicle, at most 90% less.', '灾前出行耗时减少，有无载具均生效，最多减90%。'],
-    params: [pct('FloatValue0', 'Less time', '减少耗时', [10, 20, 30])],
+    en: 'Faster travel before the disaster', what: 'Travel takes less time before the disaster, with or without a vehicle, at most 90% less.',
+    params: [pct('FloatValue0', 'Less time', [10, 20, 30])],
     line: v => '-' + fmt(v.FloatValue0) + '%',
-    desc: (v, zh) => zh ? '灾前出行耗时减少' + fmt(v.FloatValue0) + '%' : 'Travel before the disaster takes ' + fmt(v.FloatValue0) + '% less time.' });
+    desc: 'Travel before the disaster takes {0}% less time.' });
 
   fx({ id: 'nlp:drone-speed', src: 'nlp', nlp: 'drone-speed', cat: 'money', scripts: [],
-    en: 'Faster drone trips', zh: '无人机行程更快', what: ['Every drone trip takes less time, at most 90% less and never under a minute.', '所有无人机行程耗时减少，最多减90%，最短1分钟。'],
-    params: [pct('FloatValue0', 'Less time', '减少耗时', [15, 30, 45])],
+    en: 'Faster drone trips', what: 'Every drone trip takes less time, at most 90% less and never under a minute.',
+    params: [pct('FloatValue0', 'Less time', [15, 30, 45])],
     line: v => '-' + fmt(v.FloatValue0) + '%',
-    desc: (v, zh) => zh ? '无人机行程耗时减少' + fmt(v.FloatValue0) + '%' : 'Drone trips take ' + fmt(v.FloatValue0) + '% less time.' });
+    desc: 'Drone trips take {0}% less time.' });
 
   // Offered only with Wind Power installed; it multiplies Wind Power's turbines.
   fx({ id: 'nlp:wind-power', src: 'nlp', nlp: 'wind-power', needs: 'windPower', cat: 'home', scripts: [],
-    en: 'Better wind turbines', zh: '风力增效', what: ['Wind turbines make more power. Needs Wind Power.', '风力发电机产电更多。需要Wind Power模组。'],
-    params: [pct('FloatValue0', 'More power', '产电增加', [15, 30, 45])],
+    en: 'Better wind turbines', what: 'Wind turbines make more power. Needs Wind Power.',
+    params: [pct('FloatValue0', 'More power', [15, 30, 45])],
     line: v => '+' + fmt(v.FloatValue0) + '%',
-    desc: (v, zh) => zh ? '风力发电机产电提高' + fmt(v.FloatValue0) + '%' : 'Wind turbine output increased by ' + fmt(v.FloatValue0) + '%.' });
+    desc: 'Wind turbine output increased by {0}%.' });
 
   FX.forEach(f => { FX_BY_ID[f.id] = f; });
 
@@ -586,7 +590,7 @@
 
     const icon = cat.defaultIcon;
     const e = entryFromRaw({
-      id, enabled: true, copyFrom: freshCopyFrom(2), name: { en: 'New reward', zh: '新奖励' },
+      id, enabled: true, copyFrom: freshCopyFrom(2), name: { en: 'New reward', zh: zhOf('New reward') },
       fields: { ShowType: 2, WebIcon: '../../' + icon.icon, Icon: icon.unityIcon },
       levels: [{ cost: 5 }, { cost: 10 }, { cost: 15 }], gives: []
     }, -1);
@@ -735,11 +739,11 @@
 
   // Why the tab will not save right now, or '' when it can.
   function saveBlocker() {
-    if (!st.file) return L('The talents file could not be read, so this tab will not save over it.', '无法读取天赋文件，本页不会覆盖它。');
+    if (!st.file) return L('The talents file could not be read, so this tab will not save over it.');
 
     const empty = st.entries.find(e => !e.removed && e.fresh && !e.gives.length);
 
-    if (empty) return L('Choose what it gives first: ', '请先选择效果：') + nameOf(empty, st.lang);
+    if (empty) return Lf('Choose what it gives first: {0}', nameOf(empty, st.lang));
 
     return '';
   }
@@ -773,7 +777,7 @@
     if (list) st.listScroll = list.scrollTop;
 
     st.edOpen = st.sel;
-    root.innerHTML = topHtml() + bannersHtml() + (st.data ? mainHtml() : '<div class="nlp-wait">' + L('Reading the loop rewards...', '正在读取轮回奖励...') + '</div>');
+    root.innerHTML = topHtml() + bannersHtml() + (st.data ? mainHtml() : '<div class="nlp-wait">' + L('Reading the loop rewards...') + '</div>');
     fitHeight();
 
     const newList = root.querySelector('.nlp-list');
@@ -789,18 +793,18 @@
   function topHtml() {
     const fileCount = st.entries.filter(e => !e.removed).length;
     const allCount = allIds().length;
-    const chip = (v, en, zh, n) => '<span data-a="view" data-v="' + v + '"' + (st.view === v ? ' class="is-on"' : '') + '>' + L(en, zh) + ' ' + n + '</span>';
+    const chip = (v, en, n) => '<span data-a="view" data-v="' + v + '"' + (st.view === v ? ' class="is-on"' : '') + '>' + Lf(en, n) + '</span>';
 
     return '<div class="nlp-top">' +
-      '<div class="nlp-head"><div class="nlp-title">' + L('LOOP REWARDS', '轮回奖励') + '</div>' +
-      '<div class="nlp-sub">' + L('What each reward costs, how many levels it has, and what it gives. Applies at the next game start.', '每个奖励的消耗、等级数和效果。下次启动游戏时生效。') + '</div></div>' +
-      '<span class="key-btn" data-a="discard">' + L('DISCARD', '放弃') + '</span>' +
-      '<span class="key-btn' + (st.dirty ? ' is-due' : '') + '" data-a="save">' + L('SAVE', '保存') + '</span>' +
+      '<div class="nlp-head"><div class="nlp-title">' + L('LOOP REWARDS') + '</div>' +
+      '<div class="nlp-sub">' + L('What each reward costs, how many levels it has, and what it gives. Applies at the next game start.') + '</div></div>' +
+      '<span class="key-btn" data-a="discard">' + L('DISCARD') + '</span>' +
+      '<span class="key-btn' + (st.dirty ? ' is-due' : '') + '" data-a="save">' + L('SAVE') + '</span>' +
       '</div>' +
       '<div class="nlp-bar">' +
-      '<div class="nlp-chips">' + chip('file', 'CHANGED', '已修改', fileCount) + chip('all', 'ALL REWARDS', '全部奖励', allCount) + '</div>' +
+      '<div class="nlp-chips">' + chip('file', 'CHANGED {0}', fileCount) + chip('all', 'ALL REWARDS {0}', allCount) + '</div>' +
       searchHtml() +
-      '<span class="new-btn" data-a="new">+ ' + L('NEW REWARD', '新建奖励') + '</span>' +
+      '<span class="new-btn" data-a="new">+ ' + L('NEW REWARD') + '</span>' +
       '</div>';
   }
 
@@ -810,7 +814,7 @@
     if (st.problems.length) html += '<div class="nlp-probs">' + st.problems.map(esc).join('<br>') + '</div>';
 
     if (st.data && !st.file) {
-      html += '<div class="nlp-bad">' + L('The talents file could not be read, so this tab will not save over it. Fix or delete NewLoopPlus.Talents.json, then restart the game.', '无法读取天赋文件，本页不会覆盖它。请修复或删除 NewLoopPlus.Talents.json，然后重启游戏。') + '</div>';
+      html += '<div class="nlp-bad">' + L('The talents file could not be read, so this tab will not save over it. Fix or delete NewLoopPlus.Talents.json, then restart the game.') + '</div>';
     }
 
     return html;
@@ -855,34 +859,34 @@
   function rowsHtml() {
     const ids = listIds();
     const isSearching = !!st.q.trim();
-    const col = (n, en, zh) => {
+    const col = (n, en) => {
       const mine = ids.filter(id => columnOf(id) === n);
 
       if (!mine.length && isSearching) return '';
 
-      return '<div class="col-h">' + L(en, zh) + '<small>' + mine.length + '</small></div>' + mine.map(rowHtml).join('');
+      return '<div class="col-h">' + L(en) + '<small>' + mine.length + '</small></div>' + mine.map(rowHtml).join('');
     };
 
     if (!ids.length && isSearching) return noMatchHtml();
 
     if (!ids.length && st.view === 'file') {
-      return '<div class="nomatch">' + L('You have not changed any rewards yet.', '还没有改过任何奖励。') +
-        '<br><span class="gbtn dim" data-a="view" data-v="all">' + L('SHOW ALL REWARDS', '查看全部奖励') + '</span></div>';
+      return '<div class="nomatch">' + L('You have not changed any rewards yet.') +
+        '<br><span class="gbtn dim" data-a="view" data-v="all">' + L('SHOW ALL REWARDS') + '</span></div>';
     }
 
-    return col(1, 'PREPARATION', '筹备能力') + col(2, 'SURVIVAL', '生存能力');
+    return col(1, 'PREPARATION') + col(2, 'SURVIVAL');
   }
 
   function rowTag(e, id) {
-    if (!e) return CUT.indexOf(id) >= 0 ? tag('cut', 'CUT', '未上线') : '';
+    if (!e) return CUT.indexOf(id) >= 0 ? tag('cut', 'CUT') : '';
 
-    if (e.kind === 'cut') return tag('cut', 'CUT', '未上线');
+    if (e.kind === 'cut') return tag('cut', 'CUT');
 
-    if (e.kind === 'finished') return tag('fin', 'FINISHED BY MOD', '模组完成');
+    if (e.kind === 'finished') return tag('fin', 'FINISHED BY MOD');
 
-    if (isOwn(e)) return tag('new', 'NEW', '新');
+    if (isOwn(e)) return tag('new', 'NEW');
 
-    return tag('is-chg', 'CHANGED', '已修改');
+    return tag('is-chg', 'CHANGED');
   }
 
   function rowHtml(id) {
@@ -901,12 +905,12 @@
 
     if (e && !e.enabled) cls.push('is-off');
 
-    const toggle = e ? '<label class="setting-toggle" title="' + esc(e.kind === 'changed' ? L('Switch your changes on or off', '开关你的修改') : L('Switch this reward on or off', '开关此奖励')) + '">' +
+    const toggle = e ? '<label class="setting-toggle" title="' + esc(e.kind === 'changed' ? L('Switch your changes on or off') : L('Switch this reward on or off')) + '">' +
       '<input type="checkbox" data-a="tog" data-v="' + id + '"' + (e.enabled ? ' checked' : '') + '><span class="track"></span><span class="knob"></span></label>' : '<span></span>';
 
     return '<div class="' + cls.join(' ') + '" data-a="sel" data-v="' + id + '">' +
       '<img src="' + esc(icon) + '" alt="">' +
-      '<div><div class="nm">' + esc(name) + '</div>' + (desc ? '<div class="ds">' + esc(desc) + '</div>' : '') + '<div class="mt">' + rowTag(e, id) + '<span class="lvn">' + (st.lang === 'zh' ? count + '级' : count + (count === 1 ? ' level' : ' levels')) + '</span></div></div>' +
+      '<div><div class="nm">' + esc(name) + '</div>' + (desc ? '<div class="ds">' + esc(desc) + '</div>' : '') + '<div class="mt">' + rowTag(e, id) + '<span class="lvn">' + Ln('{0} level', '{0} levels', count) + '</span></div></div>' +
       toggle + '</div>';
   }
 
@@ -914,7 +918,8 @@
 
   function previewHtml(e) {
     const lang = st.pvLang;
-    const Lp = (en, zh) => lang === 'zh' ? zh : en;
+    // The preview shows the card as the game will, in English or Chinese, so a translation never changes its words.
+    const Lp = (en, ...args) => say(lang === 'zh', en, ...args);
     const n = e.levels.length;
     const i = Math.max(0, Math.min(st.lv, n - 1));
     const line = levelLineOf(e, lang);
@@ -927,8 +932,8 @@
       '<img src="' + esc(e.icon) + '" alt="">' +
       '<div><div class="pv-name">' + esc(nameOf(e, lang)) + '<span class="lvb">Lv.' + (i + 1) + ' / ' + n + '</span></div>' +
       '<div class="pv-lt">' + lineHtml + '</div>' +
-      (desc ? '<div class="pv-desc">' + esc(desc) + '</div>' : '<div class="pv-desc is-empty">' + Lp('Pick what it gives and its description shows up here.', '选好效果后，描述会显示在这里。') + '</div>') +
-      '<div class="pv-cost">' + Lp('Cost', '消耗') + ' <b>' + numText(cost) + '</b> ' + Lp('Planning Points', '信念点') + '</div></div>' +
+      (desc ? '<div class="pv-desc">' + esc(desc) + '</div>' : '<div class="pv-desc is-empty">' + Lp('Pick what it gives and its description shows up here.') + '</div>') +
+      '<div class="pv-cost">' + Lp('Cost {0} Planning Points', '<b>' + numText(cost) + '</b>') + '</div></div>' +
       '</div>';
   }
 
@@ -936,63 +941,63 @@
     const note = text => '<div class="nnote">' + text + '</div>';
     let html;
 
-    if (e.frozen && !ghost) html = note(L('This reward uses parts of the file the tab cannot edit. Change it in NewLoopPlus.Talents.json.', '此奖励使用了本页无法编辑的文件内容。请在 NewLoopPlus.Talents.json 中修改。'));
-    else if (ghost) html = note(L('This is one of the game\'s rewards, and it hasn\'t been changed.', '这是游戏中的奖励，没有改动过。'));
-    else if (e.fresh) html = note(L('A reward of your own. Pick an icon, a name and what it gives. The text writes itself from the numbers.', '你自己的奖励。选图标、名称和效果。文字会根据数字自动生成。'));
-    else if (e.kind === 'cut') html = note(L('The game left this reward\'s effect in place but never offers it. Switching it on adds it to the loop screen as it is.', '游戏保留了此奖励的效果但从未提供。打开后它会原样出现在轮回界面。'));
-    else if (e.kind === 'finished') html = note(L('The game never finished this reward. New Loop Plus adds the missing effect. The numbers above are what it gives.', '游戏未完成此奖励。新轮回+补上了缺失的效果。上面的数字就是它给的。'));
-    else if (e.kind === 'new') html = note(L('A new reward, copied from', '一个新奖励，复制自') + ' <b>' + esc(e.copySrc ? textIn(e.copySrc.name, st.lang) : '#' + e.copyFrom) + '</b>');
-    else html = note(L('You can change what it gives, its cost, levels and text here.', '这里可以改效果、消耗、等级和文字。'));
+    if (e.frozen && !ghost) html = note(L('This reward uses parts of the file the tab cannot edit. Change it in NewLoopPlus.Talents.json.'));
+    else if (ghost) html = note(L('This is one of the game\'s rewards, and it hasn\'t been changed.'));
+    else if (e.fresh) html = note(L('A reward of your own. Pick an icon, a name and what it gives. The text writes itself from the numbers.'));
+    else if (e.kind === 'cut') html = note(L('The game left this reward\'s effect in place but never offers it. Switching it on adds it to the loop screen as it is.'));
+    else if (e.kind === 'finished') html = note(L('The game never finished this reward. New Loop Plus adds the missing effect. The numbers above are what it gives.'));
+    else if (e.kind === 'new') html = note(Lf('A new reward, copied from {0}', '<b>' + esc(e.copySrc ? textIn(e.copySrc.name, st.lang) : '#' + e.copyFrom) + '</b>'));
+    else html = note(L('You can change what it gives, its cost, levels and text here.'));
 
-    if (!ghost && !e.frozen && e.givesLocked) html += note(L('You can change this reward\'s cost, levels and text here, but not what it gives.', '这里可以修改此奖励的消耗、等级和文字，但不能修改它的效果。'));
+    if (!ghost && !e.frozen && e.givesLocked) html += note(L('You can change this reward\'s cost, levels and text here, but not what it gives.'));
 
-    if (hasNoScript(e)) html += note(L('The game\'s code runs this reward, so there is no effect to show. Any effect you add works on top of it.', '此奖励由游戏的代码运行，没有可显示的效果。添加的效果会额外生效。'));
+    if (hasNoScript(e)) html += note(L('The game\'s code runs this reward, so there is no effect to show. Any effect you add works on top of it.'));
 
     return html;
   }
 
   function lookHtml(e) {
-    const seg = (n, en, zh) => '<span data-a="col" data-v="' + n + '"' + (e.column === n ? ' class="is-on"' : '') + '>' + L(en, zh) + '</span>';
+    const seg = (n, en) => '<span data-a="col" data-v="' + n + '"' + (e.column === n ? ' class="is-on"' : '') + '>' + L(en) + '</span>';
     const name = e.name || { en: '', zh: '' };
 
-    return '<div class="sec-h">' + L('LOOK', '外观') + '<small>' + L('Icon, name, and which column it sits in', '图标、名称和所在栏') + '</small></div>' +
+    return '<div class="sec-h">' + L('LOOK') + '<small>' + L('Icon, name, and which column it sits in') + '</small></div>' +
       '<div class="look">' +
-      '<div class="look-ic" data-a="icon"><img src="' + esc(e.icon) + '" alt=""><span>' + L('CHANGE', '更换') + '</span></div>' +
+      '<div class="look-ic" data-a="icon"><img src="' + esc(e.icon) + '" alt=""><span>' + L('CHANGE') + '</span></div>' +
       '<div class="look-f">' +
-      '<span></span><span class="k">English</span><span class="k">中文</span>' +
-      '<span class="k">' + L('Name', '名称') + '</span>' +
+      '<span></span><span class="k">English</span><span class="k">中文</span>' + // text-rules: each language's column has its name in that language
+      '<span class="k">' + L('Name') + '</span>' +
       '<input data-a="txt" data-k="name:en" value="' + esc(name.en) + '">' +
       '<input data-a="txt" data-k="name:zh" value="' + esc(name.zh) + '">' +
-      '<span class="k">' + L('Column', '栏') + '</span>' +
-      '<span><span class="seg2">' + seg(1, 'PREPARATION', '筹备能力') + seg(2, 'SURVIVAL', '生存能力') + '</span></span><span></span>' +
+      '<span class="k">' + L('Column') + '</span>' +
+      '<span><span class="seg2">' + seg(1, 'PREPARATION') + seg(2, 'SURVIVAL') + '</span></span><span></span>' +
       '</div></div>';
   }
 
   function srcTag(f) {
-    return f.src === 'nlp' ? tag('src-nlp', 'NEW LOOP PLUS', '新轮回+') : tag('src-game', 'GAME', '游戏');
+    return f.src === 'nlp' ? tag('src-nlp', 'NEW LOOP PLUS') : tag('src-game', 'GAME');
   }
 
   function givesHtml(e) {
     const editable = canEditGives(e);
     const finished = e.kind === 'finished';
     const canRemove = editable && (e.fresh || e.gives.length > 1);
-    const head = '<div class="sec-h">' + L('WHAT IT GIVES', '效果') + '<small>' + L('Effects from the game and New Loop Plus', '来自游戏和新轮回+的效果') + '</small></div>';
+    const head = '<div class="sec-h">' + L('WHAT IT GIVES') + '<small>' + L('Effects from the game and New Loop Plus') + '</small></div>';
 
     if (!e.gives.length) {
       if (!editable) return '';
 
-      return head + '<div class="gv"><div class="gv-empty">' + L('Nothing yet. A reward needs at least one effect.', '还没有效果。奖励至少需要一个效果。') +
-        '<br><span class="gbtn" data-a="add">' + L('CHOOSE WHAT IT GIVES', '选择效果') + '</span></div></div>';
+      return head + '<div class="gv"><div class="gv-empty">' + L('Nothing yet. A reward needs at least one effect.') +
+        '<br><span class="gbtn" data-a="add">' + L('CHOOSE WHAT IT GIVES') + '</span></div></div>';
     }
 
     const rows = e.gives.map((g, gi) => '<div class="gv-row">' +
       '<img src="' + esc(fxIcon(g.fx)) + '" alt="">' +
       '<div><div class="gv-n">' + esc(fxName(g.fx, st.lang === 'zh')) + srcTag(g.fx) + '</div><div class="gv-w">' + esc(L(g.fx.what[0], g.fx.what[1])) + '</div></div>' +
       '<div class="gv-picks">' + picksOf(g.fx).map(p => pickHtml(e, g, gi, p)).join('') + '</div>' +
-      (editable && !finished ? '<a data-a="chg" data-c="' + gi + '">' + L('CHANGE', '更换') + '</a>' : '<span></span>') +
-      (canRemove && !finished ? '<span class="x" data-a="rm" data-c="' + gi + '" title="' + L('Remove', '移除') + '">&#x2715;</span>' : '<span></span>') +
+      (editable && !finished ? '<a data-a="chg" data-c="' + gi + '">' + L('CHANGE') + '</a>' : '<span></span>') +
+      (canRemove && !finished ? '<span class="x" data-a="rm" data-c="' + gi + '" title="' + L('Remove') + '">&#x2715;</span>' : '<span></span>') +
       '</div>').join('');
-    const add = editable && !finished && e.gives.length < MAX_GIVES ? '<div class="gv-add" data-a="add">+ ' + L('ADD ANOTHER EFFECT', '再添加一个效果') + '</div>' : '';
+    const add = editable && !finished && e.gives.length < MAX_GIVES ? '<div class="gv-add" data-a="add">+ ' + L('ADD ANOTHER EFFECT') + '</div>' : '';
 
     return head + '<div class="gv">' + rows + add + '</div>';
   }
@@ -1009,24 +1014,24 @@
     e.gives.forEach((g, gi) => numsOf(g.fx).forEach(p => cols.push({ g, gi, p })));
 
     const many = e.gives.length > 1;
-    const head = '<tr><th>' + L('LEVEL', '等级') + '</th><th>' + L('COST', '消耗') + '</th>' +
+    const head = '<tr><th>' + L('LEVEL') + '</th><th>' + L('COST') + '</th>' +
       cols.map(c => '<th>' + esc(L(c.p.en, c.p.zh).toUpperCase()) + (many ? '<small>' + esc(fxName(c.g.fx, st.lang === 'zh')) + '</small>' : '') + '</th>').join('') + '<th></th></tr>';
     const rows = e.levels.map((l, i) => '<tr' + (i === st.lv ? ' class="is-on"' : '') + '>' +
       '<td class="l" data-a="lv" data-v="' + i + '">Lv.' + (i + 1) + '</td>' +
       '<td>' + stepper('c:' + i, l.cost, '', false) + '</td>' +
       cols.map(c => '<td>' + stepper('g:' + c.gi + ':' + c.p.key + ':' + i, c.g.per[c.p.key][i], unitOf(c.p), valuesLocked) + '</td>').join('') +
-      (i > 0 && i === n - 1 && !finished ? '<td class="x" data-a="rmlv" title="' + L('Remove', '移除') + '">&#x2715;</td>' : '<td></td>') +
+      (i > 0 && i === n - 1 && !finished ? '<td class="x" data-a="rmlv" title="' + L('Remove') + '">&#x2715;</td>' : '<td></td>') +
       '</tr>').join('');
 
     return '<div class="lvs">' + chips +
-      (canAdd ? '<span class="is-add" data-a="addlv">+ ' + L('LEVEL', '等级') + '</span>' : '') +
-      '<span class="total">' + L('To max level', '升满共需') + ' <b>' + numText(total) + '</b> ' + L('points', '点') + '</span></div>' +
+      (canAdd ? '<span class="is-add" data-a="addlv">+ ' + L('LEVEL') + '</span>' : '') +
+      '<span class="total">' + Ln('To max level: {0} point', 'To max level: {0} points', total, '<b>' + numText(total) + '</b>') + '</span></div>' +
       '<table class="lt">' + head + rows + '</table>';
   }
 
   function textHtml(e) {
     const open = st.textOpen;
-    const head = '<div class="fold"><div class="fold-t" data-a="fold">' + (open ? '&#9660; ' : '&#9654; ') + L('TEXT THE PLAYER SEES', '玩家看到的文字') + '</div>';
+    const head = '<div class="fold"><div class="fold-t" data-a="fold">' + (open ? '&#9660; ' : '&#9654; ') + L('TEXT THE PLAYER SEES') + '</div>';
 
     if (!open) return head + '</div>';
 
@@ -1036,19 +1041,19 @@
     const d = descTarget(e);
     const inputs = (key, own, game) => ['en', 'zh'].map(lang => '<input data-a="txt" data-k="' + key + ':' + lang + '" value="' + esc(own ? own[lang] : '') + '" placeholder="' + esc(textIn(game, lang)) + '">').join('');
     const autoCells = (en, zh) => '<span class="auto">' + esc(en) + '</span><span class="auto">' + esc(zh) + '</span>';
-    const descLabel = L('Description', '描述') + (auto || d.perLevel ? ' (Lv.' + (i + 1) + ')' : '');
+    const descLabel = auto || d.perLevel ? Lf('Description (Lv.{0})', i + 1) : L('Description');
     let html = head;
 
-    if (canAuto) html += '<label class="chk"><input type="checkbox" data-a="auto"' + (auto ? ' checked' : '') + '>' + L('Write the description and level line from the numbers above', '根据上面的数字自动生成描述和等级文字') + '</label>';
+    if (canAuto) html += '<label class="chk"><input type="checkbox" data-a="auto"' + (auto ? ' checked' : '') + '>' + L('Write the description and level line from the numbers above') + '</label>';
 
-    html += '<div class="tx"><span></span><span class="hd2">ENGLISH</span><span class="hd2">中文</span>';
+    html += '<div class="tx"><span></span><span class="hd2">ENGLISH</span><span class="hd2">中文</span>'; // text-rules: each language's column has its name in that language
     html += '<span class="k">' + descLabel + '</span>' + (auto ? autoCells(autoDesc(e, i, false), autoDesc(e, i, true)) : inputs('desc', d.own, d.game));
-    html += '<span class="k">' + L('Level line', '等级文字') + '</span>' + (auto ? autoCells(autoLevelText(e, false), autoLevelText(e, true)) : inputs('lt', e.levelText, baseText(e, 'levelText')));
+    html += '<span class="k">' + L('Level line') + '</span>' + (auto ? autoCells(autoLevelText(e, false), autoLevelText(e, true)) : inputs('lt', e.levelText, baseText(e, 'levelText')));
 
-    if (!e.fresh) html += '<span class="k">' + L('Name', '名称') + '</span>' + inputs('name', e.name, baseText(e, 'name'));
+    if (!e.fresh) html += '<span class="k">' + L('Name') + '</span>' + inputs('name', e.name, baseText(e, 'name'));
 
     html += '</div>';
-    html += '<div class="nnote">' + (auto ? L('Untick the box to write your own text.', '取消勾选即可自己写文字。') : L('Empty boxes use the game\'s text, shown in grey.', '留空则使用游戏原文（灰色显示）。')) + '</div>';
+    html += '<div class="nnote">' + (auto ? L('Untick the box to write your own text.') : L('Empty boxes use the game\'s text, shown in grey.')) + '</div>';
 
     return html + '</div>';
   }
@@ -1056,7 +1061,7 @@
   function actionsHtml(e) {
     if (e.kind === 'finished') return '';
 
-    const label = isOwn(e) ? L('DELETE THIS REWARD', '删除此奖励') : L('RESET THIS REWARD', '重置此奖励');
+    const label = isOwn(e) ? L('DELETE THIS REWARD') : L('RESET THIS REWARD');
 
     return '<div class="ed-acts"><span class="gbtn dim" data-a="reset">' + label + '</span></div>';
   }
@@ -1065,8 +1070,8 @@
     if (!st.ctx || typeof st.ctx.footer !== 'function') return;
 
     try {
-      if (st.dirty) st.ctx.footer('<em>' + L('Unsaved changes', '有未保存的修改') + '</em> &middot; ' + L('they apply at the next game start', '下次启动游戏时生效'), true);
-      else st.ctx.footer('<b>' + FILE_NAME + '</b> &middot; ' + L('saved', '已保存'), false);
+      if (st.dirty) st.ctx.footer('<em>' + L('Unsaved changes') + '</em> &middot; ' + L('they apply at the next game start'), true);
+      else st.ctx.footer('<b>' + FILE_NAME + '</b> &middot; ' + L('saved'), false);
     } catch (err) {}
   }
 
@@ -1095,16 +1100,16 @@
   function pickerHead(e) {
     const p = st.picker;
     const old = p.mode === 'replace' && e.gives[p.gi] ? e.gives[p.gi].fx : null;
-    const sub = (old ? L('Replacing', '替换') + ' ' + esc(fxName(old, st.lang === 'zh')) + ' &middot; ' : '') + esc(nameOf(e, st.lang));
+    const sub = (old ? Lf('Replacing {0}', esc(fxName(old, st.lang === 'zh'))) + ' &middot; ' : '') + esc(nameOf(e, st.lang));
     const words = p.q.toLowerCase().split(/\s+/).filter(Boolean);
     const byQuery = cat.list.filter(f => matchesQuery(f, words) && (p.cat === 'all' || f.cat === p.cat));
-    const src = (v, en, zh) => '<span data-a="src" data-v="' + v + '"' + (p.src === v ? ' class="is-on"' : '') + '>' + L(en, zh) + '<b>' + byQuery.filter(f => v === 'all' || f.src === v).length + '</b></span>';
+    const src = (v, en) => '<span data-a="src" data-v="' + v + '"' + (p.src === v ? ' class="is-on"' : '') + '>' + L(en) + '<b>' + byQuery.filter(f => v === 'all' || f.src === v).length + '</b></span>';
 
     return '<div class="fxp-hd">' +
-      '<div class="t">' + L('WHAT IT GIVES', '选择效果') + '<small>' + sub + '</small></div>' +
-      '<label class="fxp-q"><span>&#x2315;</span><input data-a="q" value="' + esc(p.q) + '" placeholder="' + esc(L('Search by name, what it does, or a reward that uses it...', '按名称、效果或使用它的奖励搜索...')) + '"></label>' +
-      '<div class="fxp-src">' + src('all', 'ALL', '全部') + src('game', 'GAME', '游戏') + src('nlp', 'NEW LOOP PLUS', '新轮回+') + '</div>' +
-      '<span class="fxp-x" data-a="close" title="' + L('Close', '关闭') + '">&#x2715;</span>' +
+      '<div class="t">' + L('CHOOSE WHAT IT GIVES') + '<small>' + sub + '</small></div>' +
+      '<label class="fxp-q"><span>&#x2315;</span><input data-a="q" value="' + esc(p.q) + '" placeholder="' + esc(L('Search by name, what it does, or a reward that uses it...')) + '"></label>' +
+      '<div class="fxp-src">' + src('all', 'ALL') + src('game', 'GAME') + src('nlp', 'NEW LOOP PLUS') + '</div>' +
+      '<span class="fxp-x" data-a="close" title="' + L('Close') + '">&#x2715;</span>' +
       '</div>';
   }
 
@@ -1118,29 +1123,29 @@
     const users = f.finishes.concat(f.usedBy);
     const notes = [];
 
-    if (f.modes === 'endless') notes.push(L('The game only applies this in Endless mode.', '游戏只在无尽模式中生效。'));
+    if (f.modes === 'endless') notes.push(L('The game only applies this in Endless mode.'));
 
-    if (f.nlp) notes.push(L('New Loop Plus runs this effect itself.', '由新轮回+自身实现。'));
-    else if (f.src === 'nlp') notes.push(L('Written by New Loop Plus to finish a reward the game left empty.', '由新轮回+编写，用于补完游戏留空的奖励。'));
+    if (f.nlp) notes.push(L('New Loop Plus runs this effect itself.'));
+    else if (f.src === 'nlp') notes.push(L('Written by New Loop Plus to finish a reward the game left empty.'));
 
     if (f.raw) notes.push(L(RAW_NOTE[0], RAW_NOTE[1]));
 
-    if (!numsOf(f).length) notes.push(L('This effect has no numbers, so a reward with only this effect is the same at every level.', '此效果没有数值，所以只有此效果的奖励每级都一样。'));
+    if (!numsOf(f).length) notes.push(L('This effect has no numbers, so a reward with only this effect is the same at every level.'));
 
     let html = '<div class="fxd"><div class="fxd-top"><img src="' + esc(fxIcon(f)) + '" alt=""><div>' +
       '<div class="fxd-n">' + esc(fxName(f, st.lang === 'zh')) + '</div>' +
       '<div class="fxd-s">' + srcTag(f) + (f.nlp ? [NLP_PREFIX + f.nlp] : f.scripts).map(s => '<code>' + esc(s) + '</code>').join('') + '</div></div></div>' +
       '<div class="fxd-w">' + esc(L(f.what[0], f.what[1])) + '</div>';
 
-    if (shownParams.length) html += '<h4>' + L('NUMBERS IT TAKES', '数值') + '</h4><table>' + shownParams.map(p => paramRow(p, count)).join('') + '</table>';
+    if (shownParams.length) html += '<h4>' + L('NUMBERS IT TAKES') + '</h4><table>' + shownParams.map(p => paramRow(p, count)).join('') + '</table>';
 
-    html += '<h4>' + (st.lang === 'zh' ? '显示效果：' + count + '级' : 'HOW IT READS AT ' + count + (count === 1 ? ' LEVEL' : ' LEVELS')) + '</h4>' + readsHtml(e, f, count);
+    html += '<h4>' + Ln('HOW IT READS AT {0} LEVEL', 'HOW IT READS AT {0} LEVELS', count) + '</h4>' + readsHtml(e, f, count);
     // The mod's own effects replace what the game's cards describe, so quoting those cards would be wrong.
     if (f.src !== 'nlp') html += gameCardsHtml(f);
 
-    if (users.length) html += '<h4>' + L('REWARDS THAT USE IT', '使用它的奖励') + '</h4><div class="ub">' + users.map(id => '<span><img src="' + esc(st.byId[id] ? st.byId[id].icon : '') + '" alt="">' + esc(talentName(id)) + '</span>').join('') + '</div>';
+    if (users.length) html += '<h4>' + L('REWARDS THAT USE IT') + '</h4><div class="ub">' + users.map(id => '<span><img src="' + esc(st.byId[id] ? st.byId[id].icon : '') + '" alt="">' + esc(talentName(id)) + '</span>').join('') + '</div>';
 
-    if (notes.length) html += '<h4>' + L('NOTES', '提示') + '</h4>' + notes.map(n => '<div class="fn">' + n + '</div>').join('');
+    if (notes.length) html += '<h4>' + L('NOTES') + '</h4>' + notes.map(n => '<div class="fn">' + n + '</div>').join('');
 
     return html + chooseButton(e, f) + '</div>';
   }
@@ -1283,7 +1288,7 @@
 
         if (made) { showMade(made); return; }
 
-        toast(esc(L('There is no free reward number left.', '没有可用的奖励编号了。')));
+        toast(esc(L('There is no free reward number left.')));
 
         break;
       }
@@ -1321,7 +1326,7 @@
 
         if (made) { showMade(made); return; }
 
-        toast(esc(L('There is no free reward number left.', '没有可用的奖励编号了。')));
+        toast(esc(L('There is no free reward number left.')));
 
         break;
       }
