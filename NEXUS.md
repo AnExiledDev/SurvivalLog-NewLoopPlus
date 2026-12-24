@@ -24,7 +24,7 @@ Want a fresh loop without waiting for your character to die? New Loop Plus adds 
 [/list]
 With every talent in the talents file switched off, New Loop Plus adds nothing of its own to your save. Loop reward levels the game doesn't have would do nothing without the mod, so turn on UninstallPrep before you remove it. The steps are under Uninstall below. Once it's removed, points and costs go back to normal at the next start.
 
-Works in English and Chinese.
+Works in English, Chinese, Korean, Japanese, Russian and French. Korean, Japanese, Russian and French are machine translations and need Exiled's Toolkit 0.47.0 or later. The game has no French pack, so to get French, pick it in the Toolkit's Language setting.
 
 [size=5]Known issues[/size]
 [list]
@@ -40,7 +40,7 @@ Works in English and Chinese.
 
 [size=5]Requirements[/size]
 [list]
-[*]Survival Log 1.2.24510. A game update can break it until the mod is updated.[/*]
+[*]Survival Log 1.2.24806. A game update can break it until the mod is updated.[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/12]BepInEx for Survival Log[/url]. Install it first.[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/61]Exiled's Toolkit[/url] 0.41.0 or newer. New Loop Plus does not load without it. It shows New Loop Plus's messages as toasts and applies the points multipliers and the starting bonus changed on the Mod Manager's Mods screen without a restart. Cost settings always apply at the next game start.[/*]
 [*]Optional: Mod Manager 0.7.0 or newer, for the Talents tab. Without it, edit the talents file by hand.[/*]
@@ -91,7 +91,7 @@ Open source under MIT: [url=https://github.com/AnExiledDev/SurvivalLog-NewLoopPl
 [/list]
 天赋文件中所有天赋都关闭时，New Loop Plus 不会往存档里添加任何自己的数据。游戏本身没有的轮回奖励等级，没有本模组就不起作用，所以移除前先打开 UninstallPrep。步骤见下面的「卸载」。信念点和消耗会在下次启动游戏时恢复为原来的数值。
 
-支持英文和中文。
+支持英文、中文、韩文、日文、俄文和法文。韩文、日文、俄文和法文是机器翻译，需要 Exiled's Toolkit 0.47.0 或更高版本。游戏没有法语翻译包，想用法语请在 Toolkit 的「Language」设置中选择。
 
 [size=5]已知问题[/size]
 [list]
@@ -106,7 +106,7 @@ Open source under MIT: [url=https://github.com/AnExiledDev/SurvivalLog-NewLoopPl
 
 [size=5]前置要求[/size]
 [list]
-[*]Survival Log 1.2.24510。游戏更新后模组可能暂时失效，直到模组更新为止。[/*]
+[*]Survival Log 1.2.24806。游戏更新后模组可能暂时失效，直到模组更新为止。[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/12]BepInEx for Survival Log[/url]，请先安装。[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/61]Exiled's Toolkit[/url] 0.41.0 或更新版本。没有它本模组不会加载。它把 New Loop Plus 的消息显示为弹出通知，并让在 Mod Manager 的「模组」界面改动的信念点倍数和开局奖励无需重启游戏即可生效。消耗相关的设置始终在下次启动游戏时生效。[/*]
 [*]可选：Mod Manager 0.7.0 或更新版本，用于「天赋」页。没装的话，可以手动编辑天赋文件。[/*]

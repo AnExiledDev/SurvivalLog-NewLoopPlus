@@ -1,0 +1,897 @@
+{
+  "format": 1,
+  "language": "ja-JP",
+  "name": "日本語",
+  "author": "Exiled",
+  "machine": true,
+  "entries": {
+    "NewLoopPlus.TalentsTabTexts.Levels.One": {
+      "en": "{0} level",
+      "zh": "{0}级",
+      "text": "{0}レベル"
+    },
+    "NewLoopPlus.TalentsTabTexts.Levels.Many": {
+      "en": "{0} levels",
+      "zh": "{0}级",
+      "text": "{0}レベル",
+      "counts": {
+        "other": "{0}レベル"
+      }
+    },
+    "NewLoopPlus.TalentsTabTexts.ReadsAt.One": {
+      "en": "HOW IT READS AT {0} LEVEL",
+      "zh": "显示效果：{0}级",
+      "text": "{0}レベルでの表示"
+    },
+    "NewLoopPlus.TalentsTabTexts.ReadsAt.Many": {
+      "en": "HOW IT READS AT {0} LEVELS",
+      "zh": "显示效果：{0}级",
+      "text": "{0}レベルでの表示",
+      "counts": {
+        "other": "{0}レベルでの表示"
+      }
+    },
+    "NewLoopPlus.TalentsTabTexts.Names.Special supplier": {
+      "en": "Special supplier",
+      "zh": "特殊供应商",
+      "text": "特別な仕入れ先"
+    },
+    "NewLoopPlus.TalentsTabTexts.Names.Salvaged raw materials": {
+      "en": "Salvaged raw materials",
+      "zh": "回收的基础材料",
+      "text": "回収した原材料"
+    },
+    "NewLoopPlus.TalentsTabTexts.Names.Reinforce doors and windows": {
+      "en": "Reinforce doors and windows",
+      "zh": "加固门窗",
+      "text": "ドアと窓の補強"
+    },
+    "NewLoopPlus.TalentsTabTexts.Names.Yoga slows hunger": {
+      "en": "Yoga slows hunger",
+      "zh": "瑜伽减缓饥饿",
+      "text": "ヨガで空腹を抑える"
+    },
+    "NewLoopPlus.TalentsTabTexts.Names.Morale while alone": {
+      "en": "Morale while alone",
+      "zh": "独处恢复心态",
+      "text": "孤独なときの士気回復"
+    },
+    "NewLoopPlus.TalentsTabTexts.Names.Interest on kept points": {
+      "en": "Interest on kept points",
+      "zh": "信念点利息",
+      "text": "残したポイントの利息"
+    },
+    "NewLoopPlus.TalentsTabTexts.Names.Minimum points a run pays": {
+      "en": "Minimum points a run pays",
+      "zh": "信念点保底",
+      "text": "プレイごとの最低ポイント"
+    },
+    "NewLoopPlus.TalentsTabTexts.Names.More reward choices": {
+      "en": "More reward choices",
+      "zh": "更多奖励选项",
+      "text": "報酬の選択肢を追加"
+    },
+    "NewLoopPlus.TalentsTabTexts.Names.More points from crises": {
+      "en": "More points from crises",
+      "zh": "危机信念点加成",
+      "text": "危機のポイント増加"
+    },
+    "NewLoopPlus.TalentsTabTexts.Names.Survive a death": {
+      "en": "Survive a death",
+      "zh": "死里逃生",
+      "text": "死からの生還"
+    },
+    "NewLoopPlus.TalentsTabTexts.Names.Lucky finds when searching": {
+      "en": "Lucky finds when searching",
+      "zh": "搜索幸运",
+      "text": "探索中の幸運な発見"
+    },
+    "NewLoopPlus.TalentsTabTexts.Names.Keep skill levels between runs": {
+      "en": "Keep skill levels between runs",
+      "zh": "保留熟练度",
+      "text": "スキルレベルの引き継ぎ"
+    },
+    "NewLoopPlus.TalentsTabTexts.Names.Trading posts known from the start": {
+      "en": "Trading posts known from the start",
+      "zh": "开局已知交易点",
+      "text": "最初から取引所を表示"
+    },
+    "NewLoopPlus.TalentsTabTexts.Names.Materials back from crafting": {
+      "en": "Materials back from crafting",
+      "zh": "制作返还材料",
+      "text": "製作素材の返却"
+    },
+    "NewLoopPlus.TalentsTabTexts.Names.Better cooking quality": {
+      "en": "Better cooking quality",
+      "zh": "烹饪品质加成",
+      "text": "料理の品質アップ"
+    },
+    "NewLoopPlus.TalentsTabTexts.Names.Shorter drone trips": {
+      "en": "Shorter drone trips",
+      "zh": "无人机往返更快",
+      "text": "ドローンの往復時間短縮"
+    },
+    "NewLoopPlus.TalentsTabTexts.Names.More drone trades": {
+      "en": "More drone trades",
+      "zh": "无人机交易次数",
+      "text": "ドローン取引の増加"
+    },
+    "NewLoopPlus.TalentsTabTexts.Names.More affinity per basket": {
+      "en": "More affinity per basket",
+      "zh": "吊篮好感度",
+      "text": "かごごとの親密度アップ"
+    },
+    "NewLoopPlus.TalentsTabTexts.Names.Higher Max Exposure": {
+      "en": "Higher Max Exposure",
+      "zh": "最大暴露上限提高",
+      "text": "最大曝露の上昇"
+    },
+    "NewLoopPlus.TalentsTabTexts.Names.Cheaper vehicles": {
+      "en": "Cheaper vehicles",
+      "zh": "载具降价",
+      "text": "車両の値引き"
+    },
+    "NewLoopPlus.TalentsTabTexts.Names.Faster travel before the disaster": {
+      "en": "Faster travel before the disaster",
+      "zh": "灾前出行更快",
+      "text": "災害前の移動時間短縮"
+    },
+    "NewLoopPlus.TalentsTabTexts.Names.Faster drone trips": {
+      "en": "Faster drone trips",
+      "zh": "无人机行程更快",
+      "text": "ドローンの移動を高速化"
+    },
+    "NewLoopPlus.TalentsTabTexts.Names.Better wind turbines": {
+      "en": "Better wind turbines",
+      "zh": "风力增效",
+      "text": "風力タービン強化"
+    },
+    "NewLoopPlus.TalentsTabTexts.What.Rare medicine waiting in your home's cabinets before the disaster.": {
+      "en": "Rare medicine waiting in your home's cabinets before the disaster.",
+      "zh": "灾前居所柜子里留有稀有药物。",
+      "text": "災害前、家の戸棚に希少な薬が入っています。"
+    },
+    "NewLoopPlus.TalentsTabTexts.What.Raw materials salvaged from junk, waiting in your home's cabinets before the disaster.": {
+      "en": "Raw materials salvaged from junk, waiting in your home's cabinets before the disaster.",
+      "zh": "灾前居所柜子里留有从废品中回收的基础材料。",
+      "text": "災害前、家の戸棚に廃品から回収した原材料が入っています。"
+    },
+    "NewLoopPlus.TalentsTabTexts.What.Raises the Max Durability of your home's doors and windows.": {
+      "en": "Raises the Max Durability of your home's doors and windows.",
+      "zh": "提高居所门窗的耐久上限。",
+      "text": "家のドアと窓の最大耐久度が上がります。"
+    },
+    "NewLoopPlus.TalentsTabTexts.What.After yoga, Satiety drops slower for a while.": {
+      "en": "After yoga, Satiety drops slower for a while.",
+      "zh": "修炼瑜伽后一段时间内饱腹下降更慢。",
+      "text": "ヨガの後、しばらく満腹度の低下が遅くなります。"
+    },
+    "NewLoopPlus.TalentsTabTexts.What.Morale comes back on a timer while you are Lonely.": {
+      "en": "Morale comes back on a timer while you are Lonely.",
+      "zh": "处于「孤独」状态时定时恢复心态。",
+      "text": "孤独状態の間、一定時間ごとに士気が回復します。"
+    },
+    "NewLoopPlus.TalentsTabTexts.What.A new loop pays a share of the Planning Points you kept.": {
+      "en": "A new loop pays a share of the Planning Points you kept.",
+      "zh": "新轮回开始时，按保留的信念点支付利息。",
+      "text": "新しいループの開始時に、残しておいた計画ポイントの一部を利息としてもらえます。"
+    },
+    "NewLoopPlus.TalentsTabTexts.What.A run that pays less is topped up to this many Planning Points as the next loop starts.": {
+      "en": "A run that pays less is topped up to this many Planning Points as the next loop starts.",
+      "zh": "结算的信念点不足时补足到保底值。",
+      "text": "プレイでもらえる計画ポイントがこの数より少ないと、次のループの開始時にこの数まで補われます。"
+    },
+    "NewLoopPlus.TalentsTabTexts.What.More rewards to choose from at the end of each day.": {
+      "en": "More rewards to choose from at the end of each day.",
+      "zh": "每日结算时可选的奖励更多。",
+      "text": "1日の終わりに選べる報酬が増えます。"
+    },
+    "NewLoopPlus.TalentsTabTexts.What.Crises and events pay more Planning Points.": {
+      "en": "Crises and events pay more Planning Points.",
+      "zh": "危机与事件获得更多信念点。",
+      "text": "危機とイベントでもらえる計画ポイントが増えます。"
+    },
+    "NewLoopPlus.TalentsTabTexts.What.When your Life runs out, you live on instead, a set number of times per run.": {
+      "en": "When your Life runs out, you live on instead, a set number of times per run.",
+      "zh": "生命耗尽时免于死亡，每局有次数限制。",
+      "text": "ライフが尽きても死なずに生き延びます。1回のプレイで使える回数は決まっています。"
+    },
+    "NewLoopPlus.TalentsTabTexts.What.A chance of one more of an item when you search a container.": {
+      "en": "A chance of one more of an item when you search a container.",
+      "zh": "搜索容器时有几率多获得一件物品。",
+      "text": "入れ物を探索したとき、確率でアイテムがもう1つ手に入ります。"
+    },
+    "NewLoopPlus.TalentsTabTexts.What.A run starts with a share of the skill levels the last run gained.": {
+      "en": "A run starts with a share of the skill levels the last run gained.",
+      "zh": "开局保留上一局熟练度提升的一部分。",
+      "text": "前回のプレイで上げたスキルレベルの一部を持って始まります。"
+    },
+    "NewLoopPlus.TalentsTabTexts.What.Drone trading posts are on your map from the start.": {
+      "en": "Drone trading posts are on your map from the start.",
+      "zh": "开局时地图上已显示无人机交易点。",
+      "text": "ドローンの取引所が最初から地図に表示されます。"
+    },
+    "NewLoopPlus.TalentsTabTexts.What.A chance that crafting at a workbench gives one of the materials back.": {
+      "en": "A chance that crafting at a workbench gives one of the materials back.",
+      "zh": "在工作台制作时有几率返还一份材料。",
+      "text": "作業台で製作したとき、確率で素材が1つ戻ります。"
+    },
+    "NewLoopPlus.TalentsTabTexts.What.Fresh ingredients and exact recipes add more cooking quality, and multi-pot cooking can unlock at a lower Cooking Level.": {
+      "en": "Fresh ingredients and exact recipes add more cooking quality, and multi-pot cooking can unlock at a lower Cooking Level.",
+      "zh": "新鲜食材和按菜谱烹饪带来的品质加成更高，多锅烹饪可在更低的烹饪熟练度解锁。",
+      "text": "新鮮な食材とレシピどおりの料理で品質がさらに上がり、複数鍋の調理をより低い料理レベルで解放できます。"
+    },
+    "NewLoopPlus.TalentsTabTexts.What.Trade drone trips take less time, never under a minute.": {
+      "en": "Trade drone trips take less time, never under a minute.",
+      "zh": "无人机交易往返时间缩短，最短1分钟。",
+      "text": "取引ドローンの往復時間が短くなります。1分より短くはなりません。"
+    },
+    "NewLoopPlus.TalentsTabTexts.What.Each trade drone can make more trades a day (normally once).": {
+      "en": "Each trade drone can make more trades a day (normally once).",
+      "zh": "每架交易无人机每日可交易次数增加（原本为1次）。",
+      "text": "取引ドローン1機が1日に取引できる回数が増えます(通常は1回)。"
+    },
+    "NewLoopPlus.TalentsTabTexts.What.Each basket sent to the neighbor or your companion gives more affinity.": {
+      "en": "Each basket sent to the neighbor or your companion gives more affinity.",
+      "zh": "每次用吊篮给邻居或同伴送物，增加的好感度提高。",
+      "text": "隣人や仲間にかごを送るたびに、親密度がより多く上がります。"
+    },
+    "NewLoopPlus.TalentsTabTexts.What.Max Exposure while exploring is higher, so trips out can last longer.": {
+      "en": "Max Exposure while exploring is higher, so trips out can last longer.",
+      "zh": "探索时最大暴露上限提高，可以在外探索更久。",
+      "text": "探索中の最大曝露が上がり、外により長くいられます。"
+    },
+    "NewLoopPlus.TalentsTabTexts.What.Vehicles cost less, at most 90% off.": {
+      "en": "Vehicles cost less, at most 90% off.",
+      "zh": "购买载具更便宜，最多减90%。",
+      "text": "車両が安くなります。値引きは最大90%です。"
+    },
+    "NewLoopPlus.TalentsTabTexts.What.Travel takes less time before the disaster, with or without a vehicle, at most 90% less.": {
+      "en": "Travel takes less time before the disaster, with or without a vehicle, at most 90% less.",
+      "zh": "灾前出行耗时减少，有无载具均生效，最多减90%。",
+      "text": "災害前の移動時間が、車両の有無にかかわらず短くなります。短縮は最大90%です。"
+    },
+    "NewLoopPlus.TalentsTabTexts.What.Every drone trip takes less time, at most 90% less and never under a minute.": {
+      "en": "Every drone trip takes less time, at most 90% less and never under a minute.",
+      "zh": "所有无人机行程耗时减少，最多减90%，最短1分钟。",
+      "text": "ドローンの移動時間がすべて短くなります。短縮は最大90%で、1分より短くはなりません。"
+    },
+    "NewLoopPlus.TalentsTabTexts.What.Wind turbines make more power. Needs Wind Power.": {
+      "en": "Wind turbines make more power. Needs Wind Power.",
+      "zh": "风力发电机产电更多。需要Wind Power模组。",
+      "text": "風力タービンの発電量が増えます。Wind Powerが必要です。"
+    },
+    "NewLoopPlus.TalentsTabTexts.Labels.Rare medicines": {
+      "en": "Rare medicines",
+      "zh": "稀有药物",
+      "text": "希少な薬"
+    },
+    "NewLoopPlus.TalentsTabTexts.Labels.Raw materials": {
+      "en": "Raw materials",
+      "zh": "基础材料",
+      "text": "原材料"
+    },
+    "NewLoopPlus.TalentsTabTexts.Labels.Extra Max Durability": {
+      "en": "Extra Max Durability",
+      "zh": "额外耐久上限",
+      "text": "最大耐久度の追加"
+    },
+    "NewLoopPlus.TalentsTabTexts.Labels.Satiety drops slower by": {
+      "en": "Satiety drops slower by",
+      "zh": "饱腹下降减少",
+      "text": "満腹度低下の軽減"
+    },
+    "NewLoopPlus.TalentsTabTexts.Labels.Hours per Morale point": {
+      "en": "Hours per Morale point",
+      "zh": "每次恢复心态间隔",
+      "text": "士気1回復の時間"
+    },
+    "NewLoopPlus.TalentsTabTexts.Labels.Interest": {
+      "en": "Interest",
+      "zh": "利息",
+      "text": "利息"
+    },
+    "NewLoopPlus.TalentsTabTexts.Labels.More choices": {
+      "en": "More choices",
+      "zh": "额外选项",
+      "text": "追加の選択肢"
+    },
+    "NewLoopPlus.TalentsTabTexts.Labels.More Planning Points": {
+      "en": "More Planning Points",
+      "zh": "信念点加成",
+      "text": "計画ポイントの増加"
+    },
+    "NewLoopPlus.TalentsTabTexts.Labels.Times per run": {
+      "en": "Times per run",
+      "zh": "每局次数",
+      "text": "プレイごとの回数"
+    },
+    "NewLoopPlus.TalentsTabTexts.Labels.Life left": {
+      "en": "Life left",
+      "zh": "剩余生命",
+      "text": "残るライフ"
+    },
+    "NewLoopPlus.TalentsTabTexts.Labels.Share kept": {
+      "en": "Share kept",
+      "zh": "保留",
+      "text": "引き継ぐ割合"
+    },
+    "NewLoopPlus.TalentsTabTexts.Labels.Trading posts": {
+      "en": "Trading posts",
+      "zh": "交易点",
+      "text": "取引所"
+    },
+    "NewLoopPlus.TalentsTabTexts.Labels.Multi-pot levels sooner": {
+      "en": "Multi-pot levels sooner",
+      "zh": "多锅烹饪提前",
+      "text": "複数鍋の解放レベル短縮"
+    },
+    "NewLoopPlus.TalentsTabTexts.Labels.Seconds shorter": {
+      "en": "Seconds shorter",
+      "zh": "缩短秒数",
+      "text": "短縮する秒数"
+    },
+    "NewLoopPlus.TalentsTabTexts.Labels.More trades a day": {
+      "en": "More trades a day",
+      "zh": "每日额外次数",
+      "text": "1日の追加取引"
+    },
+    "NewLoopPlus.TalentsTabTexts.Labels.More affinity": {
+      "en": "More affinity",
+      "zh": "额外好感度",
+      "text": "追加の親密度"
+    },
+    "NewLoopPlus.TalentsTabTexts.Labels.More exposure": {
+      "en": "More exposure",
+      "zh": "上限提高",
+      "text": "追加の曝露"
+    },
+    "NewLoopPlus.TalentsTabTexts.Labels.Off the price": {
+      "en": "Off the price",
+      "zh": "降价",
+      "text": "値引き"
+    },
+    "NewLoopPlus.TalentsTabTexts.Units.points": {
+      "en": "points",
+      "zh": "点",
+      "text": "ポイント"
+    },
+    "NewLoopPlus.TalentsTabTexts.Units.s": {
+      "en": "s",
+      "zh": "秒",
+      "text": "秒"
+    },
+    "NewLoopPlus.TalentsTabTexts.Units.levels": {
+      "en": "levels",
+      "zh": "级",
+      "text": "レベル"
+    },
+    "NewLoopPlus.TalentsTabTexts.Screen.Talents": {
+      "en": "Talents",
+      "zh": "天赋",
+      "text": "才能"
+    },
+    "NewLoopPlus.TalentsTabTexts.Screen.The talents file could not be read, so this tab will not save over it.": {
+      "en": "The talents file could not be read, so this tab will not save over it.",
+      "zh": "无法读取天赋文件，本页不会覆盖它。",
+      "text": "才能ファイルを読み込めなかったため、このタブからは上書き保存しません。"
+    },
+    "NewLoopPlus.TalentsTabTexts.Screen.Choose what it gives first: {0}": {
+      "en": "Choose what it gives first: {0}",
+      "zh": "请先选择效果：{0}",
+      "text": "先に何を与えるか選んでください：{0}"
+    },
+    "NewLoopPlus.TalentsTabTexts.Screen.Reading the loop rewards...": {
+      "en": "Reading the loop rewards...",
+      "zh": "正在读取轮回奖励...",
+      "text": "ループ報酬を読み込み中..."
+    },
+    "NewLoopPlus.TalentsTabTexts.Screen.CHANGED {0}": {
+      "en": "CHANGED {0}",
+      "zh": "已修改 {0}",
+      "text": "変更済み {0}"
+    },
+    "NewLoopPlus.TalentsTabTexts.Screen.ALL REWARDS {0}": {
+      "en": "ALL REWARDS {0}",
+      "zh": "全部奖励 {0}",
+      "text": "すべての報酬 {0}"
+    },
+    "NewLoopPlus.TalentsTabTexts.Screen.LOOP REWARDS": {
+      "en": "LOOP REWARDS",
+      "zh": "轮回奖励",
+      "text": "ループ報酬"
+    },
+    "NewLoopPlus.TalentsTabTexts.Screen.What each reward costs, how many levels it has, and what it gives. Applies at the next game start.": {
+      "en": "What each reward costs, how many levels it has, and what it gives. Applies at the next game start.",
+      "zh": "每个奖励的消耗、等级数和效果。下次启动游戏时生效。",
+      "text": "各報酬のコスト、レベル数、効果です。次回のゲーム起動時に反映されます。"
+    },
+    "NewLoopPlus.TalentsTabTexts.Screen.DISCARD": {
+      "en": "DISCARD",
+      "zh": "放弃",
+      "text": "破棄"
+    },
+    "NewLoopPlus.TalentsTabTexts.Screen.SAVE": {
+      "en": "SAVE",
+      "zh": "保存",
+      "text": "保存"
+    },
+    "NewLoopPlus.TalentsTabTexts.Screen.NEW REWARD": {
+      "en": "NEW REWARD",
+      "zh": "新建奖励",
+      "text": "新しい報酬"
+    },
+    "NewLoopPlus.TalentsTabTexts.Screen.The talents file could not be read, so this tab will not save over it. Fix or delete NewLoopPlus.Talents.json, then restart the game.": {
+      "en": "The talents file could not be read, so this tab will not save over it. Fix or delete NewLoopPlus.Talents.json, then restart the game.",
+      "zh": "无法读取天赋文件，本页不会覆盖它。请修复或删除 NewLoopPlus.Talents.json，然后重启游戏。",
+      "text": "才能ファイルを読み込めなかったため、このタブからは上書き保存しません。NewLoopPlus.Talents.jsonを修正するか削除してから、ゲームを再起動してください。"
+    },
+    "NewLoopPlus.TalentsTabTexts.Screen.PREPARATION": {
+      "en": "PREPARATION",
+      "zh": "筹备能力",
+      "text": "準備"
+    },
+    "NewLoopPlus.TalentsTabTexts.Screen.SURVIVAL": {
+      "en": "SURVIVAL",
+      "zh": "生存能力",
+      "text": "生存"
+    },
+    "NewLoopPlus.TalentsTabTexts.Screen.You have not changed any rewards yet.": {
+      "en": "You have not changed any rewards yet.",
+      "zh": "还没有改过任何奖励。",
+      "text": "まだ変更した報酬はありません。"
+    },
+    "NewLoopPlus.TalentsTabTexts.Screen.SHOW ALL REWARDS": {
+      "en": "SHOW ALL REWARDS",
+      "zh": "查看全部奖励",
+      "text": "すべての報酬を表示"
+    },
+    "NewLoopPlus.TalentsTabTexts.Screen.CUT": {
+      "en": "CUT",
+      "zh": "未上线",
+      "text": "未公開"
+    },
+    "NewLoopPlus.TalentsTabTexts.Screen.FINISHED BY MOD": {
+      "en": "FINISHED BY MOD",
+      "zh": "模组完成",
+      "text": "MODで完成"
+    },
+    "NewLoopPlus.TalentsTabTexts.Screen.NEW": {
+      "en": "NEW",
+      "zh": "新",
+      "text": "新規"
+    },
+    "NewLoopPlus.TalentsTabTexts.Screen.CHANGED": {
+      "en": "CHANGED",
+      "zh": "已修改",
+      "text": "変更済み"
+    },
+    "NewLoopPlus.TalentsTabTexts.Screen.Switch your changes on or off": {
+      "en": "Switch your changes on or off",
+      "zh": "开关你的修改",
+      "text": "変更をオン・オフします"
+    },
+    "NewLoopPlus.TalentsTabTexts.Screen.Switch this reward on or off": {
+      "en": "Switch this reward on or off",
+      "zh": "开关此奖励",
+      "text": "この報酬をオン・オフします"
+    },
+    "NewLoopPlus.TalentsTabTexts.Screen.This reward uses parts of the file the tab cannot edit. Change it in NewLoopPlus.Talents.json.": {
+      "en": "This reward uses parts of the file the tab cannot edit. Change it in NewLoopPlus.Talents.json.",
+      "zh": "此奖励使用了本页无法编辑的文件内容。请在 NewLoopPlus.Talents.json 中修改。",
+      "text": "この報酬は、このタブで編集できない内容をファイルで使っています。NewLoopPlus.Talents.jsonで変更してください。"
+    },
+    "NewLoopPlus.TalentsTabTexts.Screen.This is one of the game's rewards, and it hasn't been changed.": {
+      "en": "This is one of the game's rewards, and it hasn't been changed.",
+      "zh": "这是游戏中的奖励，没有改动过。",
+      "text": "ゲームにもともとある報酬で、変更されていません。"
+    },
+    "NewLoopPlus.TalentsTabTexts.Screen.A reward of your own. Pick an icon, a name and what it gives. The text writes itself from the numbers.": {
+      "en": "A reward of your own. Pick an icon, a name and what it gives. The text writes itself from the numbers.",
+      "zh": "你自己的奖励。选图标、名称和效果。文字会根据数字自动生成。",
+      "text": "自分で作る報酬です。アイコン、名前、効果を選んでください。文は数値から自動で作られます。"
+    },
+    "NewLoopPlus.TalentsTabTexts.Screen.The game left this reward's effect in place but never offers it. Switching it on adds it to the loop screen as it is.": {
+      "en": "The game left this reward's effect in place but never offers it. Switching it on adds it to the loop screen as it is.",
+      "zh": "游戏保留了此奖励的效果但从未提供。打开后它会原样出现在轮回界面。",
+      "text": "この報酬の効果はゲームに残っていますが、選択肢には出てきません。オンにすると、そのままループ画面に追加されます。"
+    },
+    "NewLoopPlus.TalentsTabTexts.Screen.The game never finished this reward. New Loop Plus adds the missing effect. The numbers above are what it gives.": {
+      "en": "The game never finished this reward. New Loop Plus adds the missing effect. The numbers above are what it gives.",
+      "zh": "游戏未完成此奖励。新轮回+补上了缺失的效果。上面的数字就是它给的。",
+      "text": "ゲームでは未完成の報酬です。足りない効果をNew Loop Plusが追加します。上の数値がその効果です。"
+    },
+    "NewLoopPlus.TalentsTabTexts.Screen.A new reward, copied from {0}": {
+      "en": "A new reward, copied from {0}",
+      "zh": "一个新奖励，复制自 {0}",
+      "text": "{0}からコピーした新しい報酬"
+    },
+    "NewLoopPlus.TalentsTabTexts.Screen.You can change what it gives, its cost, levels and text here.": {
+      "en": "You can change what it gives, its cost, levels and text here.",
+      "zh": "这里可以改效果、消耗、等级和文字。",
+      "text": "ここで効果、値段、レベル、文を変更できます。"
+    },
+    "NewLoopPlus.TalentsTabTexts.Screen.You can change this reward's cost, levels and text here, but not what it gives.": {
+      "en": "You can change this reward's cost, levels and text here, but not what it gives.",
+      "zh": "这里可以修改此奖励的消耗、等级和文字，但不能修改它的效果。",
+      "text": "ここでこの報酬の値段、レベル、文は変更できますが、効果は変更できません。"
+    },
+    "NewLoopPlus.TalentsTabTexts.Screen.The game's code runs this reward, so there is no effect to show. Any effect you add works on top of it.": {
+      "en": "The game's code runs this reward, so there is no effect to show. Any effect you add works on top of it.",
+      "zh": "此奖励由游戏的代码运行，没有可显示的效果。添加的效果会额外生效。",
+      "text": "この報酬はゲームのコードが処理するので、表示する効果がありません。追加した効果はそれに上乗せされます。"
+    },
+    "NewLoopPlus.TalentsTabTexts.Screen.LOOK": {
+      "en": "LOOK",
+      "zh": "外观",
+      "text": "見た目"
+    },
+    "NewLoopPlus.TalentsTabTexts.Screen.Icon, name, and which column it sits in": {
+      "en": "Icon, name, and which column it sits in",
+      "zh": "图标、名称和所在栏",
+      "text": "アイコン、名前、表示する列"
+    },
+    "NewLoopPlus.TalentsTabTexts.Screen.CHANGE": {
+      "en": "CHANGE",
+      "zh": "更换",
+      "text": "変更"
+    },
+    "NewLoopPlus.TalentsTabTexts.Screen.Name": {
+      "en": "Name",
+      "zh": "名称",
+      "text": "名前"
+    },
+    "NewLoopPlus.TalentsTabTexts.Screen.Column": {
+      "en": "Column",
+      "zh": "栏",
+      "text": "列"
+    },
+    "NewLoopPlus.TalentsTabTexts.Screen.NEW LOOP PLUS": {
+      "en": "NEW LOOP PLUS",
+      "zh": "新轮回+",
+      "text": "NEW LOOP PLUS"
+    },
+    "NewLoopPlus.TalentsTabTexts.Screen.GAME": {
+      "en": "GAME",
+      "zh": "游戏",
+      "text": "ゲーム"
+    },
+    "NewLoopPlus.TalentsTabTexts.Screen.WHAT IT GIVES": {
+      "en": "WHAT IT GIVES",
+      "zh": "效果",
+      "text": "効果"
+    },
+    "NewLoopPlus.TalentsTabTexts.Screen.Effects from the game and New Loop Plus": {
+      "en": "Effects from the game and New Loop Plus",
+      "zh": "来自游戏和新轮回+的效果",
+      "text": "ゲームとNew Loop Plusの効果"
+    },
+    "NewLoopPlus.TalentsTabTexts.Screen.Nothing yet. A reward needs at least one effect.": {
+      "en": "Nothing yet. A reward needs at least one effect.",
+      "zh": "还没有效果。奖励至少需要一个效果。",
+      "text": "まだありません。報酬には効果が1つ以上必要です。"
+    },
+    "NewLoopPlus.TalentsTabTexts.Screen.CHOOSE WHAT IT GIVES": {
+      "en": "CHOOSE WHAT IT GIVES",
+      "zh": "选择效果",
+      "text": "効果を選ぶ"
+    },
+    "NewLoopPlus.TalentsTabTexts.Screen.Remove": {
+      "en": "Remove",
+      "zh": "移除",
+      "text": "外す"
+    },
+    "NewLoopPlus.TalentsTabTexts.Screen.ADD ANOTHER EFFECT": {
+      "en": "ADD ANOTHER EFFECT",
+      "zh": "再添加一个效果",
+      "text": "効果をもう1つ追加"
+    },
+    "NewLoopPlus.TalentsTabTexts.Screen.TEXT THE PLAYER SEES": {
+      "en": "TEXT THE PLAYER SEES",
+      "zh": "玩家看到的文字",
+      "text": "プレイヤーに見える文"
+    },
+    "NewLoopPlus.TalentsTabTexts.Screen.Description": {
+      "en": "Description",
+      "zh": "描述",
+      "text": "説明"
+    },
+    "NewLoopPlus.TalentsTabTexts.Screen.Description (Lv.{0})": {
+      "en": "Description (Lv.{0})",
+      "zh": "描述 (Lv.{0})",
+      "text": "説明(Lv.{0})"
+    },
+    "NewLoopPlus.TalentsTabTexts.Screen.Write the description and level line from the numbers above": {
+      "en": "Write the description and level line from the numbers above",
+      "zh": "根据上面的数字自动生成描述和等级文字",
+      "text": "上の数値から説明とレベルの文を自動で作る"
+    },
+    "NewLoopPlus.TalentsTabTexts.Screen.Level line": {
+      "en": "Level line",
+      "zh": "等级文字",
+      "text": "レベルの文"
+    },
+    "NewLoopPlus.TalentsTabTexts.Screen.Untick the box to write your own text.": {
+      "en": "Untick the box to write your own text.",
+      "zh": "取消勾选即可自己写文字。",
+      "text": "自分で文を書くにはチェックを外してください。"
+    },
+    "NewLoopPlus.TalentsTabTexts.Screen.Empty boxes use the game's text, shown in grey.": {
+      "en": "Empty boxes use the game's text, shown in grey.",
+      "zh": "留空则使用游戏原文（灰色显示）。",
+      "text": "空欄はグレーで表示されているゲームの文を使います。"
+    },
+    "NewLoopPlus.TalentsTabTexts.Screen.DELETE THIS REWARD": {
+      "en": "DELETE THIS REWARD",
+      "zh": "删除此奖励",
+      "text": "この報酬を削除"
+    },
+    "NewLoopPlus.TalentsTabTexts.Screen.RESET THIS REWARD": {
+      "en": "RESET THIS REWARD",
+      "zh": "重置此奖励",
+      "text": "この報酬をリセット"
+    },
+    "NewLoopPlus.TalentsTabTexts.Screen.Unsaved changes": {
+      "en": "Unsaved changes",
+      "zh": "有未保存的修改",
+      "text": "未保存の変更"
+    },
+    "NewLoopPlus.TalentsTabTexts.Screen.they apply at the next game start": {
+      "en": "they apply at the next game start",
+      "zh": "下次启动游戏时生效",
+      "text": "次回のゲーム起動時に反映されます"
+    },
+    "NewLoopPlus.TalentsTabTexts.Screen.saved": {
+      "en": "saved",
+      "zh": "已保存",
+      "text": "保存済み"
+    },
+    "NewLoopPlus.TalentsTabTexts.Screen.Replacing {0}": {
+      "en": "Replacing {0}",
+      "zh": "替换 {0}",
+      "text": "置き換え: {0}"
+    },
+    "NewLoopPlus.TalentsTabTexts.Screen.Search by name, what it does, or a reward that uses it...": {
+      "en": "Search by name, what it does, or a reward that uses it...",
+      "zh": "按名称、效果或使用它的奖励搜索...",
+      "text": "名前、効果の内容、使っている報酬で検索..."
+    },
+    "NewLoopPlus.TalentsTabTexts.Screen.ALL": {
+      "en": "ALL",
+      "zh": "全部",
+      "text": "すべて"
+    },
+    "NewLoopPlus.TalentsTabTexts.Screen.Close": {
+      "en": "Close",
+      "zh": "关闭",
+      "text": "閉じる"
+    },
+    "NewLoopPlus.TalentsTabTexts.Screen.The game only applies this in Endless mode.": {
+      "en": "The game only applies this in Endless mode.",
+      "zh": "游戏只在无尽模式中生效。",
+      "text": "ゲームはエンドレスモードでのみこれを適用します。"
+    },
+    "NewLoopPlus.TalentsTabTexts.Screen.New Loop Plus runs this effect itself.": {
+      "en": "New Loop Plus runs this effect itself.",
+      "zh": "由新轮回+自身实现。",
+      "text": "この効果はNew Loop Plusが直接動かします。"
+    },
+    "NewLoopPlus.TalentsTabTexts.Screen.Written by New Loop Plus to finish a reward the game left empty.": {
+      "en": "Written by New Loop Plus to finish a reward the game left empty.",
+      "zh": "由新轮回+编写，用于补完游戏留空的奖励。",
+      "text": "ゲームで空のままだった報酬を完成させるため、New Loop Plusが作った効果です。"
+    },
+    "NewLoopPlus.TalentsTabTexts.Screen.This effect has no numbers, so a reward with only this effect is the same at every level.": {
+      "en": "This effect has no numbers, so a reward with only this effect is the same at every level.",
+      "zh": "此效果没有数值，所以只有此效果的奖励每级都一样。",
+      "text": "この効果には数値がないので、この効果だけの報酬はどのレベルでも同じです。"
+    },
+    "NewLoopPlus.TalentsTabTexts.Screen.NUMBERS IT TAKES": {
+      "en": "NUMBERS IT TAKES",
+      "zh": "数值",
+      "text": "使う数値"
+    },
+    "NewLoopPlus.TalentsTabTexts.Screen.REWARDS THAT USE IT": {
+      "en": "REWARDS THAT USE IT",
+      "zh": "使用它的奖励",
+      "text": "これを使う報酬"
+    },
+    "NewLoopPlus.TalentsTabTexts.Screen.NOTES": {
+      "en": "NOTES",
+      "zh": "提示",
+      "text": "メモ"
+    },
+    "NewLoopPlus.TalentsTabTexts.Screen.There is no free reward number left.": {
+      "en": "There is no free reward number left.",
+      "zh": "没有可用的奖励编号了。",
+      "text": "空いている報酬番号がありません。"
+    },
+    "NewLoopPlus.Texts.Button": {
+      "en": "End Run",
+      "zh": "结束本局",
+      "text": "プレイを終える"
+    },
+    "NewLoopPlus.Texts.ConfirmTitle": {
+      "en": "End this run?",
+      "zh": "结束本局？",
+      "text": "このプレイを終えますか?"
+    },
+    "NewLoopPlus.Texts.Cancel": {
+      "en": "Cancel",
+      "zh": "取消",
+      "text": "キャンセル"
+    },
+    "NewLoopPlus.Texts.EndsLikeDeath": {
+      "en": "The run ends now and is settled as if your character had died.",
+      "zh": "本局将立即结束，按角色死亡结算。",
+      "text": "プレイはすぐに終わり、キャラクターが死亡したときと同じように精算されます。"
+    },
+    "NewLoopPlus.Texts.PointsLine.One": {
+      "en": "You will get {0} Planning Point: {1} from survival points, {2} from crises and {3} from days survived.",
+      "zh": "将获得信念点{0}：生存点{1}，危机{2}，生存天数{3}。",
+      "text": "計画ポイントを{0}もらえます: サバイバルポイントから{1}、危機から{2}、生存日数から{3}。"
+    },
+    "NewLoopPlus.Texts.PointsLine.Many": {
+      "en": "You will get {0} Planning Points: {1} from survival points, {2} from crises and {3} from days survived.",
+      "zh": "将获得信念点{0}：生存点{1}，危机{2}，生存天数{3}。",
+      "text": "計画ポイントを{0}もらえます: サバイバルポイントから{1}、危機から{2}、生存日数から{3}。",
+      "counts": {
+        "other": "計画ポイントを{0}もらえます: サバイバルポイントから{1}、危機から{2}、生存日数から{3}。"
+      }
+    },
+    "NewLoopPlus.Texts.PointsUnknown": {
+      "en": "New Loop Plus couldn't work out your Planning Points. The death screen will show them.",
+      "zh": "无法预估将获得的信念点，结算界面会显示实际数值。",
+      "text": "New Loop Plusは計画ポイントを計算できませんでした。死亡画面に表示されます。"
+    },
+    "NewLoopPlus.Texts.CasualLine": {
+      "en": "Casual mode gives no Planning Points.",
+      "zh": "休闲模式不获得信念点。",
+      "text": "カジュアルモードでは計画ポイントはもらえません。"
+    },
+    "NewLoopPlus.Texts.ModeSettlesLine": {
+      "en": "This mode shows its own results screen when the run ends.",
+      "zh": "本模式会在本局结束时显示自己的结算界面。",
+      "text": "このモードでは、プレイの終了時に専用の結果画面が表示されます。"
+    },
+    "NewLoopPlus.Texts.CannotEndNow": {
+      "en": "The run cannot be ended right now.",
+      "zh": "当前无法结束本局。",
+      "text": "今はプレイを終えられません。"
+    },
+    "NewLoopPlus.Texts.StillPaused": {
+      "en": "End Run could not close the pause menu, so the run was not ended. See BepInEx/new-loop-plus.log.",
+      "zh": "无法关闭暂停菜单，本局未结束。详见 BepInEx/new-loop-plus.log。",
+      "text": "ポーズメニューを閉じられなかったため、プレイを終えられませんでした。BepInEx/new-loop-plus.logを確認してください。"
+    },
+    "NewLoopPlus.Texts.Source": {
+      "en": "New Loop Plus",
+      "zh": "新轮回+",
+      "text": "New Loop Plus"
+    },
+    "NewLoopPlus.Texts.Failed": {
+      "en": "End Run failed. See BepInEx/new-loop-plus.log.",
+      "zh": "结束本局失败，详见 BepInEx/new-loop-plus.log。",
+      "text": "プレイを終えられませんでした。BepInEx/new-loop-plus.logを確認してください。"
+    },
+    "NewLoopPlus.Texts.TalentsSaved": {
+      "en": "Saved. Changes apply the next time you start the game.",
+      "zh": "已保存。更改将在下次启动游戏时生效。",
+      "text": "保存しました。変更は次回のゲーム起動時に反映されます。"
+    },
+    "NewLoopPlus.Texts.TalentsNotSaved": {
+      "en": "Not saved:",
+      "zh": "未保存：",
+      "text": "保存できませんでした:"
+    },
+    "NewLoopPlus.Texts.InterestPaid.One": {
+      "en": "Interest: +{0} Planning Point",
+      "zh": "利息：+{0}信念点",
+      "text": "利息: 計画ポイント+{0}"
+    },
+    "NewLoopPlus.Texts.InterestPaid.Many": {
+      "en": "Interest: +{0} Planning Points",
+      "zh": "利息：+{0}信念点",
+      "text": "利息: 計画ポイント+{0}",
+      "counts": {
+        "other": "利息: 計画ポイント+{0}"
+      }
+    },
+    "NewLoopPlus.Texts.SafetyNetPaid.One": {
+      "en": "Safety Net: +{0} Planning Point",
+      "zh": "保底：+{0}信念点",
+      "text": "セーフティネット: 計画ポイント+{0}"
+    },
+    "NewLoopPlus.Texts.SafetyNetPaid.Many": {
+      "en": "Safety Net: +{0} Planning Points",
+      "zh": "保底：+{0}信念点",
+      "text": "セーフティネット: 計画ポイント+{0}",
+      "counts": {
+        "other": "セーフティネット: 計画ポイント+{0}"
+      }
+    },
+    "NewLoopPlus.Texts.SecondWindUsed": {
+      "en": "Second Wind: you pulled through. Uses left this run: {0}",
+      "zh": "绝处逢生：你挺了过来。本局剩余次数：{0}",
+      "text": "起死回生: なんとか持ちこたえました。このプレイでの残り回数: {0}"
+    },
+    "NewLoopPlus.Texts.MuscleMemoryUsed": {
+      "en": "Muscle Memory: some of your skill levels came back.",
+      "zh": "肌肉记忆：部分技能等级恢复了。",
+      "text": "マッスルメモリー: スキルレベルの一部が戻りました。"
+    },
+    "NewLoopPlus.Texts.ScoutsNotesUsed.One": {
+      "en": "Scout's Notes: {0} trading post is marked on the map.",
+      "zh": "侦察笔记：地图上标出了{0}个交易点。",
+      "text": "偵察メモ: 取引所{0}か所が地図に表示されました。"
+    },
+    "NewLoopPlus.Texts.ScoutsNotesUsed.Many": {
+      "en": "Scout's Notes: {0} trading posts are marked on the map.",
+      "zh": "侦察笔记：地图上标出了{0}个交易点。",
+      "text": "偵察メモ: 取引所{0}か所が地図に表示されました。",
+      "counts": {
+        "other": "偵察メモ: 取引所{0}か所が地図に表示されました。"
+      }
+    },
+    "NewLoopPlus.about.Name": {
+      "en": "New Loop Plus",
+      "zh": "新轮回+",
+      "text": "New Loop Plus"
+    },
+    "NewLoopPlus.about.Description": {
+      "en": "Tune how many Planning Points a run earns and what loop rewards cost, get extra points at the start of each loop, end a run early from the pause menu, and edit loop rewards in a talents file, including ten the game never offers and thirty-six new ones.",
+      "zh": "调整每局获得的信念点和天赋升级的消耗，每次开始新轮回时额外获得信念点，可以从暂停菜单提前结束一局，并可在天赋文件中编辑天赋，包括十个游戏未开放的天赋和三十六个新天赋。",
+      "text": "プレイで得る計画ポイントとループ報酬のコストを調整し、ループの開始時に追加ポイントをもらい、ポーズメニューからプレイを早めに終え、才能ファイルでループ報酬を編集できます。ゲームに出てこない報酬10個と新しい報酬36個も含まれます。"
+    },
+    "NewLoopPlus.config.Costs.CostMultiplier": {
+      "en": "Multiplies what every loop reward upgrade costs in Planning Points. 1 keeps the normal price, 0.5 halves it, 0 makes upgrades free.",
+      "zh": "所有天赋升级消耗的信念点乘以这个倍数。1 为原价，0.5 为半价，0 为免费。",
+      "text": "すべてのループ報酬の強化に必要な計画ポイントに、この値を掛けます。1で通常の値段、0.5で半額、0で無料になります。"
+    },
+    "NewLoopPlus.config.Costs.TalentCostOverrides": {
+      "en": "Gives single loop rewards their own cost multiplier in place of CostMultiplier, as talent ID:multiplier pairs separated by commas. Example: 1001:0.5, 2017:2",
+      "zh": "为单个天赋设置自己的消耗倍数（代替 CostMultiplier），格式为 天赋ID:倍数，用逗号分隔。例如：1001:0.5, 2017:2",
+      "text": "ループ報酬ごとに、CostMultiplierの代わりに使うコスト倍率を設定します。才能ID:倍率の形で書き、カンマで区切ります。例: 1001:0.5, 2017:2"
+    },
+    "NewLoopPlus.config.Endless.StartingPointsMultiplier": {
+      "en": "Multiplies the Planning Points a new endless game starts with (normally 500). 0 starts with none.",
+      "zh": "新开无尽模式时初始信念点（原本为 500）乘以这个倍数。0 为没有初始信念点。",
+      "text": "エンドレスモードを新しく始めるときの計画ポイント(通常は500)に、この値を掛けます。0ならポイントなしで始まります。"
+    },
+    "NewLoopPlus.config.Loop.EndlessRewardsEverywhere": {
+      "en": "Offers the endless mode loop rewards in every mode, so they can be bought and work outside endless too. The camp rewards and Cartographer stay endless only. Applies at the next game start.",
+      "zh": "在所有模式中提供无尽模式的天赋，在无尽模式之外也能购买并生效。营地类天赋和「地图学家」仍只限无尽模式。下次启动游戏时生效。",
+      "text": "エンドレスモードのループ報酬をすべてのモードで提供し、エンドレスモード以外でも買って使えるようにします。キャンプの報酬と「地図製作者」はエンドレスモード専用のままです。次回のゲーム起動時に反映されます。"
+    },
+    "NewLoopPlus.config.Loop.StartingBonus": {
+      "en": "Extra Planning Points paid at the start of each new loop, as the loop reward screen opens after a run, so they can be spent there. 0 pays none.",
+      "zh": "每次开始新轮回时额外获得的信念点，在一局结束后打开轮回奖励界面时发放，可以当场使用。0 为不发放。",
+      "text": "新しいループの開始時に毎回もらえる追加の計画ポイントです。プレイが終わってループ報酬画面が開くときに入るので、その場で使えます。0なら何ももらえません。"
+    },
+    "NewLoopPlus.config.Points.OverallMultiplier": {
+      "en": "Multiplies every Planning Point a run earns, on top of the three settings below. 1 changes nothing, 2 doubles it, 0.5 halves it.",
+      "zh": "一局获得的所有信念点都乘以这个倍数，并与下面三项叠加。1 表示不变，2 为两倍，0.5 为一半。",
+      "text": "プレイで得るすべての計画ポイントに、この値を掛けます。下の3つの設定と重ねて適用されます。1で変化なし、2で2倍、0.5で半分になります。"
+    },
+    "NewLoopPlus.config.Points.SurvivalMultiplier": {
+      "en": "Multiplies the Planning Points that survival points turn into when a run ends.",
+      "zh": "结算时由生存点换算出的信念点乘以这个倍数。",
+      "text": "プレイの終了時にサバイバルポイントから換算される計画ポイントに、この値を掛けます。"
+    },
+    "NewLoopPlus.config.Points.CrisisMultiplier": {
+      "en": "Multiplies the Planning Points that crises and events reward, both during the run and at its end. Penalties stay as they are.",
+      "zh": "危机与事件奖励的信念点（局内获得的和结算时获得的）乘以这个倍数。扣除的信念点不变。",
+      "text": "危機とイベントでもらえる計画ポイントに、プレイ中も終了時もこの値を掛けます。減点はそのままです。"
+    },
+    "NewLoopPlus.config.Points.RecordMultiplier": {
+      "en": "Multiplies the Planning Points paid for each survived day.",
+      "zh": "每存活一天所得的信念点乘以这个倍数。",
+      "text": "生き延びた日ごとにもらえる計画ポイントに、この値を掛けます。"
+    },
+    "NewLoopPlus.config.Uninstall.UninstallPrep": {
+      "en": "Turn this on before you remove New Loop Plus, then load your save. Every loop reward level the game doesn't have comes off, and the Planning Points you paid for those levels come back: levels above a reward's normal top level, and the rewards New Loop Plus adds. Then save the game, quit, and remove NewLoopPlus.dll. new-loop-plus.log lists what was changed. Turning this off again does not give the levels back.",
+      "zh": "移除 New Loop Plus 之前请先打开此项，然后读取存档。游戏本身没有的天赋等级都会被移除，买这些等级花的信念点会退还：包括超过天赋原本最高等级的部分，以及 New Loop Plus 新增的天赋。然后存档、退出游戏，再删除 NewLoopPlus.dll。改了哪些东西写在 new-loop-plus.log 里。再关掉此项，等级也不会回来。",
+      "text": "New Loop Plusを削除する前にこれをオンにして、セーブデータを読み込んでください。元のゲームにないループ報酬のレベルがすべて外れ、そのレベルに使った計画ポイントが戻ります。対象は、報酬の通常の最高レベルを超えた分と、New Loop Plusが追加した報酬です。その後、ゲームを保存して終了し、NewLoopPlus.dllを削除してください。変更された内容はnew-loop-plus.logに記録されます。もう一度オフにしても、レベルは戻りません。"
+    }
+  }
+}
