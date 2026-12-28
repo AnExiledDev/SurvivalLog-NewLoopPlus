@@ -68,7 +68,64 @@ public class TalentsTabTests
 
         Load(scripts: "['Buff_Empty']", game: "[ { id: 3101, type: 1, name: { en: 'Sturdy', zh: '坚固' }, levelText: { en: '', zh: '' }, levels: [" + rows + "] } ]");
 
-        Assert.Contains(expected, Text("T.rowsHtml()"));
+        Assert.Contains(expected, Rows());
+    }
+
+    private const string OneOfEach = """
+        [
+          { id: 3101, type: 1, show: 1, name: { en: 'Sturdy', zh: '坚固' }, levelText: { en: '', zh: '' }, levels: [ { cost: 1, buff: 0, desc: { en: 'Doors last.', zh: '门更耐用。' }, script: 'Buff_Empty', values: {} } ] },
+          { id: 3102, type: 1, show: 2, name: { en: 'Forager', zh: '采集者' }, levelText: { en: '', zh: '' }, levels: [ { cost: 12, buff: 0, desc: { en: 'More berries.', zh: '更多浆果。' }, script: 'Buff_Empty', values: {} } ] }
+        ]
+        """;
+
+    // The game shows rewards in two columns, so the list keeps them apart and a player finds one where the game has it.
+    [Fact]
+    public void The_list_puts_each_reward_under_its_column()
+    {
+        Load(scripts: "['Buff_Empty']", game: OneOfEach);
+        _engine.Execute("T.st.view = 'all';");
+
+        var rows = Rows();
+        int At(string text) => rows.IndexOf(text, StringComparison.Ordinal);
+
+        Assert.True(At("Preparation") >= 0 && At("Preparation") < At("Sturdy"));
+        Assert.True(At("Sturdy") < At("Survival"));
+        Assert.True(At("Survival") < At("Forager"));
+    }
+
+    [Fact]
+    public void A_search_leaves_out_a_column_it_finds_nothing_in()
+    {
+        Load(scripts: "['Buff_Empty']", game: OneOfEach);
+        _engine.Execute("T.st.view = 'all'; T.st.q = 'berries';");
+
+        var rows = Rows();
+
+        Assert.Contains("Forager", rows);
+        Assert.DoesNotContain("Preparation", rows);
+        Assert.DoesNotContain("Sturdy", rows);
+    }
+
+    // The headings count as rows. The tab scrolls to "at", so it has to point at the reward and not at a heading.
+    [Fact]
+    public void The_list_knows_which_row_the_open_reward_is_on()
+    {
+        Load(scripts: "['Buff_Empty']", game: OneOfEach);
+        _engine.Execute("T.st.view = 'all'; T.st.sel = 3102;");
+
+        Assert.Contains("Forager", Text("T.listView().rowAt(T.listView().at)"));
+    }
+
+    [Fact]
+    public void A_reward_in_the_list_says_what_its_first_level_costs()
+    {
+        Load(scripts: "['Buff_Empty']", game: OneOfEach);
+        _engine.Execute("T.st.view = 'all';");
+
+        var rows = Rows();
+
+        Assert.Contains(">1 point<", rows);
+        Assert.Contains(">12 points<", rows);
     }
 
     // The plugin puts the tab's words on the page again whenever it sends its scripts again, as a new object, and a
@@ -82,11 +139,11 @@ public class TalentsTabTests
         Assert.Equal("天赋", Text(title + ".zh"));
 
         _engine.Execute(TalentsTabTexts.Words().ChineseScript);
-        _engine.Execute("window.__slnlpTalentsWords.pack = { 'Talents': 'Talente', 'LOOP REWARDS': 'BELOHNUNGEN' };");
+        _engine.Execute("window.__slnlpTalentsWords.pack = { 'Talents': 'Talente', 'Loop rewards': 'BELOHNUNGEN' };");
 
         Assert.Equal("Talente", Text(title + ".en"));
         Assert.Equal("Talente", Text(title + ".zh"));
-        Assert.Equal("BELOHNUNGEN", Text("ed.L('LOOP REWARDS')"));
+        Assert.Equal("BELOHNUNGEN", Text("ed.L('Loop rewards')"));
     }
 
     // An effect's page quotes the cards of the game rewards that use it, with the card's line for each level, so a
@@ -107,7 +164,7 @@ public class TalentsTabTests
 
         var named = Text("T.detailHtml(T.st.entries[0], ed.cat.list)");
 
-        Assert.Contains("WHAT THE GAME SAYS", named);
+        Assert.Contains("What the game says", named);
         Assert.Contains("Big Entryway", named);
         Assert.Contains("The Entryway holds more packages.", named);
         Assert.Contains("By level: 1 / 2", named);
@@ -117,7 +174,7 @@ public class TalentsTabTests
 
         var raw = Text("T.detailHtml(T.st.entries[0], ed.cat.list)");
 
-        Assert.Contains("WHAT THE GAME SAYS", raw);
+        Assert.Contains("What the game says", raw);
         Assert.Contains("Something rare happens.", raw);
         Assert.Contains(Text("ed.RAW_NOTE[0]"), raw);
         Assert.DoesNotContain("no friendly names", raw);
@@ -137,7 +194,7 @@ public class TalentsTabTests
 
         var html = Text("T.detailHtml(T.st.entries[0], ed.cat.list)");
 
-        Assert.DoesNotContain("WHAT THE GAME SAYS", html);
+        Assert.DoesNotContain("What the game says", html);
         Assert.DoesNotContain("Turn junk items into raw materials.", html);
     }
 
@@ -175,6 +232,8 @@ public class TalentsTabTests
         Assert.False(Bool(entry + ".frozen"));
         Assert.Equal("nlp:trade-trips", Text(entry + ".gives[0].fx.id"));
     }
+
+    private string Rows() => Text("(function (v) { var html = ''; for (var i = 0; i < v.count; i++) html += v.rowAt(i); return html; })(T.listView())");
 
     private void Load(string scripts, string game)
     {

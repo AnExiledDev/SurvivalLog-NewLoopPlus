@@ -19,12 +19,12 @@
       }
     },
     "NewLoopPlus.TalentsTabTexts.ReadsAt.One": {
-      "en": "HOW IT READS AT {0} LEVEL",
+      "en": "How it reads at {0} level",
       "zh": "显示效果：{0}级",
       "text": "{0}레벨일 때 문구"
     },
     "NewLoopPlus.TalentsTabTexts.ReadsAt.Many": {
-      "en": "HOW IT READS AT {0} LEVELS",
+      "en": "How it reads at {0} levels",
       "zh": "显示效果：{0}级",
       "text": "{0}레벨일 때 문구",
       "counts": {
@@ -386,18 +386,18 @@
       "zh": "正在读取轮回奖励...",
       "text": "루프 보상을 읽는 중..."
     },
-    "NewLoopPlus.TalentsTabTexts.Screen.CHANGED {0}": {
-      "en": "CHANGED {0}",
+    "NewLoopPlus.TalentsTabTexts.Screen.Changed {0}": {
+      "en": "Changed {0}",
       "zh": "已修改 {0}",
       "text": "변경됨 {0}"
     },
-    "NewLoopPlus.TalentsTabTexts.Screen.ALL REWARDS {0}": {
-      "en": "ALL REWARDS {0}",
+    "NewLoopPlus.TalentsTabTexts.Screen.All rewards {0}": {
+      "en": "All rewards {0}",
       "zh": "全部奖励 {0}",
       "text": "모든 보상 {0}"
     },
-    "NewLoopPlus.TalentsTabTexts.Screen.LOOP REWARDS": {
-      "en": "LOOP REWARDS",
+    "NewLoopPlus.TalentsTabTexts.Screen.Loop rewards": {
+      "en": "Loop rewards",
       "zh": "轮回奖励",
       "text": "루프 보상"
     },
@@ -406,33 +406,28 @@
       "zh": "每个奖励的消耗、等级数和效果。下次启动游戏时生效。",
       "text": "각 보상의 비용, 레벨 수, 주는 것입니다. 다음에 게임을 시작할 때 적용됩니다."
     },
-    "NewLoopPlus.TalentsTabTexts.Screen.DISCARD": {
-      "en": "DISCARD",
+    "NewLoopPlus.TalentsTabTexts.Screen.Discard": {
+      "en": "Discard",
       "zh": "放弃",
       "text": "변경 취소"
     },
-    "NewLoopPlus.TalentsTabTexts.Screen.SAVE": {
-      "en": "SAVE",
+    "NewLoopPlus.TalentsTabTexts.Screen.Save": {
+      "en": "Save",
       "zh": "保存",
       "text": "저장"
-    },
-    "NewLoopPlus.TalentsTabTexts.Screen.NEW REWARD": {
-      "en": "NEW REWARD",
-      "zh": "新建奖励",
-      "text": "새 보상"
     },
     "NewLoopPlus.TalentsTabTexts.Screen.The talents file could not be read, so this tab will not save over it. Fix or delete NewLoopPlus.Talents.json, then restart the game.": {
       "en": "The talents file could not be read, so this tab will not save over it. Fix or delete NewLoopPlus.Talents.json, then restart the game.",
       "zh": "无法读取天赋文件，本页不会覆盖它。请修复或删除 NewLoopPlus.Talents.json，然后重启游戏。",
       "text": "재능 파일을 읽을 수 없어 이 탭은 그 파일에 덮어쓰지 않습니다. NewLoopPlus.Talents.json을 고치거나 삭제한 뒤 게임을 재시작하세요."
     },
-    "NewLoopPlus.TalentsTabTexts.Screen.PREPARATION": {
-      "en": "PREPARATION",
+    "NewLoopPlus.TalentsTabTexts.Screen.Preparation": {
+      "en": "Preparation",
       "zh": "筹备能力",
       "text": "준비"
     },
-    "NewLoopPlus.TalentsTabTexts.Screen.SURVIVAL": {
-      "en": "SURVIVAL",
+    "NewLoopPlus.TalentsTabTexts.Screen.Survival": {
+      "en": "Survival",
       "zh": "生存能力",
       "text": "생존"
     },
@@ -441,28 +436,28 @@
       "zh": "还没有改过任何奖励。",
       "text": "아직 바꾼 보상이 없습니다."
     },
-    "NewLoopPlus.TalentsTabTexts.Screen.SHOW ALL REWARDS": {
-      "en": "SHOW ALL REWARDS",
+    "NewLoopPlus.TalentsTabTexts.Screen.Show all rewards": {
+      "en": "Show all rewards",
       "zh": "查看全部奖励",
       "text": "모든 보상 보기"
     },
-    "NewLoopPlus.TalentsTabTexts.Screen.CUT": {
-      "en": "CUT",
+    "NewLoopPlus.TalentsTabTexts.Screen.Cut": {
+      "en": "Cut",
       "zh": "未上线",
       "text": "미공개"
     },
-    "NewLoopPlus.TalentsTabTexts.Screen.FINISHED BY MOD": {
-      "en": "FINISHED BY MOD",
+    "NewLoopPlus.TalentsTabTexts.Screen.Finished by mod": {
+      "en": "Finished by mod",
       "zh": "模组完成",
       "text": "모드가 완성"
     },
-    "NewLoopPlus.TalentsTabTexts.Screen.NEW": {
-      "en": "NEW",
+    "NewLoopPlus.TalentsTabTexts.Screen.New": {
+      "en": "New",
       "zh": "新",
       "text": "신규"
     },
-    "NewLoopPlus.TalentsTabTexts.Screen.CHANGED": {
-      "en": "CHANGED",
+    "NewLoopPlus.TalentsTabTexts.Screen.Changed": {
+      "en": "Changed",
       "zh": "已修改",
       "text": "변경됨"
     },
@@ -521,8 +516,8 @@
       "zh": "此奖励由游戏的代码运行，没有可显示的效果。添加的效果会额外生效。",
       "text": "이 보상은 게임 코드가 직접 처리해서 보여 줄 효과가 없습니다. 추가한 효과는 그 위에 더해집니다."
     },
-    "NewLoopPlus.TalentsTabTexts.Screen.LOOK": {
-      "en": "LOOK",
+    "NewLoopPlus.TalentsTabTexts.Screen.Look": {
+      "en": "Look",
       "zh": "外观",
       "text": "모양"
     },
@@ -531,8 +526,8 @@
       "zh": "图标、名称和所在栏",
       "text": "아이콘, 이름, 들어갈 열"
     },
-    "NewLoopPlus.TalentsTabTexts.Screen.CHANGE": {
-      "en": "CHANGE",
+    "NewLoopPlus.TalentsTabTexts.Screen.Change": {
+      "en": "Change",
       "zh": "更换",
       "text": "바꾸기"
     },
@@ -546,18 +541,18 @@
       "zh": "栏",
       "text": "열"
     },
-    "NewLoopPlus.TalentsTabTexts.Screen.NEW LOOP PLUS": {
-      "en": "NEW LOOP PLUS",
+    "NewLoopPlus.TalentsTabTexts.Screen.New Loop Plus": {
+      "en": "New Loop Plus",
       "zh": "新轮回+",
-      "text": "NEW LOOP PLUS"
+      "text": "New Loop Plus"
     },
-    "NewLoopPlus.TalentsTabTexts.Screen.GAME": {
-      "en": "GAME",
+    "NewLoopPlus.TalentsTabTexts.Screen.Game": {
+      "en": "Game",
       "zh": "游戏",
       "text": "게임"
     },
-    "NewLoopPlus.TalentsTabTexts.Screen.WHAT IT GIVES": {
-      "en": "WHAT IT GIVES",
+    "NewLoopPlus.TalentsTabTexts.Screen.What it gives": {
+      "en": "What it gives",
       "zh": "效果",
       "text": "주는 것"
     },
@@ -571,8 +566,8 @@
       "zh": "还没有效果。奖励至少需要一个效果。",
       "text": "아직 없습니다. 보상에는 효과가 하나 이상 있어야 합니다."
     },
-    "NewLoopPlus.TalentsTabTexts.Screen.CHOOSE WHAT IT GIVES": {
-      "en": "CHOOSE WHAT IT GIVES",
+    "NewLoopPlus.TalentsTabTexts.Screen.Choose what it gives": {
+      "en": "Choose what it gives",
       "zh": "选择效果",
       "text": "주는 것 고르기"
     },
@@ -581,13 +576,13 @@
       "zh": "移除",
       "text": "제거"
     },
-    "NewLoopPlus.TalentsTabTexts.Screen.ADD ANOTHER EFFECT": {
-      "en": "ADD ANOTHER EFFECT",
+    "NewLoopPlus.TalentsTabTexts.Screen.Add another effect": {
+      "en": "Add another effect",
       "zh": "再添加一个效果",
       "text": "효과 더 추가"
     },
-    "NewLoopPlus.TalentsTabTexts.Screen.TEXT THE PLAYER SEES": {
-      "en": "TEXT THE PLAYER SEES",
+    "NewLoopPlus.TalentsTabTexts.Screen.Text the player sees": {
+      "en": "Text the player sees",
       "zh": "玩家看到的文字",
       "text": "플레이어에게 보이는 문구"
     },
@@ -621,13 +616,13 @@
       "zh": "留空则使用游戏原文（灰色显示）。",
       "text": "빈 칸은 회색으로 보이는 게임의 문구를 씁니다."
     },
-    "NewLoopPlus.TalentsTabTexts.Screen.DELETE THIS REWARD": {
-      "en": "DELETE THIS REWARD",
+    "NewLoopPlus.TalentsTabTexts.Screen.Delete this reward": {
+      "en": "Delete this reward",
       "zh": "删除此奖励",
       "text": "이 보상 삭제"
     },
-    "NewLoopPlus.TalentsTabTexts.Screen.RESET THIS REWARD": {
-      "en": "RESET THIS REWARD",
+    "NewLoopPlus.TalentsTabTexts.Screen.Reset this reward": {
+      "en": "Reset this reward",
       "zh": "重置此奖励",
       "text": "이 보상 초기화"
     },
@@ -656,8 +651,8 @@
       "zh": "按名称、效果或使用它的奖励搜索...",
       "text": "이름, 하는 일, 이 효과를 쓰는 보상으로 검색..."
     },
-    "NewLoopPlus.TalentsTabTexts.Screen.ALL": {
-      "en": "ALL",
+    "NewLoopPlus.TalentsTabTexts.Screen.All": {
+      "en": "All",
       "zh": "全部",
       "text": "전체"
     },
@@ -686,20 +681,43 @@
       "zh": "此效果没有数值，所以只有此效果的奖励每级都一样。",
       "text": "이 효과에는 숫자가 없어서, 이 효과만 있는 보상은 모든 레벨에서 같습니다."
     },
-    "NewLoopPlus.TalentsTabTexts.Screen.NUMBERS IT TAKES": {
-      "en": "NUMBERS IT TAKES",
+    "NewLoopPlus.TalentsTabTexts.Screen.Numbers it takes": {
+      "en": "Numbers it takes",
       "zh": "数值",
       "text": "받는 숫자"
     },
-    "NewLoopPlus.TalentsTabTexts.Screen.REWARDS THAT USE IT": {
-      "en": "REWARDS THAT USE IT",
+    "NewLoopPlus.TalentsTabTexts.Screen.Rewards that use it": {
+      "en": "Rewards that use it",
       "zh": "使用它的奖励",
       "text": "이 효과를 쓰는 보상"
     },
-    "NewLoopPlus.TalentsTabTexts.Screen.NOTES": {
-      "en": "NOTES",
+    "NewLoopPlus.TalentsTabTexts.Screen.Notes": {
+      "en": "Notes",
       "zh": "提示",
       "text": "메모"
+    },
+    "NewLoopPlus.TalentsTabTexts.Screen.New reward": {
+      "en": "New reward",
+      "zh": "新奖励",
+      "text": "새 보상"
+    },
+    "NewLoopPlus.TalentsTabTexts.Screen.All rewards": {
+      "en": "All rewards",
+      "zh": "全部奖励",
+      "text": "모든 보상"
+    },
+    "NewLoopPlus.TalentsTabTexts.Points.One": {
+      "en": "{0} point",
+      "zh": "{0} 点",
+      "text": "{0}포인트"
+    },
+    "NewLoopPlus.TalentsTabTexts.Points.Many": {
+      "en": "{0} points",
+      "zh": "{0} 点",
+      "text": "{0}포인트",
+      "counts": {
+        "other": "{0}포인트"
+      }
     },
     "NewLoopPlus.TalentsTabTexts.Screen.There is no free reward number left.": {
       "en": "There is no free reward number left.",

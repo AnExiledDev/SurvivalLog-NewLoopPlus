@@ -17,11 +17,11 @@ namespace NewLoopPlus;
 public sealed class Plugin : BasePlugin
 {
     internal const string Guid = "com.dev.survivallog.newloopplus";
-    private const string Version = "0.12.11";
+    private const string Version = "0.13.0";
 
     /// <summary>Exiled's Toolkit: its shared helpers, toasts, live settings and the End Run button's place in the pause menu all come from it.</summary>
     private const string ToolkitGuid = "com.dev.survivallog.exiledtoolkit";
-    private const string ToolkitVersion = ">=0.41.0";
+    private const string ToolkitVersion = ">=0.51.0";
 
     private const string LogFileName = "new-loop-plus.log";
     private const string TalentsFileName = "NewLoopPlus.Talents.json";

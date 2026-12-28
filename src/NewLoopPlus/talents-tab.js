@@ -4,7 +4,7 @@
 // vuplex.postMessage("slmod|newloopplus|talents|...") and is answered through window.__slnlpTalents.
 (function () {
   if (window.__slnlpTalents) return;
-  if (!window.ExiledEditor || window.ExiledEditor.version < 3) return;
+  if (!window.ExiledEditor || window.ExiledEditor.version < 4) return;
 
   // The shared editor from Exiled's Toolkit. It reads this tab's side from T, filled in below, and the tab's words from
   // T.words. The plugin puts them on the page ahead of this script, and puts them there again whenever it sends the
@@ -13,14 +13,14 @@
   const {
     FX, FX_BY_ID, GAME_PREFIX, L, MAX_GIVES, MAX_LEVELS, NO_SCRIPT, REWARD_ICONS, TOAST_MS, VARS, adopt, afterRemove,
     autoDesc, autoLevelText, availableOptions, baseText, cat, choose, chooseButton, clampLevel, clone, closeIcons,
-    closeOverlays, closePicker, closeToast, defaultAt, descOf, descTarget, discard, display, editorHtml, entryOf,
+    closeOverlays, closePicker, closeToast, defaultAt, descOf, descTarget, discard, display, drawTab, editorParts, entryOf,
     entryOrGhost, esc, escapeTab, fieldName, fixedFrom, fmt, fromRoot, fx, fxIcon, fxName, givesChanged, h,
-    hasLevelDescs, hasNoScript, hide, hideTab, hidesOf, iconsHtml, injectStyle, isArr, isAutoOn, isEditable, isNum,
+    hasLevelDescs, hasNoScript, hide, hideTab, hidesOf, fillIcons, injectStyle, isArr, isAutoOn, isEditable, isNum,
     isObj, itemCount, levelCount, listIds, markChanged, match, matchesQuery, nameOf, nameOptions, nextStep, normText,
     num, numText, numsOf, onDocDown, onInput, onPickerDouble, onPickerKey, paramRow, pct, pickHtml, picksOf, plural,
     range, rawCache, rawFx, readsHtml, renderPicker, resetOrDelete, round2, roundTrips, saved, scriptOfGive, select,
     send, setPick, setText, showIconGroup, shown, showsAuto, stepper, tag, talentIcons, talentName, textIn, toRaw,
-    unitOf, winEl, writeText, editorCss, searchHtml, noMatchHtml, clearSearch, onSearchKey, showSelectedRow, fitHeight,
+    unitOf, winEl, writeText, editorCss, SEARCH_ICON, noMatchHtml, clearSearch, onSearchKey, showSelectedRow, fitHeight,
     watchHeight, renderAfterChange, watchPresses, keepSelectionInView, gameCardsHtml, RAW_NOTE, Lf, Ln, say, zhOf, packWords
   } = window.ExiledEditor.make(T);
 
@@ -60,7 +60,10 @@
     T: ['#slmm .nlp-toast']
   };
 
-  const CSS = editorCss("nlp", []);
+  const CSS = editorCss("nlp", [
+    'N .col-s{display:flex;align-items:baseline;padding:8px 4px 5px;color:var(--amber);font-weight:700}',
+    'N .col-s small{margin-left:auto;color:var(--td);font-size:12px;font-weight:400}'
+  ]);
 
   // ===== State =====
 
@@ -766,46 +769,42 @@
   const isOwn = e => e.fresh || e.kind === 'new';
 
   function render() {
-    const root = st.root;
+    if (!st.root) return;
 
-    if (!root) return;
-
-    const list = root.querySelector('.nlp-list');
-    const ed = root.querySelector('.ed');
-    const edScroll = ed && st.sel === st.edOpen ? ed.scrollTop : 0;
-
-    if (list) st.listScroll = list.scrollTop;
-
-    st.edOpen = st.sel;
-    root.innerHTML = topHtml() + bannersHtml() + (st.data ? mainHtml() : '<div class="nlp-wait">' + L('Reading the loop rewards...') + '</div>');
-    fitHeight();
-
-    const newList = root.querySelector('.nlp-list');
-    const newEd = root.querySelector('.ed');
-
-    if (newList) newList.scrollTop = st.listScroll;
-
-    if (newEd) newEd.scrollTop = edScroll;
-
+    drawTab(tabView());
     footer();
   }
 
-  function topHtml() {
-    const fileCount = st.entries.filter(e => !e.removed).length;
-    const allCount = allIds().length;
-    const chip = (v, en, n) => '<span data-a="view" data-v="' + v + '"' + (st.view === v ? ' class="is-on"' : '') + '>' + Lf(en, n) + '</span>';
+  // What the shared editor draws: the head, the list on the left and the open reward on the right.
+  function tabView() {
+    if (!st.data) return { top: topHtml(), wait: L('Reading the loop rewards...') };
 
-    return '<div class="nlp-top">' +
-      '<div class="nlp-head"><div class="nlp-title">' + L('LOOP REWARDS') + '</div>' +
+    const open = entryOrGhost(st.sel);
+
+    return {
+      top: topHtml(),
+      notes: bannersHtml(),
+      hasSearch: true,
+      chips: chipsHtml(),
+      list: listView(),
+      ed: open ? editorParts(open) : [],
+      edKey: 'r' + st.sel
+    };
+  }
+
+  function topHtml() {
+    return '<div class="nlp-head"><div class="nlp-title">' + L('Loop rewards') + '</div>' +
       '<div class="nlp-sub">' + L('What each reward costs, how many levels it has, and what it gives. Applies at the next game start.') + '</div></div>' +
-      '<span class="key-btn" data-a="discard">' + L('DISCARD') + '</span>' +
-      '<span class="key-btn' + (st.dirty ? ' is-due' : '') + '" data-a="save">' + L('SAVE') + '</span>' +
-      '</div>' +
-      '<div class="nlp-bar">' +
-      '<div class="nlp-chips">' + chip('file', 'CHANGED {0}', fileCount) + chip('all', 'ALL REWARDS {0}', allCount) + '</div>' +
-      searchHtml() +
-      '<span class="new-btn" data-a="new">+ ' + L('NEW REWARD') + '</span>' +
-      '</div>';
+      '<span class="new-btn" data-a="new">+ ' + L('New reward') + '</span>' +
+      '<span class="key-btn" data-a="discard">' + L('Discard') + '</span>' +
+      '<span class="key-btn' + (st.dirty ? ' is-due' : '') + '" data-a="save">' + L('Save') + '</span>';
+  }
+
+  function chipsHtml() {
+    const chip = (v, en, count) => '<span data-a="view" data-v="' + v + '"' + (st.view === v ? ' class="is-on"' : '') + '>' + Lf(en, '<b>' + count + '</b>') + '</span>';
+
+    return chip('file', 'Changed {0}', st.entries.filter(e => !e.removed).length) +
+      chip('all', 'All rewards {0}', allIds().length);
   }
 
   function bannersHtml() {
@@ -846,47 +845,48 @@
   // The list draws its first column above its second, so the search box's Up, Down and Enter go in that order too.
   const compareIds = (a, b) => columnOf(a) - columnOf(b) || a - b;
 
-  function mainHtml() {
-    const sel = entryOrGhost(st.sel);
+  // The rows, each column under its own heading. A search leaves out a column it finds nothing in.
+  function listView() {
+    const ids = listIds();
+    const rows = [];
 
-    return '<div class="nlp-main">' +
-      '<div class="nlp-list" data-list="">' + rowsHtml() + '</div>' +
-      '<div class="ed">' + (sel ? editorHtml(sel) : '') + '</div>' +
-      '</div>';
+    [[1, 'Preparation'], [2, 'Survival']].forEach(([column, title]) => {
+      const mine = ids.filter(id => columnOf(id) === column);
+
+      if (!mine.length) return;
+
+      rows.push({ title, count: mine.length });
+      mine.forEach(id => rows.push({ id }));
+    });
+
+    return {
+      key: st.view + '\n' + st.q,
+      head: (st.view === 'all' ? L('All rewards') : L('Changed')) + '<small>' + ids.length + '</small>',
+      count: rows.length || 1,
+      rowAt: i => !rows.length ? emptyHtml() : rows[i].id ? rowHtml(rows[i].id) : columnHeadHtml(rows[i]),
+      at: rows.findIndex(row => row.id === st.sel)
+    };
   }
 
-  // The rows of the list. A search redraws only these, and leaves out a column it finds nothing in.
-  function rowsHtml() {
-    const ids = listIds();
-    const isSearching = !!st.q.trim();
-    const col = (n, en) => {
-      const mine = ids.filter(id => columnOf(id) === n);
+  const columnHeadHtml = row => '<div class="col-s">' + L(row.title) + '<small>' + row.count + '</small></div>';
 
-      if (!mine.length && isSearching) return '';
+  function emptyHtml() {
+    if (st.q.trim()) return noMatchHtml();
 
-      return '<div class="col-h">' + L(en) + '<small>' + mine.length + '</small></div>' + mine.map(rowHtml).join('');
-    };
-
-    if (!ids.length && isSearching) return noMatchHtml();
-
-    if (!ids.length && st.view === 'file') {
-      return '<div class="nomatch">' + L('You have not changed any rewards yet.') +
-        '<br><span class="gbtn dim" data-a="view" data-v="all">' + L('SHOW ALL REWARDS') + '</span></div>';
-    }
-
-    return col(1, 'PREPARATION') + col(2, 'SURVIVAL');
+    return '<div class="nomatch">' + L('You have not changed any rewards yet.') +
+      '<br><span class="gbtn dim" data-a="view" data-v="all">' + L('Show all rewards') + '</span></div>';
   }
 
   function rowTag(e, id) {
-    if (!e) return CUT.indexOf(id) >= 0 ? tag('cut', 'CUT') : '';
+    if (!e) return CUT.indexOf(id) >= 0 ? tag('cut', 'Cut') : '';
 
-    if (e.kind === 'cut') return tag('cut', 'CUT');
+    if (e.kind === 'cut') return tag('cut', 'Cut');
 
-    if (e.kind === 'finished') return tag('fin', 'FINISHED BY MOD');
+    if (e.kind === 'finished') return tag('fin', 'Finished by mod');
 
-    if (isOwn(e)) return tag('new', 'NEW');
+    if (isOwn(e)) return tag('new', 'New');
 
-    return tag('is-chg', 'CHANGED');
+    return tag('is-chg', 'Changed');
   }
 
   function rowHtml(id) {
@@ -896,6 +896,7 @@
     const icon = e ? e.icon : t.icon;
     const count = e ? e.levels.length : t.levels.length;
     const look = e || ghostOf(id);
+    const cost = look && count ? look.levels[0].cost : 0;
     const desc = look && count ? descOf(look, 0, st.lang) : '';
     const cls = ['ab'];
 
@@ -910,7 +911,8 @@
 
     return '<div class="' + cls.join(' ') + '" data-a="sel" data-v="' + id + '">' +
       '<img src="' + esc(icon) + '" alt="">' +
-      '<div><div class="nm">' + esc(name) + '</div>' + (desc ? '<div class="ds">' + esc(desc) + '</div>' : '') + '<div class="mt">' + rowTag(e, id) + '<span class="lvn">' + Ln('{0} level', '{0} levels', count) + '</span></div></div>' +
+      '<div><div class="nm">' + esc(name) + '</div>' + (desc ? '<div class="ds">' + esc(desc) + '</div>' : '') + '<div class="mt">' + rowTag(e, id) + '<span class="lvn">' + Ln('{0} level', '{0} levels', count) + '</span>' +
+      (cost > 0 ? '<span class="pt">' + Ln('{0} point', '{0} points', cost) + '</span>' : '') + '</div></div>' +
       toggle + '</div>';
   }
 
@@ -960,62 +962,78 @@
     const seg = (n, en) => '<span data-a="col" data-v="' + n + '"' + (e.column === n ? ' class="is-on"' : '') + '>' + L(en) + '</span>';
     const name = e.name || { en: '', zh: '' };
 
-    return '<div class="sec-h">' + L('LOOK') + '<small>' + L('Icon, name, and which column it sits in') + '</small></div>' +
+    return '<div class="sec-h">' + L('Look') + '<small>' + L('Icon, name, and which column it sits in') + '</small></div>' +
       '<div class="look">' +
-      '<div class="look-ic" data-a="icon"><img src="' + esc(e.icon) + '" alt=""><span>' + L('CHANGE') + '</span></div>' +
+      '<div class="look-ic" data-a="icon"><img src="' + esc(e.icon) + '" alt=""><span>' + L('Change') + '</span></div>' +
       '<div class="look-f">' +
       '<span></span><span class="k">English</span><span class="k">中文</span>' + // text-rules: each language's column has its name in that language
       '<span class="k">' + L('Name') + '</span>' +
       '<input data-a="txt" data-k="name:en" value="' + esc(name.en) + '">' +
       '<input data-a="txt" data-k="name:zh" value="' + esc(name.zh) + '">' +
       '<span class="k">' + L('Column') + '</span>' +
-      '<span><span class="seg2">' + seg(1, 'PREPARATION') + seg(2, 'SURVIVAL') + '</span></span><span></span>' +
+      '<span><span class="seg2">' + seg(1, 'Preparation') + seg(2, 'Survival') + '</span></span><span></span>' +
       '</div></div>';
   }
 
   function srcTag(f) {
-    return f.src === 'nlp' ? tag('src-nlp', 'NEW LOOP PLUS') : tag('src-game', 'GAME');
+    return f.src === 'nlp' ? tag('src-nlp', 'New Loop Plus') : tag('src-game', 'Game');
   }
 
   function givesHtml(e) {
     const editable = canEditGives(e);
     const finished = e.kind === 'finished';
     const canRemove = editable && (e.fresh || e.gives.length > 1);
-    const head = '<div class="sec-h">' + L('WHAT IT GIVES') + '<small>' + L('Effects from the game and New Loop Plus') + '</small></div>';
+    const head = '<div class="sec-h">' + L('What it gives') + '<small>' + L('Effects from the game and New Loop Plus') + '</small></div>';
 
     if (!e.gives.length) {
       if (!editable) return '';
 
       return head + '<div class="gv"><div class="gv-empty">' + L('Nothing yet. A reward needs at least one effect.') +
-        '<br><span class="gbtn" data-a="add">' + L('CHOOSE WHAT IT GIVES') + '</span></div></div>';
+        '<br><span class="gbtn" data-a="add">' + L('Choose what it gives') + '</span></div></div>';
     }
 
     const rows = e.gives.map((g, gi) => '<div class="gv-row">' +
       '<img src="' + esc(fxIcon(g.fx)) + '" alt="">' +
       '<div><div class="gv-n">' + esc(fxName(g.fx, st.lang === 'zh')) + srcTag(g.fx) + '</div><div class="gv-w">' + esc(L(g.fx.what[0], g.fx.what[1])) + '</div></div>' +
       '<div class="gv-picks">' + picksOf(g.fx).map(p => pickHtml(e, g, gi, p)).join('') + '</div>' +
-      (editable && !finished ? '<a data-a="chg" data-c="' + gi + '">' + L('CHANGE') + '</a>' : '<span></span>') +
+      (editable && !finished ? '<a data-a="chg" data-c="' + gi + '">' + L('Change') + '</a>' : '<span></span>') +
       (canRemove && !finished ? '<span class="x" data-a="rm" data-c="' + gi + '" title="' + L('Remove') + '">&#x2715;</span>' : '<span></span>') +
       '</div>').join('');
-    const add = editable && !finished && e.gives.length < MAX_GIVES ? '<div class="gv-add" data-a="add">+ ' + L('ADD ANOTHER EFFECT') + '</div>' : '';
+    const add = editable && !finished && e.gives.length < MAX_GIVES ? '<div class="gv-add" data-a="add">+ ' + L('Add another effect') + '</div>' : '';
 
     return head + '<div class="gv">' + rows + add + '</div>';
   }
 
-  function levelsHtml(e) {
+  // In parts, so changing a number in the table leaves the level buttons alone.
+  const levelParts = e => [
+    { key: 'lvs', html: levelChipsHtml(e) },
+    { key: 'table', html: levelTableHtml(e) }
+  ];
+
+  const levelsHtml = e => levelParts(e).map(part => part.html).join('');
+
+  function levelChipsHtml(e) {
+    const n = e.levels.length;
+    const total = e.levels.reduce((sum, l) => sum + l.cost, 0);
+    const chips = e.levels.map((l, i) => '<span data-a="lv" data-v="' + i + '"' + (i === st.lv ? ' class="is-on"' : '') + '>Lv.' + (i + 1) + '</span>').join('');
+    const canAdd = e.kind !== 'finished' && n < MAX_LEVELS;
+
+    return '<div class="lvs">' + chips +
+      (canAdd ? '<span class="is-add" data-a="addlv">+ ' + L('Level') + '</span>' : '') +
+      '<span class="total">' + Ln('To max level: {0} point', 'To max level: {0} points', total, '<b>' + numText(total) + '</b>') + '</span></div>';
+  }
+
+  function levelTableHtml(e) {
     const n = e.levels.length;
     const finished = e.kind === 'finished';
     const valuesLocked = e.givesLocked;
-    const total = e.levels.reduce((sum, l) => sum + l.cost, 0);
-    const chips = e.levels.map((l, i) => '<span data-a="lv" data-v="' + i + '"' + (i === st.lv ? ' class="is-on"' : '') + '>Lv.' + (i + 1) + '</span>').join('');
-    const canAdd = !finished && n < MAX_LEVELS;
     const cols = [];
 
     e.gives.forEach((g, gi) => numsOf(g.fx).forEach(p => cols.push({ g, gi, p })));
 
     const many = e.gives.length > 1;
-    const head = '<tr><th>' + L('LEVEL') + '</th><th>' + L('COST') + '</th>' +
-      cols.map(c => '<th>' + esc(L(c.p.en, c.p.zh).toUpperCase()) + (many ? '<small>' + esc(fxName(c.g.fx, st.lang === 'zh')) + '</small>' : '') + '</th>').join('') + '<th></th></tr>';
+    const head = '<tr><th>' + L('Level') + '</th><th>' + L('Cost') + '</th>' +
+      cols.map(c => '<th>' + esc(L(c.p.en, c.p.zh)) + (many ? '<small>' + esc(fxName(c.g.fx, st.lang === 'zh')) + '</small>' : '') + '</th>').join('') + '<th></th></tr>';
     const rows = e.levels.map((l, i) => '<tr' + (i === st.lv ? ' class="is-on"' : '') + '>' +
       '<td class="l" data-a="lv" data-v="' + i + '">Lv.' + (i + 1) + '</td>' +
       '<td>' + stepper('c:' + i, l.cost, '', false) + '</td>' +
@@ -1023,15 +1041,12 @@
       (i > 0 && i === n - 1 && !finished ? '<td class="x" data-a="rmlv" title="' + L('Remove') + '">&#x2715;</td>' : '<td></td>') +
       '</tr>').join('');
 
-    return '<div class="lvs">' + chips +
-      (canAdd ? '<span class="is-add" data-a="addlv">+ ' + L('LEVEL') + '</span>' : '') +
-      '<span class="total">' + Ln('To max level: {0} point', 'To max level: {0} points', total, '<b>' + numText(total) + '</b>') + '</span></div>' +
-      '<table class="lt">' + head + rows + '</table>';
+    return '<table class="lt">' + head + rows + '</table>';
   }
 
   function textHtml(e) {
     const open = st.textOpen;
-    const head = '<div class="fold"><div class="fold-t" data-a="fold">' + (open ? '&#9660; ' : '&#9654; ') + L('TEXT THE PLAYER SEES') + '</div>';
+    const head = '<div class="fold"><div class="fold-t" data-a="fold">' + (open ? '&#9660; ' : '&#9654; ') + L('Text the player sees') + '</div>';
 
     if (!open) return head + '</div>';
 
@@ -1046,7 +1061,7 @@
 
     if (canAuto) html += '<label class="chk"><input type="checkbox" data-a="auto"' + (auto ? ' checked' : '') + '>' + L('Write the description and level line from the numbers above') + '</label>';
 
-    html += '<div class="tx"><span></span><span class="hd2">ENGLISH</span><span class="hd2">中文</span>'; // text-rules: each language's column has its name in that language
+    html += '<div class="tx"><span></span><span class="hd2">English</span><span class="hd2">中文</span>'; // text-rules: each language's column has its name in that language
     html += '<span class="k">' + descLabel + '</span>' + (auto ? autoCells(autoDesc(e, i, false), autoDesc(e, i, true)) : inputs('desc', d.own, d.game));
     html += '<span class="k">' + L('Level line') + '</span>' + (auto ? autoCells(autoLevelText(e, false), autoLevelText(e, true)) : inputs('lt', e.levelText, baseText(e, 'levelText')));
 
@@ -1061,7 +1076,7 @@
   function actionsHtml(e) {
     if (e.kind === 'finished') return '';
 
-    const label = isOwn(e) ? L('DELETE THIS REWARD') : L('RESET THIS REWARD');
+    const label = isOwn(e) ? L('Delete this reward') : L('Reset this reward');
 
     return '<div class="ed-acts"><span class="gbtn dim" data-a="reset">' + label + '</span></div>';
   }
@@ -1106,9 +1121,9 @@
     const src = (v, en) => '<span data-a="src" data-v="' + v + '"' + (p.src === v ? ' class="is-on"' : '') + '>' + L(en) + '<b>' + byQuery.filter(f => v === 'all' || f.src === v).length + '</b></span>';
 
     return '<div class="fxp-hd">' +
-      '<div class="t">' + L('CHOOSE WHAT IT GIVES') + '<small>' + sub + '</small></div>' +
-      '<label class="fxp-q"><span>&#x2315;</span><input data-a="q" value="' + esc(p.q) + '" placeholder="' + esc(L('Search by name, what it does, or a reward that uses it...')) + '"></label>' +
-      '<div class="fxp-src">' + src('all', 'ALL') + src('game', 'GAME') + src('nlp', 'NEW LOOP PLUS') + '</div>' +
+      '<div class="t">' + L('Choose what it gives') + '<small>' + sub + '</small></div>' +
+      '<label class="fxp-q">' + SEARCH_ICON + '<input data-a="q" value="' + esc(p.q) + '" placeholder="' + esc(L('Search by name, what it does, or a reward that uses it...')) + '"></label>' +
+      '<div class="fxp-src">' + src('all', 'All') + src('game', 'Game') + src('nlp', 'New Loop Plus') + '</div>' +
       '<span class="fxp-x" data-a="close" title="' + L('Close') + '">&#x2715;</span>' +
       '</div>';
   }
@@ -1137,15 +1152,15 @@
       '<div class="fxd-s">' + srcTag(f) + (f.nlp ? [NLP_PREFIX + f.nlp] : f.scripts).map(s => '<code>' + esc(s) + '</code>').join('') + '</div></div></div>' +
       '<div class="fxd-w">' + esc(L(f.what[0], f.what[1])) + '</div>';
 
-    if (shownParams.length) html += '<h4>' + L('NUMBERS IT TAKES') + '</h4><table>' + shownParams.map(p => paramRow(p, count)).join('') + '</table>';
+    if (shownParams.length) html += '<h4>' + L('Numbers it takes') + '</h4><table>' + shownParams.map(p => paramRow(p, count)).join('') + '</table>';
 
-    html += '<h4>' + Ln('HOW IT READS AT {0} LEVEL', 'HOW IT READS AT {0} LEVELS', count) + '</h4>' + readsHtml(e, f, count);
+    html += '<h4>' + Ln('How it reads at {0} level', 'How it reads at {0} levels', count) + '</h4>' + readsHtml(e, f, count);
     // The mod's own effects replace what the game's cards describe, so quoting those cards would be wrong.
     if (f.src !== 'nlp') html += gameCardsHtml(f);
 
-    if (users.length) html += '<h4>' + L('REWARDS THAT USE IT') + '</h4><div class="ub">' + users.map(id => '<span><img src="' + esc(st.byId[id] ? st.byId[id].icon : '') + '" alt="">' + esc(talentName(id)) + '</span>').join('') + '</div>';
+    if (users.length) html += '<h4>' + L('Rewards that use it') + '</h4><div class="ub">' + users.map(id => '<span><img src="' + esc(st.byId[id] ? st.byId[id].icon : '') + '" alt="">' + esc(talentName(id)) + '</span>').join('') + '</div>';
 
-    if (notes.length) html += '<h4>' + L('NOTES') + '</h4>' + notes.map(n => '<div class="fn">' + n + '</div>').join('');
+    if (notes.length) html += '<h4>' + L('Notes') + '</h4>' + notes.map(n => '<div class="fn">' + n + '</div>').join('');
 
     return html + chooseButton(e, f) + '</div>';
   }
@@ -1158,7 +1173,8 @@
     if (!win || !cat.icons.length) return;
 
     closeIcons();
-    st.iconsEl = h('<div class="nlp-icons" data-own="">' + iconsHtml() + '</div>');
+    st.iconsEl = h('<div class="nlp-icons" data-own=""></div>');
+    fillIcons(st.iconsEl);
     st.iconsEl.addEventListener('click', onClick);
     win.appendChild(st.iconsEl);
 
@@ -1403,6 +1419,7 @@
 
     load();
     render();
+    fitHeight();
     watchHeight();
     watchPresses();
   }
@@ -1430,9 +1447,9 @@
   }
 
   Object.assign(T, {
-    CSS, PREFIX, SCOPES, STYLE_ID, actionsHtml, allIds, buildEntries, canEditGives, compareIds, detailHtml, editText,
-    effectValues, firstTpl, footer, ghostOf, givesHtml, isAvailable, levelsHtml, lookHtml, makeGive, pickerHead,
-    previewHtml, render, rowsHtml, srcTag, st, textHtml, toast, tplValues, whyHtml, writeGive
+    cls: 'nlp', CSS, PREFIX, SCOPES, STYLE_ID, actionsHtml, allIds, buildEntries, canEditGives, compareIds, detailHtml, editText,
+    effectValues, firstTpl, footer, ghostOf, givesHtml, isAvailable, levelParts, levelsHtml, listView, lookHtml, makeGive, pickerHead,
+    previewHtml, render, srcTag, st, textHtml, toast, tplValues, whyHtml, writeGive
   });
 
   window.__slnlpTalents = { data, saved };

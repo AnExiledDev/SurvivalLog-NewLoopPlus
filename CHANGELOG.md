@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.13.0
+
+- New look for the Talents tab, to match the other new windows. Needs Exiled's Toolkit 0.51.0 or newer.
+- Each reward in the list shows its whole description and what its first level costs.
+- Searching the tab, picking a reward and choosing what it gives are much faster.
+- Made for Survival Log 1.2.25264.
+
 ## 0.12.11
 
 - Now in Korean, Japanese, Russian and French too. These are machine translations. They need Exiled's Toolkit 0.47.0 or later.

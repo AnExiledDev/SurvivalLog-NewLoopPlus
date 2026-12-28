@@ -8,15 +8,18 @@ namespace NewLoopPlus.Core;
 /// <summary>
 /// The words the Talents tab (talents-tab.js) shows on screen, keyed by their English so a translation can change
 /// them there. The lines it writes into the game's files are in <see cref="TalentFileText"/>. Words the reward editor
-/// from Exiled's Toolkit already has, such as Chance and LEVEL, come from the Toolkit.
+/// from Exiled's Toolkit already has, such as Chance and Level, come from the Toolkit.
 /// </summary>
 public static class TalentsTabTexts
 {
     /// <summary>How many levels a reward has, in the reward list.</summary>
     public static readonly Counted Levels = new(new("{0} level", "{0}级"), new("{0} levels", "{0}级"));
 
+    /// <summary>What a reward's first level costs, in its row.</summary>
+    public static readonly Counted Points = new(new("{0} point", "{0} 点"), new("{0} points", "{0} 点"));
+
     /// <summary>The heading over how an effect reads at the chosen reward's levels.</summary>
-    public static readonly Counted ReadsAt = new(new("HOW IT READS AT {0} LEVEL", "显示效果：{0}级"), new("HOW IT READS AT {0} LEVELS", "显示效果：{0}级"));
+    public static readonly Counted ReadsAt = new(new("How it reads at {0} level", "显示效果：{0}级"), new("How it reads at {0} levels", "显示效果：{0}级"));
 
     /// <summary>The names of the effects New Loop Plus adds.</summary>
     public static readonly Phrase[] Names =
@@ -112,22 +115,23 @@ public static class TalentsTabTexts
         new("The talents file could not be read, so this tab will not save over it.", "无法读取天赋文件，本页不会覆盖它。"),
         new("Choose what it gives first: {0}", "请先选择效果：{0}"),
         new("Reading the loop rewards...", "正在读取轮回奖励..."),
-        new("CHANGED {0}", "已修改 {0}"),
-        new("ALL REWARDS {0}", "全部奖励 {0}"),
-        new("LOOP REWARDS", "轮回奖励"),
+        new("Changed {0}", "已修改 {0}"),
+        new("All rewards {0}", "全部奖励 {0}"),
+        new("All rewards", "全部奖励"),
+        new("Loop rewards", "轮回奖励"),
         new("What each reward costs, how many levels it has, and what it gives. Applies at the next game start.", "每个奖励的消耗、等级数和效果。下次启动游戏时生效。"),
-        new("DISCARD", "放弃"),
-        new("SAVE", "保存"),
-        new("NEW REWARD", "新建奖励"),
+        new("Discard", "放弃"),
+        new("Save", "保存"),
+        new("New reward", "新奖励"),
         new("The talents file could not be read, so this tab will not save over it. Fix or delete NewLoopPlus.Talents.json, then restart the game.", "无法读取天赋文件，本页不会覆盖它。请修复或删除 NewLoopPlus.Talents.json，然后重启游戏。"),
-        new("PREPARATION", "筹备能力"),
-        new("SURVIVAL", "生存能力"),
+        new("Preparation", "筹备能力"),
+        new("Survival", "生存能力"),
         new("You have not changed any rewards yet.", "还没有改过任何奖励。"),
-        new("SHOW ALL REWARDS", "查看全部奖励"),
-        new("CUT", "未上线"),
-        new("FINISHED BY MOD", "模组完成"),
-        new("NEW", "新"),
-        new("CHANGED", "已修改"),
+        new("Show all rewards", "查看全部奖励"),
+        new("Cut", "未上线"),
+        new("Finished by mod", "模组完成"),
+        new("New", "新"),
+        new("Changed", "已修改"),
         new("Switch your changes on or off", "开关你的修改"),
         new("Switch this reward on or off", "开关此奖励"),
         new("This reward uses parts of the file the tab cannot edit. Change it in NewLoopPlus.Talents.json.", "此奖励使用了本页无法编辑的文件内容。请在 NewLoopPlus.Talents.json 中修改。"),
@@ -139,49 +143,49 @@ public static class TalentsTabTexts
         new("You can change what it gives, its cost, levels and text here.", "这里可以改效果、消耗、等级和文字。"),
         new("You can change this reward's cost, levels and text here, but not what it gives.", "这里可以修改此奖励的消耗、等级和文字，但不能修改它的效果。"),
         new("The game's code runs this reward, so there is no effect to show. Any effect you add works on top of it.", "此奖励由游戏的代码运行，没有可显示的效果。添加的效果会额外生效。"),
-        new("LOOK", "外观"),
+        new("Look", "外观"),
         new("Icon, name, and which column it sits in", "图标、名称和所在栏"),
-        new("CHANGE", "更换"),
+        new("Change", "更换"),
         new("Name", "名称"),
         new("Column", "栏"),
-        new("NEW LOOP PLUS", "新轮回+"),
-        new("GAME", "游戏"),
-        new("WHAT IT GIVES", "效果"),
+        new("New Loop Plus", "新轮回+"),
+        new("Game", "游戏"),
+        new("What it gives", "效果"),
         new("Effects from the game and New Loop Plus", "来自游戏和新轮回+的效果"),
         new("Nothing yet. A reward needs at least one effect.", "还没有效果。奖励至少需要一个效果。"),
-        new("CHOOSE WHAT IT GIVES", "选择效果"),
+        new("Choose what it gives", "选择效果"),
         new("Remove", "移除"),
-        new("ADD ANOTHER EFFECT", "再添加一个效果"),
-        new("TEXT THE PLAYER SEES", "玩家看到的文字"),
+        new("Add another effect", "再添加一个效果"),
+        new("Text the player sees", "玩家看到的文字"),
         new("Description", "描述"),
         new("Description (Lv.{0})", "描述 (Lv.{0})"),
         new("Write the description and level line from the numbers above", "根据上面的数字自动生成描述和等级文字"),
         new("Level line", "等级文字"),
         new("Untick the box to write your own text.", "取消勾选即可自己写文字。"),
         new("Empty boxes use the game's text, shown in grey.", "留空则使用游戏原文（灰色显示）。"),
-        new("DELETE THIS REWARD", "删除此奖励"),
-        new("RESET THIS REWARD", "重置此奖励"),
+        new("Delete this reward", "删除此奖励"),
+        new("Reset this reward", "重置此奖励"),
         new("Unsaved changes", "有未保存的修改"),
         new("they apply at the next game start", "下次启动游戏时生效"),
         new("saved", "已保存"),
         new("Replacing {0}", "替换 {0}"),
         new("Search by name, what it does, or a reward that uses it...", "按名称、效果或使用它的奖励搜索..."),
-        new("ALL", "全部"),
+        new("All", "全部"),
         new("Close", "关闭"),
         new("The game only applies this in Endless mode.", "游戏只在无尽模式中生效。"),
         new("New Loop Plus runs this effect itself.", "由新轮回+自身实现。"),
         new("Written by New Loop Plus to finish a reward the game left empty.", "由新轮回+编写，用于补完游戏留空的奖励。"),
         new("This effect has no numbers, so a reward with only this effect is the same at every level.", "此效果没有数值，所以只有此效果的奖励每级都一样。"),
-        new("NUMBERS IT TAKES", "数值"),
-        new("REWARDS THAT USE IT", "使用它的奖励"),
-        new("NOTES", "提示"),
+        new("Numbers it takes", "数值"),
+        new("Rewards that use it", "使用它的奖励"),
+        new("Notes", "提示"),
         new("There is no free reward number left.", "没有可用的奖励编号了。"),
     };
 
     /// <summary>Every line above but the counts.</summary>
     public static IEnumerable<Phrase> Shown() => Names.Concat(What).Concat(Labels).Concat(Units).Concat(Screen);
 
-    public static IEnumerable<Counted> Counts() => new[] { Levels, ReadsAt };
+    public static IEnumerable<Counted> Counts() => new[] { Levels, Points, ReadsAt };
 
     /// <summary>The tab's words for the page, which talents-tab.js reads from window.__slnlpTalentsWords.</summary>
     public static EditorTabWords Words() => new("window.__slnlpTalentsWords", Shown(), TalentFileText.Lines, Counts());
