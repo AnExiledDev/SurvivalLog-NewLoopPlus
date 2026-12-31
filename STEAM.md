@@ -5,9 +5,9 @@ Required items: Exiled's Toolkit (3857695440) and Mod Manager (3857707463).
 Description (Steam BBCode):
 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857711972][img]https://sldb.core-directive.com/media/steam/needs-bepinex.png?v=2[/img][/url]
 [img]https://sldb.core-directive.com/media/steam/save/3-remove-with-care.png?v=2[/img]
-[img]https://sldb.core-directive.com/media/steam/languages-6.png?v=1[/img]
+[img]https://sldb.core-directive.com/media/steam/languages-7.png?v=1[/img]
 [img]https://sldb.core-directive.com/media/steam/beta.png?v=2[/img]
-[url=https://sldb.core-directive.com/mods/new-loop-plus/]This mod's page and the install guide in your language / 中文模组页面和安装教程 / 한국어 설치 가이드 / 日本語の導入ガイド / Как установить (на русском) / Guide d'installation en français[/url]
+[url=https://sldb.core-directive.com/mods/new-loop-plus/]This mod's page and the install guide in your language / 中文模组页面和安装教程 / 한국어 설치 가이드 / 日本語の導入ガイド / Как установить (на русском) / Guide d'installation en français / Guía de instalación en español[/url]
 
 [h2]Before you subscribe[/h2]
 [list]
@@ -28,7 +28,7 @@ Want a fresh loop without waiting for your character to die? New Loop Plus adds 
 [*][b]More loop rewards:[/b] Ten talents the game has but never offers, and 36 new ones like Muscle Memory, Second Wind and Trusty Robot. All off until you turn them on.[/*]
 [*][b]More levels:[/b] Five more levels for 17 loop rewards, also off by default. An option, off by default, offers the endless rewards in every mode.[/*]
 [*][b]Talents tab:[/b] With Mod Manager, change any reward's cost, levels, numbers and text, or build your own.[/*]
-[*][b]Six languages:[/b] English, Chinese, Korean, Japanese, Russian and French. Korean, Japanese, Russian and French are machine translations. The game has no French pack, so to get French, pick it in Exiled's Toolkit's Language setting.[/*]
+[*][b]Seven languages:[/b] English, Chinese, Korean, Japanese, Russian, French and Spanish. Korean, Japanese, Russian, French and Spanish are machine translations. The game has no French pack, so to get French, pick it in Exiled's Toolkit's Language setting.[/*]
 [/list]
 
 With every talent in the talents file off, New Loop Plus adds nothing of its own to your save. The talents file is read at game start, so changes to it need a restart.
@@ -68,7 +68,7 @@ For bugs, send BepInEx\LogOutput.log and BepInEx\new-loop-plus.log.
 [*][b]更多轮回奖励：[/b]十个游戏里有但从未开放的天赋，以及三十六个新天赋，例如「肌肉记忆」、「绝处逢生」和「老伙计」。默认全部关闭。[/*]
 [*][b]更多等级：[/b]十七个轮回奖励多五个等级，同样默认关闭。还有一个默认关闭的选项，在所有模式中提供无尽模式的天赋。[/*]
 [*][b]「天赋」页：[/b]装了 Mod Manager 后，可以修改任意奖励的消耗、等级、数值和文字，也可以做出你自己的奖励。[/*]
-[*][b]六种语言：[/b]英文、中文、韩文、日文、俄文和法文。韩文、日文、俄文和法文是机器翻译。游戏没有法语翻译包，想用法语请在 Exiled's Toolkit 的「Language」设置中选择。[/*]
+[*][b]七种语言：[/b]英文、中文、韩文、日文、俄文、法文和西班牙文。韩文、日文、俄文、法文和西班牙文是机器翻译。游戏没有法语翻译包，想用法语请在 Exiled's Toolkit 的「Language」设置中选择。[/*]
 [/list]
 
 天赋文件中所有天赋都关闭时，New Loop Plus 不会往存档里添加任何自己的数据。天赋文件在游戏启动时读取，修改后需要重启游戏。

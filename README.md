@@ -20,7 +20,7 @@ End a run whenever you like and go straight to the death screen, so you can star
 - **Talents tab**: with the Mod Manager 0.7.0 or newer, New Loop Plus's page gets a Talents tab that edits the talents file for you. You can change what any loop reward costs, how many levels it has, its numbers and its text, and switch the file's rewards on or off. Click NEW REWARD to build your own from the effects the game's rewards use plus the ones New Loop Plus adds. Pick any talent or item image for it, and its text writes itself from the numbers. The search box finds a reward by its name or description. SAVE writes the file, and the changes apply at the next game start.
 - **Log file**: every confirm, the points preview and how the end went are written to `BepInEx\new-loop-plus.log`.
 
-The button only shows in a loaded run past the tutorial that hasn't already ended. The button and the dialog follow the game's language: English, Chinese, Korean, Japanese, Russian or French. Korean, Japanese, Russian and French are machine translations. The game has no French pack, so to get French, pick it in the Toolkit's `Language` setting.
+The button only shows in a loaded run past the tutorial that hasn't already ended. The button and the dialog follow the game's language: English, Chinese, Korean, Japanese, Russian, French or Spanish. Korean, Japanese, Russian, French and Spanish are machine translations. The game has no French pack, so to get French, pick it in the Toolkit's `Language` setting.
 
 With every talent in the talents file switched off, New Loop Plus adds nothing of its own to your save, and you can remove it any time. Loop reward levels the game doesn't have would do nothing without the mod, so turn on `UninstallPrep` before you remove it (the steps are under Uninstall below). Last-Minute Preparation also leaves its door and window buffs, so switch it off and play a run first. Once it's removed, points and costs go back to normal at the next start. A starting bonus that was already paid stays paid. Settings are in [CONFIG.md](CONFIG.md).
 
@@ -63,7 +63,7 @@ Then delete `NewLoopPlus.dll` from the `BepInEx\plugins` folder. For a clean sla
 
 ## Troubleshooting
 
-Check `BepInEx\LogOutput.log` for a line like `===== New Loop Plus 0.13.0 started`. The same line, plus every confirm, the points preview and how the end went, is in `BepInEx\new-loop-plus.log`, which is kept across restarts.
+Check `BepInEx\LogOutput.log` for a line like `===== New Loop Plus 0.13.1 started`. The same line, plus every confirm, the points preview and how the end went, is in `BepInEx\new-loop-plus.log`, which is kept across restarts.
 
 With any multiplier set, the log also says what changed, such as `survival points now convert at ...` or `... loop reward levels now cost ...`. A per-talent entry it couldn't read is named there too. The talents file adds a line such as `talents file: enabled 1006, 2017; 10 table rows written`, plus a line for each entry it skipped and why.
 

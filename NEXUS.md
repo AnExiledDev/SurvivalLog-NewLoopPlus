@@ -24,7 +24,7 @@ Want a fresh loop without waiting for your character to die? New Loop Plus adds 
 [/list]
 With every talent in the talents file switched off, New Loop Plus adds nothing of its own to your save. Loop reward levels the game doesn't have would do nothing without the mod, so turn on UninstallPrep before you remove it. The steps are under Uninstall below. Once it's removed, points and costs go back to normal at the next start.
 
-Works in English, Chinese, Korean, Japanese, Russian and French. Korean, Japanese, Russian and French are machine translations. The game has no French pack, so to get French, pick it in the Toolkit's Language setting.
+Works in English, Chinese, Korean, Japanese, Russian, French and Spanish. Korean, Japanese, Russian, French and Spanish are machine translations. The game has no French pack, so to get French, pick it in the Toolkit's Language setting.
 
 [size=5]Known issues[/size]
 [list]
@@ -91,7 +91,7 @@ Open source under MIT: [url=https://github.com/AnExiledDev/SurvivalLog-NewLoopPl
 [/list]
 天赋文件中所有天赋都关闭时，New Loop Plus 不会往存档里添加任何自己的数据。游戏本身没有的轮回奖励等级，没有本模组就不起作用，所以移除前先打开 UninstallPrep。步骤见下面的「卸载」。信念点和消耗会在下次启动游戏时恢复为原来的数值。
 
-支持英文、中文、韩文、日文、俄文和法文。韩文、日文、俄文和法文是机器翻译。游戏没有法语翻译包，想用法语请在 Toolkit 的「Language」设置中选择。
+支持英文、中文、韩文、日文、俄文、法文和西班牙文。韩文、日文、俄文、法文和西班牙文是机器翻译。游戏没有法语翻译包，想用法语请在 Toolkit 的「Language」设置中选择。
 
 [size=5]已知问题[/size]
 [list]
