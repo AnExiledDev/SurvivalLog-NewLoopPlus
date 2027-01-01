@@ -22,10 +22,20 @@
     if (etk) etk.send(PREFIX, message);
   }
 
+  // The game's page sends its clickable areas to Unity again after any class or style write, even one that changes
+  // nothing, and these run at every check, so each writes only a value that differs.
+  function setClass(element, name, isOn) {
+    if (element.classList.contains(name) !== isOn) element.classList.toggle(name, isOn);
+  }
+
+  function setStyle(element, name, value) {
+    if (element.style.getPropertyValue(name) !== value) element.style.setProperty(name, value);
+  }
+
   function hideDialog(doc) {
     var dialog = doc && doc.getElementById(DIALOG_ID);
 
-    if (dialog) dialog.classList.remove('active');
+    if (dialog) setClass(dialog, 'active', false);
   }
 
   // The game's confirm dialog markup and classes (warn-overlay sits above the menu), built once per document.
@@ -139,8 +149,8 @@
     var cardCount = grid ? grid.querySelectorAll('.card-slot').length : 0;
 
     if (isMoreRewardsHere || cardCount <= GAME_CARDS) {
-      root.classList.remove(MANY);
-      root.classList.remove(COMPACT);
+      setClass(root, MANY, false);
+      setClass(root, COMPACT, false);
 
       return;
     }
@@ -148,9 +158,9 @@
     var rows = Math.ceil(cardCount / MOST_PER_ROW);
 
     etk.addStyle(doc, GRID_STYLE_ID, GRID_CSS);
-    root.classList.add(MANY);
-    root.classList.toggle(COMPACT, rows > 1);
-    root.style.setProperty('--slnlp-columns', String(Math.ceil(cardCount / rows)));
+    setClass(root, MANY, true);
+    setClass(root, COMPACT, rows > 1);
+    setStyle(root, '--slnlp-columns', String(Math.ceil(cardCount / rows)));
   }
 
   // The game adds cards after the page loads, and a refresh redraws them, so the page is handed over at every check.

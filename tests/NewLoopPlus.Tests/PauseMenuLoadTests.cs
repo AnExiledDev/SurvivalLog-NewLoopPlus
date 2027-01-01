@@ -69,6 +69,24 @@ public class PauseMenuLoadTests
         Assert.False(page.Bool(Dialog + ".classList.contains('active')"));
     }
 
+    // The hidden menu is closed at every check, and the game's page sends its clickable areas to Unity again after
+    // any class write, so a dialog that is already closed is not written again.
+    [Fact]
+    public void A_closed_dialog_in_a_hidden_menu_is_not_written_again()
+    {
+        var page = Started(isToolkitFirst: true);
+
+        page.Run("addFrame('../UI/OutSetting.html')");
+        page.Run(Confirm);
+        page.Run("frames[0].hide(); poll()");
+
+        var writes = page.Number(Dialog + ".writes");
+
+        page.Run("poll(); poll()");
+
+        Assert.Equal(writes, page.Number(Dialog + ".writes"));
+    }
+
     [Fact]
     public void With_no_pause_menu_the_plugin_hears_why_nothing_showed()
     {

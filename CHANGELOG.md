@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.13.2
+
+- The end-of-day rewards page with Extra Pick's extra cards no longer makes the game redo work four times a second. Neither does the pause menu once you've opened the End Run dialog. Nothing looks different.
+
 ## 0.13.1
 
 - Now in Spanish too. This is a machine translation. For Spanish you need Exiled's Toolkit 0.53.1 or later.

@@ -35,10 +35,15 @@ class FakeEl {
     this.classes = [];
     this.found = {};
     this.all = {};
-    this.style = { setProperty: function (name, value) { this[name] = value; } };
+    // Every class or style write, even one that changes nothing, since the game's page reacts to each.
+    this.writes = 0;
+    this.style = {
+      setProperty: function (name, value) { element.writes++; this[name] = value; },
+      getPropertyValue: function (name) { return this.hasOwnProperty(name) ? this[name] : ''; }
+    };
     this.classList = {
-      add: function (name) { if (element.classes.indexOf(name) < 0) element.classes.push(name); },
-      remove: function (name) { element.classes = element.classes.filter(function (c) { return c !== name; }); },
+      add: function (name) { element.writes++; if (element.classes.indexOf(name) < 0) element.classes.push(name); },
+      remove: function (name) { element.writes++; element.classes = element.classes.filter(function (c) { return c !== name; }); },
       contains: function (name) { return element.classes.indexOf(name) >= 0; },
       toggle: function (name, isOn) { if (isOn) this.add(name); else this.remove(name); }
     };
